@@ -1,0 +1,37 @@
+# Tang Nano 20K 板载 microSD 只读驱动
+
+使用带 SD 控制器的[串口加载器](tn20_loader.md) 时，星璃核可从 SDHC/SDXC 卡读取 512 字节逻辑扇区。仅支持 SPI 模式、块寻址和单块读取。没有 SDSC 字节寻址、文件系统、写入、擦除或从卡启动功能。
+
+## 复现
+
+在仓库根目录运行，工具依赖沿用串口加载器。构建只生成工程与位流。
+
+```powershell
+pwsh -NoProfile -File scripts/build_tn20.ps1 -SdCard
+```
+
+将卡插入板载卡槽，在 Gowin Programmer 中对本次输出的 `impl/pnr/xilian32_tn20.fs` 执行 SRAM Program。断电后配置失效。把下面的 COM4 换成板载串口实际端口。
+
+```powershell
+pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/sd_read.c -WaitForHalt
+```
+
+[示例](../examples/tn20/sd_read.c) 读取 CSD v2 并以十六进制打印容量，单位为 MiB，向下取整。依次读取 LBA 0、1、0，每次验证 CRC16，两份 LBA 0 逐字节一致才显示 `SD READ PASS`。串口不输出扇区内容。正常返回会看到 `XL32 DONE` 和 `XL32 READY`。失败时打印 `SD FAIL` 和一位十六进制错误码，非零返回触发启动代码的 `UD2`，加载器报告 `XL32 FAULT`。
+
+## C 接口和端口
+
+包含 [sd.h](../fpga/tn20_c/sd.h)，先调用 `sd_init()`，成功后调用 `sd_read_block(lba, dst)`。两者均返回 0 表示成功。调用方提供至少 512 字节可写缓冲区，失败时丢弃缓冲内容。读取错误码 1、2、3、4 分别表示数据令牌错误、CRC 不符、等待令牌超时、命令未获成功响应。
+
+[控制器](../fpga/rtl/xilian32_sd_spi.sv) 使用 27 MHz 时钟分频至 375 kHz，SPI mode 0。按 [Sipeed 板级约束](https://github.com/sipeed/TangNano-20K-example/blob/main/nestang/src/nestang.cst) 连接 CS、MOSI、CLK、MISO 到 81、82、83、84 脚。参见 [SD SPI 协议说明](https://elm-chan.org/docs/mmc/mmc_e.html)。
+
+| 字节端口 | 用途 |
+| --- | --- |
+| 0x90 | 读状态，高六位固定为 101001，bit 1 为 CS 引脚电平，bit 0 为忙。写命令号，或写 0xFF 释放 CS 并产生 8 个时钟 |
+| 0x91 | 写任意值只发送 0xFF，空闲后读出接收字节 |
+| 0x92–0x95 | 从低到高写入 CMD17 的 32 位 LBA |
+
+忙时忽略写操作。两条命令之间需释放 CS。硬件仅允许命令号 0、8、9、17、41、55、58，没有任意字节发送端口。常规构建不启用这些引脚。
+
+## 仿真
+
+`pwsh -NoProfile -File scripts/run_tn20_sd.ps1` 通过串口加载同一个 C 示例。[卡模型](../sim/sd_model.svh) 在 SPI 引脚检查命令和读取时的 MOSI，模拟 32 GiB 卡。第二次运行翻转 LBA 0 的一个 CRC 位，预期为 `SD FAIL A` 和 `XL32 FAULT`，随后应回到加载器。

@@ -13,6 +13,7 @@ Write Once, Run Across FPGAs.
 | Goal | Implementation | Evidence |
 | --- | --- | --- |
 | Run a bare-metal C program | Tang Nano 20K compact core, unified SDRAM and serial loader | [Board tests and setup](docs/tn20_loader.md) |
+| Read microSD sectors | Optional Tang Nano 20K SPI controller and SDHC/SDXC C driver with CRC16 | [Read-only demo](docs/tn20_sd.md) |
 | Bring up the board | ROM with 8 KiB scratch RAM or a separate 8 MiB SDRAM sweep | [Board guide](docs/tang_nano_20k.md) · [Memory test](docs/tn20_sdram.md) |
 | Study interrupts and address translation | Simulation SoC with PIC, PIT, UART, MMU and TLB | [Pipeline](docs/pipeline.md) · [Verification ledger](docs/verification.md) |
 

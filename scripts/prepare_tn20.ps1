@@ -1,7 +1,8 @@
 # Shared source list and ROM generator. Dot-source from build or simulation.
 function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
-        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader)
+        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard)
+  if ($SdCard) { $Loader = $true }
   if ($Loader) {
     if ($ShortTest) { throw 'Incompatible ROM selections' }
     $Sdram = $true
@@ -66,13 +67,28 @@ function New-Tn20Project {
     $files += @('fpga/rtl/xilian32_sdram.sv', 'fpga/tang_nano_20k/xilian32_tn20_sdram.sv')
   }
   if ($Loader) { $files += 'fpga/tang_nano_20k/xilian32_tn20_loader.sv' }
+  if ($SdCard) {
+    $files += 'fpga/rtl/xilian32_sd_spi.sv'
+    $files = $files | Where-Object { $_ -ne 'fpga/tang_nano_20k/xilian32_tn20.sv' }
+  }
   $sources = @("src/xilian32_tn20_rom.sv")
   foreach ($file in $files) {
     Copy-Item -LiteralPath (Join-Path $Root $file) -Destination $src
+    if ($SdCard -and $file -match 'tn20_(system|sdram|loader)\.sv$') {
+      # Scope the option to each generated compilation unit for Gowin and Verilator.
+      $copy = Join-Path $src (Split-Path -Leaf $file)
+      $body = Get-Content -LiteralPath $copy -Raw
+      Set-Content -LiteralPath $copy -Encoding ascii -Value @(
+        '`define XILIAN32_SD', $body, '`undef XILIAN32_SD'
+      )
+    }
     $sources += 'src/' + (Split-Path -Leaf $file)
   }
   foreach ($constraint in 'tn20.cst', 'tn20.sdc') {
     Copy-Item -LiteralPath "$Root\fpga\tang_nano_20k\$constraint" -Destination $src
+  }
+  if ($SdCard) {
+    Get-Content "$Root/fpga/tang_nano_20k/sd.cst" | Add-Content "$src/tn20.cst" -Encoding ascii
   }
   return $sources
 }

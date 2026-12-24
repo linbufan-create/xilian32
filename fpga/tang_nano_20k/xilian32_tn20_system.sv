@@ -8,6 +8,12 @@ module xilian32_tn20_system #(
   parameter bit EXTERNAL_RAM = 1'b0,
   parameter bit UNIFIED = 1'b0
 ) (
+`ifdef XILIAN32_SD
+  input  logic sd_miso_i,
+  output logic sd_cs_no,
+  output logic sd_mosi_o,
+  output logic sd_clk_o,
+`endif
   input  logic clk_i,
   input  logic rst_i,
   input  logic uart_rxd_i,
@@ -77,7 +83,19 @@ module xilian32_tn20_system #(
     assign err = 1'b0;
   end
   assign uart_sel = (io_port[15:3] == 13'h007F);
+`ifdef XILIAN32_SD
+  logic sd_sel;
+  logic [7:0] sd_data;
+  assign sd_sel = io_port[15:3] == 13'h0012;
+  assign io_in = uart_sel ? uart_data : (sd_sel ? sd_data : 8'hFF);
+  xilian32_sd_spi u_sd (
+    .clk_i(clk_i), .rst_ni(sys_rst_ni), .wr_i(io_cs && io_we && sd_sel),
+    .addr_i(io_port[2:0]), .data_i(io_out), .data_o(sd_data),
+    .sd_miso_i(sd_miso_i), .sd_cs_no(sd_cs_no), .sd_mosi_o(sd_mosi_o), .sd_clk_o(sd_clk_o)
+  );
+`else
   assign io_in = uart_sel ? uart_data : 8'hFF;
+`endif
   xilian32_uart16550 u_uart (
     .clk_i(clk_i), .rst_ni(sys_rst_ni), .cs_i(io_cs && uart_sel), .we_i(io_we),
     .addr_i(io_port[2:0]), .wdata_i(io_out), .rdata_o(uart_data),
