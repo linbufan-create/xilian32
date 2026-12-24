@@ -1,5 +1,7 @@
 # xilian32 独立验证与 Bring-up 方案
 
+2026-12-25 · Tang Nano 20K 可选内置 XL33 镜像（本地设计自测）。XilianOS 0.2 镜像 9910 字节，SHA-256 为 `61ECA0B55511959CF0BE5FC9CE33385A4FB5B84E5E20E01AD3559F2974AB5F66`。位流 SHA-256 为 `81DE89A61D42A815A0187FDCA78B91AE7268D993834C8DDC1BD6C597923FA97C`。6902/20736 Logic，6/46 BSRAM。27 MHz 下 setup/hold 违规端点均为 0，仍有 PR1014 布线警告。SRAM 启动、HLT 返回串口、外部 Flash 编程校验、Reprogram 后自动启动及 FAT32 挂载通过，未物理断电。lint.ps1、run_tn20_sd.ps1 和 run_tn20_loader.ps1 通过，后两项覆盖未嵌入内核的原配置。内置 pROM 路径以 Gowin 构建和实板结果为据。
+
 2026-12-25 · [Tang Nano 20K microSD 只读驱动](tn20_sd.md)（本地设计自测）。Gowin 构建 `-SdCard` 使用 6759/20736 逻辑单元，27 MHz 下 setup/hold 负端点均为 0，仍有 PR1014 布线警告，未完成外部 I/O 时序签核。SRAM 临时配置位流 SHA-256 为 `801C2C640ADAC1CC37BA54A7D558EBDAF7D16F9F5E9C27AA18D759DA2E1D53BF`。同一张卡在 COM4 连续四次上传 1090 字节的 sd_read.c 编译产物，均报告容量 0x00747C MiB、LBA 0/1 CRC OK、SD READ PASS 并回到 XL32 READY。只验证两个不同扇区及扇区 0 重读一致性，未做全盘扫描。
 
 本次 lint.ps1、run_tn20_sd.ps1、run_tn20_loader.ps1 和 run_tn20_sdram.ps1 均通过。SD 仿真包含 CRC 单比特翻转负控。首次负控误期望 DONE，按 start.asm 的非零返回路径修正为 FAULT 后重跑。为解决本机 MSYS2 汇编器及仿真程序的 DLL 加载失败，三项仿真在当前 PowerShell 进程设置以下变量后运行。

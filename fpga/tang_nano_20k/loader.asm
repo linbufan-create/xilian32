@@ -36,6 +36,25 @@ start:
     mov al,7
     out dx,al
     in al,0x81
+%ifdef BOOT_SIZE
+    ; A guest HLT or fault must return to the monitor, never restart it.
+    test al,al
+    jnz .monitor
+    mov ax,'3'
+    push ax
+    mov esi,BOOT_SIZE
+    mov bp,BOOT_CRC
+    mov edi,0x2000
+    mov ecx,esi
+.copy:
+    in al,0x98
+    mov [edi],al
+    inc edi
+    dec ecx
+    jnz .copy
+    jmp verify_image
+.monitor:
+%endif
     cmp al,1
     je finished
     cmp al,2
@@ -119,6 +138,7 @@ receive:
     dec ecx
     jnz receive
 
+verify_image:
     ; Build the reflected MODBUS table at 0x400..0x5ff, below the ROM stack.
     ; Regenerate each upload because the previous guest owns all SDRAM.
     mov ecx,esi

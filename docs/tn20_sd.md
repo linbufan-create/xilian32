@@ -35,3 +35,18 @@ pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/sd_re
 ## 仿真
 
 `pwsh -NoProfile -File scripts/run_tn20_sd.ps1` 通过串口加载同一个 C 示例。[卡模型](../sim/sd_model.svh) 在 SPI 引脚检查命令和读取时的 MOSI，模拟 32 GiB 卡。第二次运行翻转 LBA 0 的一个 CRC 位，预期为 `SD FAIL A` 和 `XL32 FAULT`，随后应回到加载器。
+
+## Optional embedded XL33 boot image
+
+Build a trusted flat 32-bit guest at address 0x2000, then pass its binary path to
+`pwsh -NoProfile -File scripts/build_tn20.ps1 -BootImage path/to/guest.bin`.
+This enables the SD loader and packs 1..32768 bytes into 2 KiB Gowin pROM banks.
+It only builds the bitstream. The generator embeds the full image, so do not use
+private data or credentials as a boot image.
+
+On system reset the ROM reads byte port 0x98 sequentially, copies the image to
+SDRAM and reuses the serial loader's readback CRC16 and XL33 entry code.
+CRC mismatch, guest halt or guest fault returns to the serial monitor. Reset
+starts the embedded image again. Without -BootImage the port is absent and
+the serial monitor starts as before. Test via SRAM Program before programming
+the board's external configuration flash. The SD card is never the boot medium.

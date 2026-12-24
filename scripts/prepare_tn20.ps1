@@ -1,7 +1,8 @@
 # Shared source list and ROM generator. Dot-source from build or simulation.
 function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
-        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard)
+        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage)
+  if ($BootImage) { $SdCard = $true }
   if ($SdCard) { $Loader = $true }
   if ($Loader) {
     if ($ShortTest) { throw 'Incompatible ROM selections' }
@@ -12,6 +13,19 @@ function New-Tn20Project {
   New-Item -ItemType Directory -Path $src | Out-Null
   $image = Join-Path $OutputDir 'boot.bin'
   $defines = @()
+  if ($BootImage) {
+    $payload = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $BootImage).Path)
+    if (!$payload.Length -or $payload.Length -gt 32768) { throw 'Expected a 1..32768 byte XL33 image' }
+    $crc = 65535
+    foreach ($byte in $payload) {
+      $crc = $crc -bxor $byte
+      for ($i = 0; $i -lt 8; $i++) {
+        if ($crc -band 1) { $crc = ($crc -shr 1) -bxor 0xa001 } else { $crc = $crc -shr 1 }
+      }
+    }
+    $defines += @("-DBOOT_SIZE=$($payload.Length)", "-DBOOT_CRC=$crc")
+    & "$PSScriptRoot/tn20_image.ps1" -Payload $payload -OutputFile "$src/xilian32_tn20_image.sv"
+  }
   if ($Sdram) { $defines += @('-DSDRAM', '-I', "$Root/fpga/tang_nano_20k/") }
   if ($ShortTest) { $defines += '-DSDRAM_SHORT' }
   & nasm -f bin @defines (Join-Path $Root $Guest) -o $image -l (Join-Path $OutputDir 'boot.lst')
@@ -72,6 +86,7 @@ function New-Tn20Project {
     $files = $files | Where-Object { $_ -ne 'fpga/tang_nano_20k/xilian32_tn20.sv' }
   }
   $sources = @("src/xilian32_tn20_rom.sv")
+  if ($BootImage) { $sources += 'src/xilian32_tn20_image.sv' }
   foreach ($file in $files) {
     Copy-Item -LiteralPath (Join-Path $Root $file) -Destination $src
     if ($SdCard -and $file -match 'tn20_(system|sdram|loader)\.sv$') {
@@ -79,7 +94,9 @@ function New-Tn20Project {
       $copy = Join-Path $src (Split-Path -Leaf $file)
       $body = Get-Content -LiteralPath $copy -Raw
       Set-Content -LiteralPath $copy -Encoding ascii -Value @(
+        if ($BootImage) { '`define XILIAN32_BOOT_IMAGE' }
         '`define XILIAN32_SD', $body, '`undef XILIAN32_SD'
+        if ($BootImage) { '`undef XILIAN32_BOOT_IMAGE' }
       )
     }
     $sources += 'src/' + (Split-Path -Leaf $file)

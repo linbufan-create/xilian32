@@ -87,7 +87,18 @@ module xilian32_tn20_system #(
   logic sd_sel;
   logic [7:0] sd_data;
   assign sd_sel = io_port[15:3] == 13'h0012;
+`ifdef XILIAN32_BOOT_IMAGE
+  logic [7:0] boot_data;
+  logic boot_sel;
+  assign boot_sel = io_port == 16'h0098;
+  xilian32_tn20_image u_image (
+    .clk_i(clk_i), .rst_ni(sys_rst_ni), .read_i(io_cs && !io_we && boot_sel),
+    .data_o(boot_data)
+  );
+  assign io_in = uart_sel ? uart_data : (sd_sel ? sd_data : (boot_sel ? boot_data : 8'hFF));
+`else
   assign io_in = uart_sel ? uart_data : (sd_sel ? sd_data : 8'hFF);
+`endif
   xilian32_sd_spi u_sd (
     .clk_i(clk_i), .rst_ni(sys_rst_ni), .wr_i(io_cs && io_we && sd_sel),
     .addr_i(io_port[2:0]), .data_i(io_out), .data_o(sd_data),
