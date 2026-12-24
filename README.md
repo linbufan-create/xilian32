@@ -6,7 +6,7 @@ Write Once, Run Across FPGAs.
 
 **星璃核** · An open hardware project building a portable 32-bit CPU and SoC platform for multiple FPGA vendors and boards. The first hardware target is the **Gowin Tang Nano 20K**. The project implements a subset of IA-32 in SystemVerilog.
 
-[Project website](https://linbufan-create.github.io/xianli32/) · [Documentation](#documentation) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md) · [CERN-OHL-S-2.0](LICENSE)
+[Project website](https://linbufan-create.github.io/xilian32/) · [Documentation](#documentation) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md) · [CERN-OHL-S-2.0](LICENSE)
 
 ## Choose your starting point
 
@@ -61,7 +61,7 @@ The example sums 7 through 22 and prints `Xianli C sum=0xE8`. The [SDRAM sweep](
 | Phase 2 · In development | [Common platform](fpga/common/README.md) with simulation and Yosys mapping for GW2A, Xilinx 7 series and Cyclone V |
 | Planned | Implement and test additional Gowin, AMD/Xilinx and Intel board ports |
 
-Only Tang Nano 20K has a documented hardware implementation. See the [development roadmap](https://linbufan-create.github.io/xianli32/roadmap/) and [platform requirements](docs/fpga_board_requirements.md).
+Only Tang Nano 20K has a documented hardware implementation. See the [development roadmap](https://linbufan-create.github.io/xilian32/roadmap/) and [platform requirements](docs/fpga_board_requirements.md).
 
 ## Documentation
 

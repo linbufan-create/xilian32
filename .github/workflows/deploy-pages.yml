@@ -26,7 +26,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: build/obj_website/xianli32
+          path: build/obj_website/xilian32
 
   deploy:
     needs: build

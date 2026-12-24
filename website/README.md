@@ -8,7 +8,7 @@ python website/check.py
 python -m http.server 8000 --bind 127.0.0.1 --directory build/obj_website
 ```
 
-Open [the local project URL](http://127.0.0.1:8000/xianli32/). Rebuild after editing. Serve the parent directory so that paths match the project site.
+Open [the local project URL](http://127.0.0.1:8000/xilian32/). Rebuild after editing. Serve the parent directory so that paths match the project site.
 
 - Edit [the page fragments](pages/) and [the shared layout](layout.html). Python string templates use `$architecture`, `$docs` and other values in [build.py](build.py). Escape literal dollar signs as `$$`.
 - The mark and processor illustration are original vectors. [chip.py](chip.py) draws a conceptual package, not a board pinout. The build copies only named assets. The checker rejects unexpected files in the publishing directory.

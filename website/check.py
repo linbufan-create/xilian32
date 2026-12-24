@@ -7,7 +7,7 @@ from xml.etree import ElementTree
 from build import BASE, ORIGIN, PATHS, REPO, ROOT
 
 repo = ROOT.parent
-out = repo / "build/obj_website/xianli32"
+out = repo / "build/obj_website/xilian32"
 assets = {"assets/chip.svg", "assets/mark.svg", "assets/style.css"}
 expected = {path[len(BASE):] + "index.html" for path in PATHS.values()} | assets
 actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}

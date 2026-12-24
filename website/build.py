@@ -6,9 +6,9 @@ from shutil import copyfile
 from chip import chip
 
 ROOT = Path(__file__).resolve().parent
-BASE = "/xianli32/"
+BASE = "/xilian32/"
 ORIGIN = "https://linbufan-create.github.io"
-REPO = "https://github.com/linbufan-create/xianli32"
+REPO = "https://github.com/linbufan-create/xilian32"
 PAGES = {
     "home": ("Home", "A portable 32-bit CPU and SoC platform for the open FPGA ecosystem."),
     "architecture": ("Architecture", "Follow a program through the compact CPU and compare the simulation SoC."),
@@ -45,6 +45,6 @@ def build(out):
 
 
 if __name__ == "__main__":
-    destination = ROOT.parent / "build/obj_website/xianli32"
+    destination = ROOT.parent / "build/obj_website/xilian32"
     build(destination)
     print(f"Built {len(PAGES)} pages in {destination}")
