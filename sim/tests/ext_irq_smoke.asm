@@ -1,4 +1,4 @@
-; ext_irq_smoke.asm -- Xianli-32 external maskable IRQ + one-instruction shadow selftest.
+; ext_irq_smoke.asm -- Xilian-32 external maskable IRQ + one-instruction shadow selftest.
 ; Boots flat real mode at 0x1000, builds flat ring-0 GDT + IDT (vectors 0x20..0x27 /
 ; 0x24), enters protected mode and drives external IRQ requests through white-box
 ; TB doorbell MMIO writes at physical 0xF0000 / 0xF0004 / 0xF0008:

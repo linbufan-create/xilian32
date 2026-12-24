@@ -5,10 +5,10 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\prepare_tn20.ps1"
 $variant = if ($Sdram) { 'sdram' } else { 'board' }
-$top = if ($Sdram) { 'xianli32_tn20_sdram' } else { 'xianli32_tn20' }
+$top = if ($Sdram) { 'xilian32_tn20_sdram' } else { 'xilian32_tn20' }
 if ($Loader) {
   $variant = 'loader'
-  $top = 'xianli32_tn20_loader'
+  $top = 'xilian32_tn20_loader'
 }
 $out = Join-Path $root ("build\obj_tn20_${variant}_" + (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
 Write-Output "Project directory $out"
@@ -28,7 +28,7 @@ $project = @(
   '</Project>'
 )
 $commands = @(
-  "open_project {$($out.Replace('\','/'))/xianli32_tn20.gprj}"
+  "open_project {$($out.Replace('\','/'))/xilian32_tn20.gprj}"
   'set_option -synthesis_tool gowinsynthesis'
   'set_option -verilog_std sysv2017'
   "set_option -top_module $top"
@@ -36,12 +36,12 @@ $commands = @(
   'puts "TN20 build rc=$rc msg=$msg"'
   'exit $rc'
 )
-Set-Content -LiteralPath "$out\xianli32_tn20.gprj" -Value $project -Encoding ascii
+Set-Content -LiteralPath "$out\xilian32_tn20.gprj" -Value $project -Encoding ascii
 Set-Content -LiteralPath "$out\build.tcl" -Value $commands -Encoding ascii
 Push-Location -LiteralPath $out
 try {
   & $GowinShell "$out\build.tcl" 2>&1 | Tee-Object -FilePath "$out\build.log"
-  $file = "$out\impl\pnr\xianli32_tn20.fs"
+  $file = "$out\impl\pnr\xilian32_tn20.fs"
   if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $file)) { throw 'No bitstream' }
   Get-FileHash -LiteralPath $file | Format-List
 } finally {

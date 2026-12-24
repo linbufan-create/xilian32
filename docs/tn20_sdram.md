@@ -11,7 +11,7 @@ pwsh -NoProfile -File scripts/run_regression.ps1 -NamePattern 'run_tn20*.ps1' -J
 pwsh -NoProfile -File scripts/build_tn20.ps1 -Sdram
 ```
 
-省略 `-Sdram` 会构建原来的 [8 KiB 片上 RAM 版](tang_nano_20k.md)。使用 SDRAM 时，脚本将工程放入新建的 `build/obj_tn20_sdram_*` 目录。输出包含启动二进制、NASM 列表、生成的 ROM、工程、时序报告及 `impl/pnr/xianli32_tn20.fs`。
+省略 `-Sdram` 会构建原来的 [8 KiB 片上 RAM 版](tang_nano_20k.md)。使用 SDRAM 时，脚本将工程放入新建的 `build/obj_tn20_sdram_*` 目录。输出包含启动二进制、NASM 列表、生成的 ROM、工程、时序报告及 `impl/pnr/xilian32_tn20.fs`。
 
 1. 在 Gowin Programmer 中确认设备为 GW2AR-18C，JTAG ID 为 `0x0000081B`。选择本次生成的配置文件、**SRAM Program** 和 2.5 MHz。FPGA 配置 SRAM 断电丢失，板载 Flash 保持不变。
 2. 打开该板 USB 通道 B 的串口，选择 38400、8N1、无流控。先打开串口再下载，或者打开后按 KEY1 重新开始。正常测试需要约 43 秒，观察下方输出，最后一行出现后用户 LED 常亮。
@@ -25,10 +25,10 @@ pwsh -NoProfile -File scripts/test_tn20_serial.ps1 -Port COM4
 
 ## 内存通路
 
-[板卡规格](https://wiki.sipeed.com/hardware/zh/tang/tang-nano-20k/nano-20k.html)给出 64 Mbit、32 位 SDR SDRAM。按[高云内置 SDRAM 接口说明](https://www.gowinsemi.com/upload/database_doc/2265/document/68f697b42e222.pdf#page=23)，[顶层](../fpga/tang_nano_20k/xianli32_tn20_sdram.sv)使用固定的 `O_sdram_*` 和 `IO_sdram_dq` 端口名，由工具连接封装内部引脚。工程未实例化厂商 SDRAM 控制器 IP。
+[板卡规格](https://wiki.sipeed.com/hardware/zh/tang/tang-nano-20k/nano-20k.html)给出 64 Mbit、32 位 SDR SDRAM。按[高云内置 SDRAM 接口说明](https://www.gowinsemi.com/upload/database_doc/2265/document/68f697b42e222.pdf#page=23)，[顶层](../fpga/tang_nano_20k/xilian32_tn20_sdram.sv)使用固定的 `O_sdram_*` 和 `IO_sdram_dq` 端口名，由工具连接封装内部引脚。工程未实例化厂商 SDRAM 控制器 IP。
 
-- [共享板级系统](../fpga/tang_nano_20k/xianli32_tn20_system.sv)选择精简核的外部存储路径。数据范围为 `0x000000–0x7FFFFF`，栈使用低 16 位 SP。每条访问先检查整个范围，再按小端字节序逐次发请求。地址、写使能和写数据保持至完成，任一时刻只允许一个请求。
-- [自研控制器](../fpga/rtl/xianli32_sdram.sv)以地址位 22–21 选存储体、20–10 选行、9–2 选列、1–0 选字节。每个存储体有 2,048 行，每行 256 个 32 位字。写入时以 DQM 屏蔽其余三条字节通道，读取时采样整个字再提取所需字节。
+- [共享板级系统](../fpga/tang_nano_20k/xilian32_tn20_system.sv)选择精简核的外部存储路径。数据范围为 `0x000000–0x7FFFFF`，栈使用低 16 位 SP。每条访问先检查整个范围，再按小端字节序逐次发请求。地址、写使能和写数据保持至完成，任一时刻只允许一个请求。
+- [自研控制器](../fpga/rtl/xilian32_sdram.sv)以地址位 22–21 选存储体、20–10 选行、9–2 选列、1–0 选字节。每个存储体有 2,048 行，每行 256 个 32 位字。写入时以 DQM 屏蔽其余三条字节通道，读取时采样整个字再提取所需字节。
 - 仅按板载 27 MHz 设计。控制逻辑在上升沿更新，向 SDRAM 输出反相时钟。上电等待 8,192 拍，执行全部预充电、8 次刷新、模式设置，使用单次传输、CAS 延迟 2、自动预充电。约每 320 拍请求一次刷新，最多先完成一个正在进行的传输。此版本优先验证正确性，尚未做连续突发传输。
 
 ## 2026-12-24 实板记录
@@ -56,7 +56,7 @@ XIANLI32-TN20 PASS 55415254
 | 配置 | 用户码 `0x0000E02F`、状态码 `0x00006020`、CRC 和配置回读保护开启。验证对象为数据 SDRAM，未逐位回读 FPGA 配置 SRAM |
 | 板级回归 | 项目 lint 与五项 TN20 仿真通过。原版 SoC 对照使用原有 8 KiB 程序，不外推到本版 8 MiB 地址空间 |
 
-若读回不匹配，程序输出 `FAIL` 和首个故障的字节地址、预期值、实测值，然后停机。[引脚测试台](../sim/tb_xianli32_tn20_sdram.sv)使用缩短的 32 点程序，检查地址、写入数据、屏蔽、命令、刷新间隔以及末字节访问。第二次仿真启动时注入一次 DQ0 翻转，得到 `00000000 13579BDF 13579BDE`，验证比较失败路径。早期测试台误把跨存储体写入后地址 `0x200000` 的预期值当作写入前的值，修正后同时增加了逐字节写入监测。
+若读回不匹配，程序输出 `FAIL` 和首个故障的字节地址、预期值、实测值，然后停机。[引脚测试台](../sim/tb_xilian32_tn20_sdram.sv)使用缩短的 32 点程序，检查地址、写入数据、屏蔽、命令、刷新间隔以及末字节访问。第二次仿真启动时注入一次 DQ0 翻转，得到 `00000000 13579BDF 13579BDE`，验证比较失败路径。早期测试台误把跨存储体写入后地址 `0x200000` 的预期值当作写入前的值，修正后同时增加了逐字节写入监测。
 
 以上是本地设计自测，包含两轮实板全容量读写，未做长时间老化、环境极限或独立验收。实测文件哈希如下。
 

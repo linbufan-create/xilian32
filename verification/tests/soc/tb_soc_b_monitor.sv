@@ -1,5 +1,5 @@
 // tb_soc_b_monitor.sv -- independent verification-B observation harness for
-// xianli32_soc. It contains NO expected values: it only preloads a program
+// xilian32_soc. It contains NO expected values: it only preloads a program
 // image supplied on the command line, drives optional serial input on the
 // top-level uart_rxd_i pin, and writes an observation log (cycle stamps for
 // byte port I/O, CPU->PIC acknowledge pulses, peripheral interrupt line
@@ -8,7 +8,7 @@
 // own reference model. ASCII only.
 `timescale 1ns/1ps
 module tb_soc_b_monitor;
-  import xianli32_pkg::*;
+  import xilian32_pkg::*;
 
   localparam int PROG_WORDS = 1024;
 
@@ -19,8 +19,8 @@ module tb_soc_b_monitor;
   logic [31:0] boot_wdata;
   logic [5:0]  dbg_reg;
   logic [31:0] dbg_data;
-  xianli32_trace_t     trace;
-  xianli32_exc_trace_t exc_trace;
+  xilian32_trace_t     trace;
+  xilian32_exc_trace_t exc_trace;
   logic        halted;
   logic        uart_txd;
   logic        uart_rxd;
@@ -40,7 +40,7 @@ module tb_soc_b_monitor;
   initial clk = 1'b0;
   always #5 clk = ~clk;
 
-  xianli32_soc #(
+  xilian32_soc #(
     .MEM_AW(16),
     .TRACE_LEVEL(TRACE_COMPACT)
   ) dut (

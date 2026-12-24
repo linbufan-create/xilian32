@@ -1,6 +1,6 @@
 {
   "schema": "xianli32-isa-subset/1",
-  "core": "Xianli-32",
+  "core": "Xilian-32",
   "profile": "v1",
   "status": "M1-baseline-frozen-for-verification",
   "notes": [

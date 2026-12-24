@@ -1,6 +1,6 @@
 ; s4a2_wake_soc.asm -- S4a2-A directed test for the real bring-up SoC with
 ; WAKEABLE_HLT=1. Runs in protected mode, ring 0 only, on the real
-; xianli32_core inside xianli32_soc. Programs the real 8259A master/slave and
+; xilian32_core inside xilian32_soc. Programs the real 8259A master/slave and
 ; 8254 PIT channel 0 (mode 2, count 0x0300), enables IRQ0 only, then executes
 ; four separate HLT instructions. Each HLT must enter real sleep
 ; (sleeping_o=1, halted_o=0) and be woken by the next PIT->PIC IRQ0. The

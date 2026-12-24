@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent reference model for verification-B (PIC 8259A pair, PIT 8254
-channel 0, 16550 UART) and log checkers for the xianli32_soc monitor.
+channel 0, 16550 UART) and log checkers for the xilian32_soc monitor.
 
 Written from the documented Intel peripheral behaviour / the task contract;
 it is NOT generated from the RTL and contains no DUT readback of expected

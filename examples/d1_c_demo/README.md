@@ -1,8 +1,8 @@
-# D1: real compiled C on xianli32 (COM1 top-pin smoke)
+# D1: real compiled C on xilian32 (COM1 top-pin smoke)
 
 This example is the accepted **D1 narrow slice**: freestanding 32-bit integer C
 compiled by a real toolchain, placed at physical address 0, and executed by the
-real xianli32 S4a5 RTL/SoC. The program talks to the 16550-compatible COM1
+current xilian32 RTL/SoC. The program talks to the 16550-compatible COM1
 through real `in`/`out` instructions. The authoritative result is the serial
 stream decoded **only from the top-level `uart_txd_o` output pin**.
 
@@ -18,7 +18,7 @@ claim that every x86 instruction or every RTL feature is covered.
 | `src/link.ld` | Frozen flat i386 linker script, code at 0, stack top `0x0003F000`, discards unwind sections. |
 | `bin/demo.bin` | Frozen accepted flat binary, 3140 bytes, sha256 `ac405a9cb1ed907600441d82ef83da1ce38849bde0735850e99185ff5f9439c5`. |
 | `bin/demo.elf` | Frozen accepted ELF32-i386 (20968 bytes) from the original D1 build. |
-| `sim/tb_xianli32_d1_c_demo.sv` | Frozen minimal simulation harness: preloads the image into the real SoC and decodes the top UART pin. |
+| `sim/tb_xilian32_d1_c_demo.sv` | Minimal simulation harness: preloads the image into the real SoC and decodes the top UART pin. |
 | `expected/demo_uart.expected.txt` | Frozen 413-byte LF-only expected pin stream (23 lines). |
 | `scripts/build_guest.py` | Portability wrapper: rebuild the same binary with Zig 0.17.1, verify its exact hash against the frozen binary. |
 | `scripts/build_sim.py` | Build this TB with the candidate root's `rtl/` via Verilator. Jobs default to 2. |
@@ -113,7 +113,7 @@ The work directory receives `guest/` (objects, rebuilt ELF/bin/hex),
 
 ## What the RTL actually runs
 
-The candidate root's `rtl/xianli32_soc.sv` is instantiated with its real UART
+The candidate root's `rtl/xilian32_soc.sv` is instantiated with its real UART
 pins and bring-up RAM. The harness parameters are `MEM_AW=16`,
 `TRACE_LEVEL=TRACE_FULL`, `UART_DEFAULT_DIVISOR=12`, `BOOT_ROM_ENABLE=0`,
 `WAKEABLE_HLT=1`. No RTL is edited and no internal UART signal produces the

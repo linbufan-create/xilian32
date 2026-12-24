@@ -1,4 +1,4 @@
-// tb_m2_golden.sv -- independent M2 golden runner for the real xianli32_core.
+// tb_m2_golden.sv -- independent M2 golden runner for the real xilian32_core.
 // Loads a 64 KiB golden ROM image at the low-20-bit alias of linear
 // 0xFFFF0000 (memory index 0xF0000). The image embeds the reset vector at
 // its last 16 bytes, exactly as m2_ref's ROM at linear 0xFFFF0000.
@@ -7,16 +7,16 @@
 // expected values into the DUT. ASCII only.
 `timescale 1ns/1ps
 module tb_m2_golden;
-  import xianli32_pkg::*;
+  import xilian32_pkg::*;
 
   logic clk = 1'b0;
   logic rst_n = 1'b0;
-  xianli32_imem_req_t imem_req;
-  xianli32_imem_rsp_t imem_rsp;
-  xianli32_dmem_req_t dmem_req;
-  xianli32_dmem_rsp_t dmem_rsp;
-  xianli32_io_req_t   io_req;
-  xianli32_io_rsp_t   io_rsp;
+  xilian32_imem_req_t imem_req;
+  xilian32_imem_rsp_t imem_rsp;
+  xilian32_dmem_req_t dmem_req;
+  xilian32_dmem_rsp_t dmem_rsp;
+  xilian32_io_req_t   io_req;
+  xilian32_io_rsp_t   io_rsp;
   logic io_ready;
   logic io_pending = 1'b0;
   logic io_done_q = 1'b0;
@@ -31,13 +31,13 @@ module tb_m2_golden;
   logic [31:0] io_mask_tmp;
   logic irq = 1'b0, int_vec_valid = 1'b0, nmi = 1'b0, int_ack;
   logic [7:0] int_vec = 8'h00;
-  xianli32_trace_t trace;
-  xianli32_exc_trace_t exc_trace;
+  xilian32_trace_t trace;
+  xilian32_exc_trace_t exc_trace;
   logic [5:0] dbg_reg = 6'd0;
   logic [31:0] dbg_data;
   logic halted;
 
-  xianli32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
+  xilian32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
     .clk_i(clk), .rst_ni(rst_n),
     .imem_req_o(imem_req), .imem_req_ready_i(1'b1), .imem_rsp_i(imem_rsp),
     .dmem_req_o(dmem_req), .dmem_req_ready_i(1'b1), .dmem_rsp_i(dmem_rsp),

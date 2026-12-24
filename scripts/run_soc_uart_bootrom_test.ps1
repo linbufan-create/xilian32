@@ -4,8 +4,8 @@
 #   1. assemble sim/tests/soc_uart_hello.asm with -DBOOTROM into a 64 KiB
 #      ROM image (build/soc_bootrom.bin);
 #   2. cross-check every non-NOP 16-byte line against the 128-bit constants
-#      embedded in rtl/xianli32_boot_rom.sv (default lines are NOP fill);
-#   3. build and run tb_xianli32_soc_bootrom: xianli32_soc with
+#      embedded in rtl/xilian32_boot_rom.sv (default lines are NOP fill);
+#   3. build and run tb_xilian32_soc_bootrom: xilian32_soc with
 #      BOOT_ROM_ENABLE=1, zero memory preload, core boots at FFFFFFF0 and
 #      the testbench decodes the marker from uart_txd_o with 8N1 timing.
 # Transcript: build/soc_uart_bootrom_run.log.
@@ -24,7 +24,7 @@ $nasm = (Get-Command nasm -ErrorAction SilentlyContinue).Source
 if (-not $nasm) { $nasm = 'C:\Strawberry\c\bin\nasm.exe' }
 $asm = Join-Path $root 'sim\tests\soc_uart_hello.asm'
 $bin = Join-Path $build 'soc_bootrom.bin'
-$romRtl = Join-Path $root 'rtl\xianli32_boot_rom.sv'
+$romRtl = Join-Path $root 'rtl\xilian32_boot_rom.sv'
 
 "== assembling boot ROM image (NASM -DBOOTROM) ==" | Tee-Object -FilePath $log -Append
 & $nasm -f bin -DBOOTROM -o $bin $asm 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
@@ -81,34 +81,34 @@ if (($bad -ne 0) -or ($checked -ne $rtlLines.Count)) {
 
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 $files = @(
-  (Join-Path $root 'rtl\xianli32_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_dec_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_alu.sv'),
-  (Join-Path $root 'rtl\xianli32_decoder.sv'),
-  (Join-Path $root 'rtl\xianli32_mem.sv'),
-  (Join-Path $root 'rtl\xianli32_muldiv.sv'),
-  (Join-Path $root 'rtl\xianli32_mmu.sv'),
-  (Join-Path $root 'rtl\xianli32_tlb.sv'),
-  (Join-Path $root 'rtl\xianli32_core.sv'),
-  (Join-Path $root 'rtl\xianli32_bringup_ram.sv'),
-  (Join-Path $root 'rtl\xianli32_uart16550.sv'),
-  (Join-Path $root 'rtl\xianli32_boot_rom.sv'),
-  (Join-Path $root 'rtl\xianli32_pic8259.sv'),
-  (Join-Path $root 'rtl\xianli32_pit8254.sv'),
-  (Join-Path $root 'rtl\xianli32_soc.sv'),
-  (Join-Path $root 'sim\tb_xianli32_soc_bootrom.sv')
+  (Join-Path $root 'rtl\xilian32_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_dec_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_alu.sv'),
+  (Join-Path $root 'rtl\xilian32_decoder.sv'),
+  (Join-Path $root 'rtl\xilian32_mem.sv'),
+  (Join-Path $root 'rtl\xilian32_muldiv.sv'),
+  (Join-Path $root 'rtl\xilian32_mmu.sv'),
+  (Join-Path $root 'rtl\xilian32_tlb.sv'),
+  (Join-Path $root 'rtl\xilian32_core.sv'),
+  (Join-Path $root 'rtl\xilian32_bringup_ram.sv'),
+  (Join-Path $root 'rtl\xilian32_uart16550.sv'),
+  (Join-Path $root 'rtl\xilian32_boot_rom.sv'),
+  (Join-Path $root 'rtl\xilian32_pic8259.sv'),
+  (Join-Path $root 'rtl\xilian32_pit8254.sv'),
+  (Join-Path $root 'rtl\xilian32_soc.sv'),
+  (Join-Path $root 'sim\tb_xilian32_soc_bootrom.sv')
 )
-'== building xianli32_soc boot ROM test ==' | Tee-Object -FilePath $log -Append
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_soc_bootrom --Mdir $obj -o xianli32_soc_bootrom.exe --build-jobs 2 @files 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
+'== building xilian32_soc boot ROM test ==' | Tee-Object -FilePath $log -Append
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xilian32_soc_bootrom --Mdir $obj -o xilian32_soc_bootrom.exe --build-jobs 2 @files 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
 if ($LASTEXITCODE -ne 0) {
   'BUILD FAIL' | Tee-Object -FilePath $log -Append
   Write-Output 'SOC UART BOOTROM TEST FAIL'; exit 1
 }
 
-'== running xianli32_soc boot ROM test ==' | Tee-Object -FilePath $log -Append
+'== running xilian32_soc boot ROM test ==' | Tee-Object -FilePath $log -Append
 Push-Location $root
 try {
-  & (Join-Path $obj 'xianli32_soc_bootrom.exe') 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
+  & (Join-Path $obj 'xilian32_soc_bootrom.exe') 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
   $rc = $LASTEXITCODE
 } finally {
   Pop-Location

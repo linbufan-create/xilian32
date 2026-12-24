@@ -1,4 +1,4 @@
-"""Independent, bounded protected-mode reference for Xianli-32 bring-up tests.
+"""Independent, bounded protected-mode reference for Xilian-32 bring-up tests.
 
 This is a hand-written instruction interpreter used only to produce golden
 traces for small directed tests.  It was written from the Intel SDM and the
@@ -1105,7 +1105,7 @@ def run_image(image_path: str | Path, output_path: str | Path,
     if m.last_reason and not m.terminal_df_expected:
         raise RuntimeError(f"terminal fault in reference: {m.last_reason}")
     result = {
-        "schema": "xianli32-pm-golden-v1",
+        "schema": "xilian32-pm-golden-v1",
         "source": "verification/ref/pm_ref.py (hand-written SDM interpreter; not RTL/QEMU derived)",
         "image": Path(image_path).name,
         "reset": {"eip": hx(RESET_EIP), "cr0": hx(RESET_CR0), "eflags": hx(RESET_EFLAGS),

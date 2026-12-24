@@ -1,4 +1,4 @@
-# Xianli-32
+# Xilian-32
 
 ### One CPU. Multiple FPGAs. Infinite Possibilities.
 
@@ -24,7 +24,7 @@ Write Once, Run Across FPGAs.
                        |              |
         +--------------+              +---------------+
         |                                             |
-  xianli32_soc                               xianli32_tn20_system
+  xilian32_soc                               xilian32_tn20_system
   Simulation path                            Tang Nano 20K path
   core + MMU/TLB                             compact + iterative mul/div
   RAM + optional ROM                         boot ROM + scratch or SDRAM
@@ -51,7 +51,7 @@ pwsh -NoProfile -File scripts/build_tn20.ps1 -Loader
 pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/hello.c -WaitForHalt
 ```
 
-The example sums 7 through 22 and prints `Xianli C sum=0xE8`. The [SDRAM sweep](docs/tn20_sdram.md) is a separate build that overwrites memory on reset.
+The example sums 7 through 22 and prints `Xilian C sum=0xE8`. The [SDRAM sweep](docs/tn20_sdram.md) is a separate build that overwrites memory on reset.
 
 ## Roadmap
 
@@ -77,7 +77,7 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 <details>
 <summary>中文技术说明 · 仿真核心、板级实现与验证方法</summary>
 
-星璃核是一个用 SystemVerilog 从零实现的 32 位 IA-32 兼容软核及配套的仿真优先片上系统。RTL 不依赖厂商处理器 IP，统一使用 `xianli32_` 前缀。核心采用顺序流水线，取指和译码可与上一条指令的多周期执行重叠，外围包含自研内存接口、分页与地址转换单元、中断控制器、定时器、串口和引导逻辑。
+星璃核是一个用 SystemVerilog 从零实现的 32 位 IA-32 兼容软核及配套的仿真优先片上系统。RTL 不依赖厂商处理器 IP，统一使用 `xilian32_` 前缀。核心采用顺序流水线，取指和译码可与上一条指令的多周期执行重叠，外围包含自研内存接口、分页与地址转换单元、中断控制器、定时器、串口和引导逻辑。
 
 主树 `rtl/` 包含 16 个 RTL 模块。流水线配置、适用条件与边界见 [pipeline.md](docs/pipeline.md)。
 
@@ -107,13 +107,13 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 
 ### 片上系统与外设
 
-`xianli32_soc` 将处理器核心与自研外设连接为可仿真运行的 bring-up 平台：
+`xilian32_soc` 将处理器核心与自研外设连接为可仿真运行的 bring-up 平台：
 
-- **片上引导内存**：`xianli32_bringup_ram` 是参数化多存储体同步内存，默认 256 KiB。取指口每次返回 16 字节对齐指令行，数据口按 32 位字访问，可经预载口写入初始程序与数据。
-- **可选启动 ROM**：`xianli32_boot_rom` 映射到高 64 KiB 地址窗口，复位向量位于 ROM 顶端。ROM 内的 16 位实模式引导程序初始化串口并发送固定问候串，用于验证真实冷启动取指路径。
-- **16550 兼容串口**：`xianli32_uart16550` 实现 COM1 常用寄存器、收发 FIFO、固定 8N1 帧格式、可编程整数分频、回环模式、错误状态与收发中断。收发数据经内部移位寄存器串行发送或采样，对外提供 `txd`/`rxd` 引脚。发送位时钟由自由运行的分频器产生，从空闲启动时首帧起始位宽度会随启动相位变化；精确行为与适用边界见[独立时序审查](docs/verification.md)。
-- **8259A 兼容中断控制器**：`xianli32_pic8259` 在一个模块内实现主从级联两片，支持初始化命令、中断屏蔽、边沿或电平触发、固定优先级、IRR/ISR/IMR 访问、普通与指定 EOI、指定基础向量，以及主片 IR2 级联和特殊全嵌套模式。
-- **8254 兼容定时器**：`xianli32_pit8254` 实现三个 16 位减计数通道，支持模式 0、2、3、4、二进制计数、门控、计数锁存与分两次读写，通道 0 的脉冲驱动主片 IRQ0。
+- **片上引导内存**：`xilian32_bringup_ram` 是参数化多存储体同步内存，默认 256 KiB。取指口每次返回 16 字节对齐指令行，数据口按 32 位字访问，可经预载口写入初始程序与数据。
+- **可选启动 ROM**：`xilian32_boot_rom` 映射到高 64 KiB 地址窗口，复位向量位于 ROM 顶端。ROM 内的 16 位实模式引导程序初始化串口并发送固定问候串，用于验证真实冷启动取指路径。
+- **16550 兼容串口**：`xilian32_uart16550` 实现 COM1 常用寄存器、收发 FIFO、固定 8N1 帧格式、可编程整数分频、回环模式、错误状态与收发中断。收发数据经内部移位寄存器串行发送或采样，对外提供 `txd`/`rxd` 引脚。发送位时钟由自由运行的分频器产生，从空闲启动时首帧起始位宽度会随启动相位变化；精确行为与适用边界见[独立时序审查](docs/verification.md)。
+- **8259A 兼容中断控制器**：`xilian32_pic8259` 在一个模块内实现主从级联两片，支持初始化命令、中断屏蔽、边沿或电平触发、固定优先级、IRR/ISR/IMR 访问、普通与指定 EOI、指定基础向量，以及主片 IR2 级联和特殊全嵌套模式。
+- **8254 兼容定时器**：`xilian32_pit8254` 实现三个 16 位减计数通道，支持模式 0、2、3、4、二进制计数、门控、计数锁存与分两次读写，通道 0 的脉冲驱动主片 IRQ0。
 - **SoC 集成**：CPU 字节端口访问映射到定时器通道 0、串口和中断控制器寄存器；PIC 的 `INT`、向量与核心应答直接相连，PIT 与 UART 中断线接入 PIC。复位、取指、数据访问与中断链路共用同一套顶层时钟，测试台可通过顶层引脚收发串口数据并预装内存。
 
 上述仿真 SoC 不包含 DDR 控制器、块设备、显示设备或外部总线桥，没有上板实现。
@@ -152,22 +152,22 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 
 | 路径 | 内容 |
 |---|---|
-| `rtl/xianli32_pkg.sv` | 共享类型、常量、异常号、总线与轨迹结构 |
-| `rtl/xianli32_dec_pkg.sv` | 译码器到核心的控制包与操作枚举 |
-| `rtl/xianli32_decoder.sv` | 字节串行变长指令译码器 |
-| `rtl/xianli32_core.sv` | 顺序流水线与多周期执行后端 |
-| `rtl/xianli32_alu.sv` | 组合整数 ALU 与标志生成 |
-| `rtl/xianli32_regfile.sv` | 16 x 32 寄存器堆 |
-| `rtl/xianli32_muldiv.sv` | 组合乘除单元 |
-| `rtl/xianli32_mem.sv` | 数据访存对齐与字节通道拼接单元 |
-| `rtl/xianli32_uart16550.sv` | 16550 兼容串口 |
-| `rtl/xianli32_pic8259.sv` | 级联 8259A 兼容中断控制器 |
-| `rtl/xianli32_pit8254.sv` | 三通道 8254 兼容定时器 |
-| `rtl/xianli32_bringup_ram.sv` | 参数化片上引导内存 |
-| `rtl/xianli32_boot_rom.sv` | 高地址窗口引导 ROM |
-| `rtl/xianli32_soc.sv` | 核心、内存与外设的 SoC 集成 |
-| `rtl/xianli32_mmu.sv` | 分页检查与两级页表遍历 |
-| `rtl/xianli32_tlb.sv` | 快照式翻译缓存与失效逻辑 |
+| `rtl/xilian32_pkg.sv` | 共享类型、常量、异常号、总线与轨迹结构 |
+| `rtl/xilian32_dec_pkg.sv` | 译码器到核心的控制包与操作枚举 |
+| `rtl/xilian32_decoder.sv` | 字节串行变长指令译码器 |
+| `rtl/xilian32_core.sv` | 顺序流水线与多周期执行后端 |
+| `rtl/xilian32_alu.sv` | 组合整数 ALU 与标志生成 |
+| `rtl/xilian32_regfile.sv` | 16 x 32 寄存器堆 |
+| `rtl/xilian32_muldiv.sv` | 组合乘除单元 |
+| `rtl/xilian32_mem.sv` | 数据访存对齐与字节通道拼接单元 |
+| `rtl/xilian32_uart16550.sv` | 16550 兼容串口 |
+| `rtl/xilian32_pic8259.sv` | 级联 8259A 兼容中断控制器 |
+| `rtl/xilian32_pit8254.sv` | 三通道 8254 兼容定时器 |
+| `rtl/xilian32_bringup_ram.sv` | 参数化片上引导内存 |
+| `rtl/xilian32_boot_rom.sv` | 高地址窗口引导 ROM |
+| `rtl/xilian32_soc.sv` | 核心、内存与外设的 SoC 集成 |
+| `rtl/xilian32_mmu.sv` | 分页检查与两级页表遍历 |
+| `rtl/xilian32_tlb.sv` | 快照式翻译缓存与失效逻辑 |
 | [fpga/common/](fpga/common/README.md) | 可移植精简核平台入口、ROM 与字存储接口、仿真和跨器件族逻辑映射说明 |
 | `fpga/rtl/` | 板级精简执行引擎、迭代乘除单元和 32 位 SDR SDRAM 控制器 |
 | `fpga/tang_nano_20k/` | 板级顶层、引脚和时钟约束、NASM 启动程序 |

@@ -1,5 +1,5 @@
 ; soc_irq_selftest.asm -- end-to-end interrupt self-test program for the
-; Xianli-32 bring-up SoC (xianli32_soc: real core + real 8259A PIC pair +
+; Xilian-32 bring-up SoC (xilian32_soc: real core + real 8259A PIC pair +
 ; real 8254 PIT + real 16550 COM1 UART + bring-up RAM).
 ;
 ; Flow:

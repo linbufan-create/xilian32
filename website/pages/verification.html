@@ -13,7 +13,7 @@ pwsh -NoProfile -File scripts/synth_platform.ps1 -Family all</pre>
 <a href="${src}fpga/common/README.md">Read the test conditions ↗</a></section>
 <section class="block"><h2>Read the evidence</h2><div class="pair">
 <article><small>01 / Lint</small><h3>Elaboration</h3><p>Verilator checks the simulation SoC, individual blocks and board tops. Lint cannot determine pin compatibility or physical timing.</p><a href="${src}scripts/lint.ps1">See targets ↗</a></article>
-<article><small>02 / Simulation</small><h3>Pin-level tests</h3><p>The SDRAM model checks refresh and masks. The loader test sends bytes over simulated UART pins, rejects bad CRCs and runs C guests.</p><a href="${src}sim/tb_xianli32_tn20_sdram.sv">Read testbench ↗</a></article>
+<article><small>02 / Simulation</small><h3>Pin-level tests</h3><p>The SDRAM model checks refresh and masks. The loader test sends bytes over simulated UART pins, rejects bad CRCs and runs C guests.</p><a href="${src}sim/tb_xilian32_tn20_sdram.sv">Read testbench ↗</a></article>
 <article><small>03 / Implementation</small><h3>Gowin build</h3><p>The loader report records 6,813 of 20,736 logic resources and no setup or hold violations on constrained paths at 27 MHz. PR1014 and incomplete interface timing coverage remain open.</p><a href="${docs}tn20_loader.md">Read configuration notes ↗</a></article>
 <article><small>04 / Physical board</small><h3>Serial observation</h3><p>Local board tests recorded a 1 MiB transfer with a C program and padding. The ROM checked the full image. The program executed only its code portion.</p><a href="${docs}verification.md">Inspect the ledger ↗</a></article>
 </div></section>

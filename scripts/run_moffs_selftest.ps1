@@ -28,24 +28,24 @@ for ($i = 0; $i -lt $bytes.Length; $i += 16) {
 
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 $files = @(
-  (Join-Path $root 'rtl\xianli32_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_dec_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_alu.sv'),
-  (Join-Path $root 'rtl\xianli32_decoder.sv'),
-  (Join-Path $root 'rtl\xianli32_mem.sv'),
-  (Join-Path $root 'rtl\xianli32_muldiv.sv'),
-  (Join-Path $root 'rtl\xianli32_mmu.sv'),
-  (Join-Path $root 'rtl\xianli32_tlb.sv'),
-  (Join-Path $root 'rtl\xianli32_core.sv'),
-  (Join-Path $root 'sim\tb_xianli32_moffs.sv')
+  (Join-Path $root 'rtl\xilian32_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_dec_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_alu.sv'),
+  (Join-Path $root 'rtl\xilian32_decoder.sv'),
+  (Join-Path $root 'rtl\xilian32_mem.sv'),
+  (Join-Path $root 'rtl\xilian32_muldiv.sv'),
+  (Join-Path $root 'rtl\xilian32_mmu.sv'),
+  (Join-Path $root 'rtl\xilian32_tlb.sv'),
+  (Join-Path $root 'rtl\xilian32_core.sv'),
+  (Join-Path $root 'sim\tb_xilian32_moffs.sv')
 )
-Write-Output '== building xianli32_core moffs selftest =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_moffs --Mdir $obj -o xianli32_moffs.exe --build-jobs 2 @files 2>&1 | Select-Object -Last 2
+Write-Output '== building xilian32_core moffs selftest =='
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xilian32_moffs --Mdir $obj -o xilian32_moffs.exe --build-jobs 2 @files 2>&1 | Select-Object -Last 2
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
-Write-Output '== running xianli32_core moffs selftest =='
+Write-Output '== running xilian32_core moffs selftest =='
 Push-Location $root
 try {
-  & (Join-Path $obj 'xianli32_moffs.exe')
+  & (Join-Path $obj 'xilian32_moffs.exe')
   $rc = $LASTEXITCODE
 } finally {
   Pop-Location
@@ -53,7 +53,7 @@ try {
 if ($rc -ne 0) { Write-Output 'MOFFS SELFTEST FAIL'; exit 1 }
 Write-Output '== running illegal LOCK prefix negative tests (F0 A0..A3) =='
 for ($case = 0; $case -lt 4; $case++) {
-  & (Join-Path $obj 'xianli32_moffs.exe') "+ILLEGAL=$case"
+  & (Join-Path $obj 'xilian32_moffs.exe') "+ILLEGAL=$case"
   if ($LASTEXITCODE -ne 0) { Write-Output "MOFFS ILLEGAL PREFIX CASE $case FAIL"; exit 1 }
 }
 Write-Output 'MOFFS SELFTEST ALL PASS (positive + 4 illegal prefix cases)'

@@ -1,4 +1,4 @@
-; far_flags_smoke.asm -- directed self-test for the Xianli-32 flags policy and
+; far_flags_smoke.asm -- directed self-test for the Xilian-32 flags policy and
 ; far CALL/RETF slice. Real mode + ring-0 protected mode, ASCII only.
 ; Success path ends in a deliberate real-mode far CALL #SS (terminal): the TB
 ; checks the final EAX, exc_trace vector counts, the saved fault EIP and stack

@@ -1,4 +1,4 @@
-"""Independent golden reference for Xianli-32 M2, first integer/string slice.
+"""Independent golden reference for Xilian-32 M2, first integer/string slice.
 
 Written from the Intel SDM encoding/flag rules and the M2 slice contract
 agreed with the RTL owner.  It shares only the M1 memory/trace container and
@@ -44,7 +44,7 @@ SHIFT_UNDEF = AF_B  # + OF when count != 1
 # Verification-side deterministic port-I/O slave model (see tb_m2_golden.sv).
 # Only ports 0x0090 and 0x0190 are writable scratch latches; the fixed read
 # ports model external devices.  The CPU contract is the SDM IN/OUT behaviour
-# plus the agreed right-justified xianli32_io_req_t: 8/16-bit writes carry the
+# plus the agreed right-justified xilian32_io_req_t: 8/16-bit writes carry the
 # zero-extended value, and IN writes only AL/AX (or EAX for 0x66) from the
 # right-justified response.  No flags are changed.
 IO_FIXED_READ = {

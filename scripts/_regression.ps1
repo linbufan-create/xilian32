@@ -1,6 +1,6 @@
 # Common PowerShell 7 scheduler. Each test has its own pwsh, cwd and log.
 # Group by input index when reporting so timing never changes the summary.
-function Invoke-XianliRegression {
+function Invoke-XilianRegression {
   param(
     [Parameter(Mandatory)] [System.IO.FileInfo[]]$Scripts,
     [Parameter(Mandatory)] [string]$LogDir,

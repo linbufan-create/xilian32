@@ -1,8 +1,8 @@
 # run_soc_irq_test.ps1 -- assemble, build and run the end-to-end SoC
 # PIC/PIT/UART interrupt self-test. ASCII only.
 #   sim/tests/soc_irq_selftest.asm -> build/soc_irq_selftest.bin/hex
-#   real xianli32_core + xianli32_soc(+pic8259+pit8254+16550)
-#     + tb_xianli32_soc_irq
+#   real xilian32_core + xilian32_soc(+pic8259+pit8254+16550)
+#     + tb_xilian32_soc_irq
 # Full build/run transcript is kept in build/soc_irq_run.log.
 # Requires NASM (PATH, else Strawberry Perl's nasm) and MSYS2 Verilator.
 $ErrorActionPreference = 'Stop'
@@ -33,7 +33,7 @@ if ($rc -ne 0) {
 }
 
 # Convert the flat binary to a 1024-word (4 KiB) little-endian hex image
-# consumed by tb_xianli32_soc_irq.sv via $readmemh.
+# consumed by tb_xilian32_soc_irq.sv via $readmemh.
 $bytes = [System.IO.File]::ReadAllBytes($bin)
 "program binary: $($bytes.Length) bytes" | Tee-Object -FilePath $log -Append
 if (($bytes.Length -lt 1) -or ($bytes.Length -gt 4096)) {
@@ -56,25 +56,25 @@ for ($w = 0; $w -lt 1024; $w++) {
 # Clean rebuild avoids the Windows incremental make stale-object issue.
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 $files = @(
-  (Join-Path $root 'rtl\xianli32_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_dec_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_alu.sv'),
-  (Join-Path $root 'rtl\xianli32_decoder.sv'),
-  (Join-Path $root 'rtl\xianli32_mem.sv'),
-  (Join-Path $root 'rtl\xianli32_muldiv.sv'),
-  (Join-Path $root 'rtl\xianli32_mmu.sv'),
-  (Join-Path $root 'rtl\xianli32_tlb.sv'),
-  (Join-Path $root 'rtl\xianli32_core.sv'),
-  (Join-Path $root 'rtl\xianli32_bringup_ram.sv'),
-  (Join-Path $root 'rtl\xianli32_uart16550.sv'),
-  (Join-Path $root 'rtl\xianli32_boot_rom.sv'),
-  (Join-Path $root 'rtl\xianli32_pic8259.sv'),
-  (Join-Path $root 'rtl\xianli32_pit8254.sv'),
-  (Join-Path $root 'rtl\xianli32_soc.sv'),
-  (Join-Path $root 'sim\tb_xianli32_soc_irq.sv')
+  (Join-Path $root 'rtl\xilian32_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_dec_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_alu.sv'),
+  (Join-Path $root 'rtl\xilian32_decoder.sv'),
+  (Join-Path $root 'rtl\xilian32_mem.sv'),
+  (Join-Path $root 'rtl\xilian32_muldiv.sv'),
+  (Join-Path $root 'rtl\xilian32_mmu.sv'),
+  (Join-Path $root 'rtl\xilian32_tlb.sv'),
+  (Join-Path $root 'rtl\xilian32_core.sv'),
+  (Join-Path $root 'rtl\xilian32_bringup_ram.sv'),
+  (Join-Path $root 'rtl\xilian32_uart16550.sv'),
+  (Join-Path $root 'rtl\xilian32_boot_rom.sv'),
+  (Join-Path $root 'rtl\xilian32_pic8259.sv'),
+  (Join-Path $root 'rtl\xilian32_pit8254.sv'),
+  (Join-Path $root 'rtl\xilian32_soc.sv'),
+  (Join-Path $root 'sim\tb_xilian32_soc_irq.sv')
 )
-'== building xianli32_soc IRQ test ==' | Tee-Object -FilePath $log -Append
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_soc_irq --Mdir $obj -o xianli32_soc_irq.exe --build-jobs 2 @files 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
+'== building xilian32_soc IRQ test ==' | Tee-Object -FilePath $log -Append
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xilian32_soc_irq --Mdir $obj -o xilian32_soc_irq.exe --build-jobs 2 @files 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
 $rc = $LASTEXITCODE
 if ($rc -ne 0) {
   'BUILD FAIL' | Tee-Object -FilePath $log -Append
@@ -82,10 +82,10 @@ if ($rc -ne 0) {
   Write-Output 'SOC IRQ TEST FAIL'; exit 1
 }
 
-'== running xianli32_soc IRQ test ==' | Tee-Object -FilePath $log -Append
+'== running xilian32_soc IRQ test ==' | Tee-Object -FilePath $log -Append
 Push-Location $root
 try {
-  & (Join-Path $obj 'xianli32_soc_irq.exe') 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
+  & (Join-Path $obj 'xilian32_soc_irq.exe') 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
   $rc = $LASTEXITCODE
 } finally {
   Pop-Location

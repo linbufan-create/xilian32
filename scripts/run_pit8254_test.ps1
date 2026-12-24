@@ -1,4 +1,4 @@
-# run_pit8254_test.ps1 -- lint, build and run the xianli32_pit8254 unit test.
+# run_pit8254_test.ps1 -- lint, build and run the xilian32_pit8254 unit test.
 # ASCII only. Uses the MSYS2 Verilator binary directly with VERILATOR_ROOT set.
 # Log: build/pit8254_test.log
 $ErrorActionPreference = 'Stop'
@@ -25,11 +25,11 @@ $env:PATH = $shim + ';' + $env:PATH
 $obj = Join-Path $build 'obj_dir'
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 
-$rtl = Join-Path $root 'rtl\xianli32_pit8254.sv'
-$tb  = Join-Path $root 'sim\tb_xianli32_pit8254.sv'
+$rtl = Join-Path $root 'rtl\xilian32_pit8254.sv'
+$tb  = Join-Path $root 'sim\tb_xilian32_pit8254.sv'
 
-Write-Output '== lint xianli32_pit8254 (RTL only, -Wall) ==' | Tee-Object -FilePath $log -Append
-$lintOut = & $verilator --lint-only -Wall --top-module xianli32_pit8254 $rtl 2>&1 | ForEach-Object { "$_" }
+Write-Output '== lint xilian32_pit8254 (RTL only, -Wall) ==' | Tee-Object -FilePath $log -Append
+$lintOut = & $verilator --lint-only -Wall --top-module xilian32_pit8254 $rtl 2>&1 | ForEach-Object { "$_" }
 $lintCode = $LASTEXITCODE
 $lintOut | Tee-Object -FilePath $log -Append
 if ($lintCode -ne 0 -or ($lintOut -match '%Warning|%Error')) {
@@ -38,8 +38,8 @@ if ($lintCode -ne 0 -or ($lintOut -match '%Warning|%Error')) {
 }
 Write-Output 'RTL LINT CLEAN (0 warnings, 0 errors)' | Tee-Object -FilePath $log -Append
 
-Write-Output '== building xianli32_pit8254 test ==' | Tee-Object -FilePath $log -Append
-$buildOut = & $verilator --binary --timing -Wall -Wno-fatal --top-module tb_xianli32_pit8254 --Mdir $obj -o xianli32_pit8254_test.exe --build-jobs 2 @($rtl, $tb) 2>&1 | ForEach-Object { "$_" }
+Write-Output '== building xilian32_pit8254 test ==' | Tee-Object -FilePath $log -Append
+$buildOut = & $verilator --binary --timing -Wall -Wno-fatal --top-module tb_xilian32_pit8254 --Mdir $obj -o xilian32_pit8254_test.exe --build-jobs 2 @($rtl, $tb) 2>&1 | ForEach-Object { "$_" }
 $buildCode = $LASTEXITCODE
 if ($buildCode -ne 0) {
   $buildOut | Tee-Object -FilePath $log -Append
@@ -54,8 +54,8 @@ if ($tbWarn.Count -gt 0) {
   Write-Output 'BUILD OK (0 Verilator warnings)' | Tee-Object -FilePath $log -Append
 }
 
-Write-Output '== running xianli32_pit8254 test ==' | Tee-Object -FilePath $log -Append
-$runOut = & (Join-Path $obj 'xianli32_pit8254_test.exe') 2>&1 | ForEach-Object { "$_" }
+Write-Output '== running xilian32_pit8254 test ==' | Tee-Object -FilePath $log -Append
+$runOut = & (Join-Path $obj 'xilian32_pit8254_test.exe') 2>&1 | ForEach-Object { "$_" }
 $runCode = $LASTEXITCODE
 $runOut | Tee-Object -FilePath $log -Append
 if ($runCode -ne 0 -or -not ($runOut -match 'RESULT PASS')) {

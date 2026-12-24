@@ -16,10 +16,10 @@ try {
   Write-Output "Reports $out"
   & yosys -V
   if ($LASTEXITCODE) { throw 'Yosys unavailable' }
-  $read = 'read_slang --top xianli32_platform -f fpga/common/platform.f'
+  $read = 'read_slang --top xilian32_platform -f fpga/common/platform.f'
   foreach ($target in $flows.Keys) {
     if ($Family -ne 'all' -and $Family -ne $target) { continue }
-    $cmd = "$read; $($flows[$target]) -top xianli32_platform; check -assert; stat"
+    $cmd = "$read; $($flows[$target]) -top xilian32_platform; check -assert; stat"
     & yosys -Q -l "$out/$target.log" -p $cmd 2>&1 | Select-Object -Last 14
     if ($LASTEXITCODE) { throw "Mapping failed for $target" }
     Write-Output "Mapped $target"

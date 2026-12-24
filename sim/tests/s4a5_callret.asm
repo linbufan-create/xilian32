@@ -1,4 +1,4 @@
-; S4a5 CALL/RET boundary directed guest. Real xianli32_soc, protected mode.
+; S4a5 CALL/RET boundary directed guest. Real xilian32_soc, protected mode.
 ; Near CALL/RET: true CPL3/IOPL3 via TSS. Far CALL/RETF: CPL0 same-ring.
 ; One mode-4 PIT one-shot per positive observation; counts are tuned from RAM
 ; cells at TUNE_BASE, preloaded by the top-level TB through the boot port.

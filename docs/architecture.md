@@ -1,4 +1,4 @@
-# 星璃核 Xianli-32 架构蓝图
+# 星璃核 Xilian-32 架构蓝图
 
 > **当前发布基线 (D2a 文档统一已完成, 等待 root 整体裁定; 主树 RTL 未提升, 未正式发布; 2026-12-19; 优先于下方所有历史现状段)**: 唯一 canonical 已验收 RTL 是只读快照 [xianli32_s4a5_callret_4a977ced3acb](../snapshots/xianli32_s4a5_callret_4a977ced3acb/) 的 16 个 RTL 文件, 聚合 SHA256 `4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c`, core `f26d18f7...2976501`; 最新已接受软件切片是该 RTL 上的 D1 真实 C 裸机烟测 (官方 123 PASS / 0 FAIL, root 2026-12-19 14:30 仅接受该功能切片). 完整索引与严格边界见 [release_baseline.md](release_baseline.md), 官方记录见 [verification.md](verification.md) v3.17 (UART 独立时序审查第 0.13p 节, D2b 独立只读复核第 0.13q 节). 主树 rtl 仍是旧 final_251c67c5 14 模块基线; D2a 只统一文档, 不改 RTL/冻结快照/官方证据, D2b 隔离只读候选已提交独立复核, 未验收未提升. 当前唯一执行模型仍是串行多周期 FSM; 已具分页原型/TLB 草案/ring3/PIT 唤醒/CALL-RET 中断交付等阶段切片, 但未完成完整 i386/RTOS/真实 Linux/FPGA. 下方 v0.9 及更早的“当前状态”全部降为历史记录; 第 1 节起 v1 蓝图中未实现部分仍是远期设计, 不得读成现状.
 >
@@ -15,9 +15,9 @@
 > v0.6 历史记录(已被上段取代):冻结核心 e102 上 15 项脚本全 PASS,独立验证 M1 12/12、M2 23/23、PM 14/14、IRQ 10/10 共 59/59,SoC 三个独立外设场景通过。
 >
 > v0.5 历史记录(已被上段取代):
-> 状态: **架构蓝图 + 已落地的 M0/M1 与 M2 若干纵切片**。当前真实可运行并通过实跑检查的是:`xianli32_pkg`、`xianli32_alu`、`xianli32_regfile`、多周期执行核心 `xianli32_core`(M1 实模式整数;M2 移位/乘除/字符串/端口 I/O;保护模式首版:段缓存、GDT/IDT、CR0.PE、远 JMP、INT/IRETD、异常交付)、`xianli32_mem`、`xianli32_muldiv`、`xianli32_boot_rom`、`xianli32_uart16550`(SoC COM1 轮询 TX)、`xianli32_bringup_ram` 与 `xianli32_soc`。分页/TLB/PTW、ring3/TSS、far CALL/RETF、外部硬件中断、8259/8254、C/RTOS、Linux 启动、最终主存与 FPGA 综合尚未实现。本文任何性能/资源数字都是估算或目标,不是实测结论;已实测命令与日志见 README。
+> 状态: **架构蓝图 + 已落地的 M0/M1 与 M2 若干纵切片**。当前真实可运行并通过实跑检查的是:`xilian32_pkg`、`xilian32_alu`、`xilian32_regfile`、多周期执行核心 `xilian32_core`(M1 实模式整数;M2 移位/乘除/字符串/端口 I/O;保护模式首版:段缓存、GDT/IDT、CR0.PE、远 JMP、INT/IRETD、异常交付)、`xilian32_mem`、`xilian32_muldiv`、`xilian32_boot_rom`、`xilian32_uart16550`(SoC COM1 轮询 TX)、`xilian32_bringup_ram` 与 `xilian32_soc`。分页/TLB/PTW、ring3/TSS、far CALL/RETF、外部硬件中断、8259/8254、C/RTOS、Linux 启动、最终主存与 FPGA 综合尚未实现。本文任何性能/资源数字都是估算或目标,不是实测结论;已实测命令与日志见 README。
 
-星璃核 Xianli-32(前缀 `xianli32_`, RTL 顶层 `xianli32_core`)是一个从零设计的、仿真优先且可综合的 32 位 IA-32 软核。目标是让它在自研 SoC 上启动真实的 32 位 Linux 内核并进入 BusyBox shell;近期落点是 QEMU 之外的纯 RTL 仿真,远期是把同一份 RTL 综合到 FPGA。实现路线按用户拍板:**执行模型选择串行,先把串行版功能做完、能跑起来,之后再优化**。
+星璃核 Xilian-32(前缀 `xilian32_`, RTL 顶层 `xilian32_core`)是一个从零设计的、仿真优先且可综合的 32 位 IA-32 软核。目标是让它在自研 SoC 上启动真实的 32 位 Linux 内核并进入 BusyBox shell;近期落点是 QEMU 之外的纯 RTL 仿真,远期是把同一份 RTL 综合到 FPGA。实现路线按用户拍板:**执行模型选择串行,先把串行版功能做完、能跑起来,之后再优化**。
 
 **实现现状与蓝图的关系(务必分清):** 当前唯一的执行模型是**串行多周期 FSM**:一次只执行一条指令,做完并提交后再取/执行下一条,不引入多条指令重叠执行,不为吞吐做流水线。它由字节串行变长译码、16B 行取指前端和数据引擎组成;这不是缺陷,而是用户 2026-12-18 22:20 明确的 v1 基线路线:"处理器执行模型选串行,先让串行版功能做完、能跑起来,之后再优化"。不提前为面积/时序大改现有组合乘除等功能实现。**M0/M1 已闭环**:核内 smoke 169 条提交、SoC 20 条提交 smoke、验证侧 M1 独立 golden 12/12。**M2 已实跑通过的纵切片**:整数/位/乘除/字符串/端口 I/O 与 A0-A3 直址传送(`scripts/run_m2_selftest.ps1` 300 提交、`run_moffs_selftest.ps1` 71 提交;验证侧旧快照 M2 23/23,新快照待复跑),保护模式首版(`scripts/run_protected_smoke.ps1` 1135 提交、17 异常、验证侧 T-PM 14/14),far CALL/RETF/标志写掩码/外部 IRQ 定向(`run_far_flags_test.ps1`、`run_ext_irq_test.ps1`,验证侧旧快照 IRQ 10/10),以及真实 16550/8259/8254 与 SoC 的轮询/ROM 冷启动/IRQ 自检(见 README)。ring3/TSS、分页/TLB/PTW、实模式 IVT/NMI/可唤醒 HLT、最终主存、C/RTOS、FPGA 综合与真实 Linux 仍未实现。本文中流水线、微码、TLB、store buffer 等是远期参考,不是当前 RTL 现状。
 
@@ -76,7 +76,7 @@
 
 ### 2.1 复位状态
 
-复位后 CR0=0x60000010(ET=1,CD=1,NW=1,PE=0),EFLAGS=0x00000002,CS 隐藏基址=0xFFFF0000,EIP=0x0000FFF0,物理取指从 0xFFFFFFF0 开始;其余段基址=0、limit=0xFFFF(实模式可写)。`xianli32_pkg` 的 `RESET_*` 常量是唯一来源。复位后先执行 ROM 顶端 16 字节的近跳转,跳到高 64KB ROM 窗口内的 16 位引导桩(见第 6 节)。
+复位后 CR0=0x60000010(ET=1,CD=1,NW=1,PE=0),EFLAGS=0x00000002,CS 隐藏基址=0xFFFF0000,EIP=0x0000FFF0,物理取指从 0xFFFFFFF0 开始;其余段基址=0、limit=0xFFFF(实模式可写)。`xilian32_pkg` 的 `RESET_*` 常量是唯一来源。复位后先执行 ROM 顶端 16 字节的近跳转,跳到高 64KB ROM 窗口内的 16 位引导桩(见第 6 节)。
 
 ### 2.2 CPL 与描述符缓存
 
@@ -100,7 +100,7 @@
 ### 3.1 精确定义
 
 对一条普通宏指令:
-- 若它在执行中产生同步 fault(#DE/#UD/#GP/#SS/#NP/#PF 或 data 侧 #MC),它不产生任何架构提交:不写目的寄存器/标志,不发普通 `xianli32_trace_t.valid`,只产生一次 `xianli32_exc_trace_t.valid`,其中 `saved_eip` 为压栈返回地址(故障指令起始 EIP),压栈错误码为该异常定义的错误码。已提交的更老指令保持不变;更年轻的指令不得产生可见副作用。
+- 若它在执行中产生同步 fault(#DE/#UD/#GP/#SS/#NP/#PF 或 data 侧 #MC),它不产生任何架构提交:不写目的寄存器/标志,不发普通 `xilian32_trace_t.valid`,只产生一次 `xilian32_exc_trace_t.valid`,其中 `saved_eip` 为压栈返回地址(故障指令起始 EIP),压栈错误码为该异常定义的错误码。已提交的更老指令保持不变;更年轻的指令不得产生可见副作用。
 - trap 类(#BP、#OF 的 INTO、软件 INT n)压入的返回地址是下一条指令 EIP,`saved_eip` 与之相同。
 - 外部可屏蔽中断在指令边界被接受,`saved_eip` 是下一条尚未执行的指令 EIP;不开新指令的部分提交。
 - REP 字符串指令是唯一允许部分完成的情形:每完成一个迭代算一次架构提交并发出普通 trace(`rep=1`,非最后迭代 `iter_last=0,eip` 指回 REP;最后迭代 `iter_last=1,eip` 为下一条)。迭代之间可接受中断或在下一次迭代的首个内存访问发生缺页;此时 `saved_eip` 指向 REP 指令,已完成的迭代(寄存器与内存结果)保留,重新执行 REP 只做剩余计数。
@@ -108,7 +108,7 @@
 
 ### 3.2 错误码与优先级
 
-- 有错误码的向量由 `xianli32_pkg::exc_has_error` 给出:#DF(0)、#TS(selector)、#NP(selector)、#SS(selector 或 0)、#GP(selector 或 0)、#PF(页错误码)、#AC(0,不生成)。#DE/#UD/#BP/#OF/#MC 无错误码。
+- 有错误码的向量由 `xilian32_pkg::exc_has_error` 给出:#DF(0)、#TS(selector)、#NP(selector)、#SS(selector 或 0)、#GP(selector 或 0)、#PF(页错误码)、#AC(0,不生成)。#DE/#UD/#BP/#OF/#MC 无错误码。
 - 同一指令多故障并存时按"越早的阶段越先报":取指 #UD 与 #PF 的顺序按 IA-32 实践取指缺页先于译码 #UD(取不到指令无法判定非法);译码 #UD 先于任何执行期检查;特权/段检查先于其操作数的 #PF;对于有内存源操作数的指令,#PF 先于目的端算术异常(#DE 等);以目的内存为目标的访问先完成源操作数读取,再做目的写检查。完整优先级表在 M4 的 ISA 测试中冻结,任何"先修改后故障"的实现都算不合格。
 - #DF:交付第一个异常时,若在保存旧状态/查门/压栈过程中又产生 contributory 类异常,则转为 #DF(8),错误码 0;若 #DF 自身交付失败则停机(shutdown),核心置 halted 并等复位。普通同步 fault 与后续异常的组合只在 M4 完整实现。异常交付本身由专门的状态机/微码完成,不复用普通用户栈写路径的提交语义。
 
@@ -156,23 +156,23 @@ I/O 端口只通过 CPU 的独立 io 通道访问;MMIO 外设窗口如后续需�
 
 ## 5. 与验证的接口契约
 
-- `rtl/xianli32_pkg.sv` 是核心与验证共享的类型/常量来源;字段名不改,新增字段须双方同步。`rtl/xianli32_alu.sv` 为组合 ALU;`rtl/xianli32_regfile.sv` 为 16x32 寄存器堆(8 个架构 GPR + T0-T6 临时寄存器 + NONE)。当前 lint、模块 smoke、核内 smoke 与验证侧 golden 均通过(证据见 README);`rtl/xianli32_regfile.sv` 与 `rtl/xianli32_dec_pkg.sv` 是 M1 以来的落地文件,最终微架构可继续复用。`rtl/xianli32_mem.sv` 是 8/16/32 位数据访存引擎(非对齐拆成字节请求),16B 行取指引擎当前位于 `xianli32_core` 内。
-- 核心边界总线(`xianli32_core` 实际端口):`clk_i`、`rst_ni`(低有效复位);取指 `imem_req_o`(`valid/addr/bypass`) 对 `imem_req_ready_i`,响应 `imem_rsp_i`(`valid/data[127:0]/err`);数据 `dmem_req_o`(`valid/write/size/be/addr/wdata/bypass`) 对 `dmem_req_ready_i`,响应 `dmem_rsp_i`(`valid/rdata/err`)。独立的 16B 行取指口与 32 位数据口各只允许一个 outstanding,请求 valid 保持到 ready;响应可同拍或延后。dmem 只接受自然对齐的 1/2/4B 单元,非对齐访问由核心拆成字节请求;写数据右对齐,be 标出字内字节。端口 I/O 用独立 io 通道(`io_req_o.valid/write/addr/size/wdata`、`io_req_ready_i`、`io_rsp_i.done/rdata`,无 err),M1 不发起 I/O。取指/数据的 bypass 位预留给页表遍历、CR0.CD=1 或 uncached 访问。
-- 提交 trace:`xianli32_trace_t` 每次架构提交一次,包含 EIP、原始指令字节(最多 15B)、长度、GPR/EFLAGS 快照、CR、段选择子/CS/SS 基址、rep/iter_last;`xianli32_exc_trace_t` 在异常或外部中断被接受时发一次,含向量、错误码、has_error、saved_eip。二者 valid 互斥。TRACE_LEVEL=0 全部恒 0;=1 只保留紧凑字段与异常;=2 完整快照。M0/M1 的 trace 连接与寄存器复位值按 pkg 和验证方案执行。
-- 中断与停机实际端口:`irq_i`(电平)、`int_vec_valid_i`、`int_vec_i[7:0]`(外部给出向量)、`nmi_i`、`int_ack_o`(接受中断时的应答)、`halted_o`、调试只读口 `dbg_reg_i[5:0]`/`dbg_data_o[31:0]`。M1 未服务中断与 I/O,这些输入在最小 SoC 骨架中绑为非活动;PIC 的 INTA/向量协议在 M4 细化并以本文/p`xianli32_pkg.sv` 为准。
-- SoC 骨架边界(早期蓝图记录;当前集成状态见顶部 v0.7):`xianli32_soc` 实例化真实 `xianli32_core` 与 `xianli32_bringup_ram`。后者是 4 bank 可综合数组,imem 一拍返回 16B 行,可接收外部或调试引导写入字地址。早期骨架只有核心与 RAM;现已另有 16550/8259/8254 与可综合初始化 ROM 接入并实跑,但最终 DDR 主存控制器未实现,不得把 256KiB bring-up RAM 当 Linux 主存或宣传为已验证的综合结果。
+- `rtl/xilian32_pkg.sv` 是核心与验证共享的类型/常量来源;字段名不改,新增字段须双方同步。`rtl/xilian32_alu.sv` 为组合 ALU;`rtl/xilian32_regfile.sv` 为 16x32 寄存器堆(8 个架构 GPR + T0-T6 临时寄存器 + NONE)。当前 lint、模块 smoke、核内 smoke 与验证侧 golden 均通过(证据见 README);`rtl/xilian32_regfile.sv` 与 `rtl/xilian32_dec_pkg.sv` 是 M1 以来的落地文件,最终微架构可继续复用。`rtl/xilian32_mem.sv` 是 8/16/32 位数据访存引擎(非对齐拆成字节请求),16B 行取指引擎当前位于 `xilian32_core` 内。
+- 核心边界总线(`xilian32_core` 实际端口):`clk_i`、`rst_ni`(低有效复位);取指 `imem_req_o`(`valid/addr/bypass`) 对 `imem_req_ready_i`,响应 `imem_rsp_i`(`valid/data[127:0]/err`);数据 `dmem_req_o`(`valid/write/size/be/addr/wdata/bypass`) 对 `dmem_req_ready_i`,响应 `dmem_rsp_i`(`valid/rdata/err`)。独立的 16B 行取指口与 32 位数据口各只允许一个 outstanding,请求 valid 保持到 ready;响应可同拍或延后。dmem 只接受自然对齐的 1/2/4B 单元,非对齐访问由核心拆成字节请求;写数据右对齐,be 标出字内字节。端口 I/O 用独立 io 通道(`io_req_o.valid/write/addr/size/wdata`、`io_req_ready_i`、`io_rsp_i.done/rdata`,无 err),M1 不发起 I/O。取指/数据的 bypass 位预留给页表遍历、CR0.CD=1 或 uncached 访问。
+- 提交 trace:`xilian32_trace_t` 每次架构提交一次,包含 EIP、原始指令字节(最多 15B)、长度、GPR/EFLAGS 快照、CR、段选择子/CS/SS 基址、rep/iter_last;`xilian32_exc_trace_t` 在异常或外部中断被接受时发一次,含向量、错误码、has_error、saved_eip。二者 valid 互斥。TRACE_LEVEL=0 全部恒 0;=1 只保留紧凑字段与异常;=2 完整快照。M0/M1 的 trace 连接与寄存器复位值按 pkg 和验证方案执行。
+- 中断与停机实际端口:`irq_i`(电平)、`int_vec_valid_i`、`int_vec_i[7:0]`(外部给出向量)、`nmi_i`、`int_ack_o`(接受中断时的应答)、`halted_o`、调试只读口 `dbg_reg_i[5:0]`/`dbg_data_o[31:0]`。M1 未服务中断与 I/O,这些输入在最小 SoC 骨架中绑为非活动;PIC 的 INTA/向量协议在 M4 细化并以本文/p`xilian32_pkg.sv` 为准。
+- SoC 骨架边界(早期蓝图记录;当前集成状态见顶部 v0.7):`xilian32_soc` 实例化真实 `xilian32_core` 与 `xilian32_bringup_ram`。后者是 4 bank 可综合数组,imem 一拍返回 16B 行,可接收外部或调试引导写入字地址。早期骨架只有核心与 RAM;现已另有 16550/8259/8254 与可综合初始化 ROM 接入并实跑,但最终 DDR 主存控制器未实现,不得把 256KiB bring-up RAM 当 Linux 主存或宣传为已验证的综合结果。
 
 ## 6. 与改现有 z86 的取舍
 
 - 改 z86:复用已有取指/执行/总线框架,达到可启动状态可能更快,但精确异常、分页/SMC、外设语义和验证边界受原有微架构约束;每次为 Linux 打补丁都可能引入"看起来能跑、换个场景就坏"的隐性状态。z86 线仍由另一子代理独立收尾,互不阻塞,可作为参考与对照(架构侧不修改其目录)。
-- 自研 Xianli-32:初期慢,但架构从第一天就围绕可验证接口(trace、微码、store buffer、TLB/页表规则)设计;ISA 范围明确可核对,长期可维护、可上 FPGA、可作为独立资产。风险是工程量与验证成本高,所以里程碑按"每步有可运行验收"切分,并限制微架构复杂度。
-- 结论:两条线并行是合理对冲;Xianli-32 不以"马上替代 z86"为承诺,而以 M0-M6 的逐级验收作为是否继续投入的依据。
+- 自研 Xilian-32:初期慢,但架构从第一天就围绕可验证接口(trace、微码、store buffer、TLB/页表规则)设计;ISA 范围明确可核对,长期可维护、可上 FPGA、可作为独立资产。风险是工程量与验证成本高,所以里程碑按"每步有可运行验收"切分,并限制微架构复杂度。
+- 结论:两条线并行是合理对冲;Xilian-32 不以"马上替代 z86"为承诺,而以 M0-M6 的逐级验收作为是否继续投入的依据。
 
 ## 7. 决策记录与待用户拍板
 
 **已拍板(2026-12-18,含 22:11、22:20 更新):**
 - **执行模型(22:20 最终定调):串行。** 用户原话:"处理器执行模型选串行,先让串行版功能做完、能跑起来,之后再优化。" 当前阶段继续保持"一次只执行一条指令、做完再取/提交下一条"的多周期状态机,不引入多条指令重叠执行,不为吞吐做流水线,不提前为面积/时序大改现有组合乘除等功能实现;子代理并行只是开发分工,不改硬件串行模型。优化(流水线、cache/TLB、时序面积、吞吐)列为功能基线跑通之后的阶段,不是 M2 前置条件。
-- 落地顺序:在已验证的 `xianli32_core` 上以串行多周期 FSM 和清晰可综合 RTL 继续补整数/字符串/系统指令、保护模式、GDT/IDT、异常入口、16550 接线与 ROM 引导桩;微码/微序列器只在复杂指令或精确异常确实需要时局部引入,不推倒重来。原"经典顺序流水线 + 微码"仅保留为远期优化参考,不是当前承诺的实现路线。
+- 落地顺序:在已验证的 `xilian32_core` 上以串行多周期 FSM 和清晰可综合 RTL 继续补整数/字符串/系统指令、保护模式、GDT/IDT、异常入口、16550 接线与 ROM 引导桩;微码/微序列器只在复杂指令或精确异常确实需要时局部引入,不推倒重来。原"经典顺序流水线 + 微码"仅保留为远期优化参考,不是当前承诺的实现路线。
 - v1 边界:无 FPU/SIMD、无 PAE/NX、单核 UP、无块设备、initramfs 内嵌、串口 headless;验收先自写 shell 自检;用户未另提反例。
 - M6 材料:优先只读核验并复用 `C:\Tools\z86_pc_minimal` 的开源 32 位非 PAE 内核/BusyBox/initramfs/工具链,不足再补齐,不重写已有材料;验收以直接启动未修改源码的上游内核为准,只允许配置/编译选项与 initramfs,不把改内核源码当绕过 CPU 缺陷的常规手段。
 - 主存:用户放弃首版自研 SDRAM 控制器、颗粒并联与自研 DRAM PHY,采用板载现成内存/带 DRAM 硬控制器的方案;CPU 保留清晰可替换的存储器总线边界,不假定 64MiB 或特定 DRAM。此前自研 64MiB SDRAM 方案仅作历史记录,已作废。

@@ -1,4 +1,4 @@
-# run_uart_test.ps1 -- build and run the xianli32_uart16550 self-checking test.
+# run_uart_test.ps1 -- build and run the xilian32_uart16550 self-checking test.
 # ASCII only. Uses the MSYS2 Verilator binary directly with VERILATOR_ROOT set.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -11,15 +11,15 @@ New-Item -ItemType Directory -Force -Path $build | Out-Null
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 
 $files = @(
-  (Join-Path $root 'rtl\xianli32_uart16550.sv'),
-  (Join-Path $root 'sim\tb_xianli32_uart16550.sv')
+  (Join-Path $root 'rtl\xilian32_uart16550.sv'),
+  (Join-Path $root 'sim\tb_xilian32_uart16550.sv')
 )
 
-Write-Output '== building xianli32_uart16550 test =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_uart16550 --Mdir $obj -o xianli32_uart_smoke.exe --build-jobs 2 @files
+Write-Output '== building xilian32_uart16550 test =='
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xilian32_uart16550 --Mdir $obj -o xilian32_uart_smoke.exe --build-jobs 2 @files
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 
-Write-Output '== running xianli32_uart16550 test =='
-& (Join-Path $obj 'xianli32_uart_smoke.exe')
+Write-Output '== running xilian32_uart16550 test =='
+& (Join-Path $obj 'xilian32_uart_smoke.exe')
 if ($LASTEXITCODE -ne 0) { Write-Output 'UART TEST FAIL'; exit 1 }
 exit 0

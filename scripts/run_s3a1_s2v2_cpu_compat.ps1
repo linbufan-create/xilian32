@@ -7,27 +7,27 @@ param([int]$MaxC = 20000000, [string]$Tag = 's3a1')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot '_env_tools.ps1')
-Initialize-XianliVerilatorEnv
-$verilator = Get-XianliVerilatorBin
+Initialize-XilianVerilatorEnv
+$verilator = Get-XilianVerilatorBin
 $nasm = 'C:\Strawberry\c\bin\nasm.exe'
 $build = Join-Path $root 'build'
 $logs = Join-Path $root 'logs_s3a1'
 New-Item -ItemType Directory -Force -Path $build, $logs | Out-Null
 $obj = Join-Path $build ('obj_s3a1_s2v2cpu_compat_' + $Tag)
-$exe = Join-Path $obj 'xianli32_s2v2_cpu_compat.exe'
+$exe = Join-Path $obj 'xilian32_s2v2_cpu_compat.exe'
 $log = Join-Path $logs ('s3a1_s2v2_cpu_compat_' + $Tag + '.log')
 $rtl = Join-Path $root 'rtl'
 $files = @(
-  (Join-Path $rtl 'xianli32_pkg.sv'), (Join-Path $rtl 'xianli32_dec_pkg.sv'),
-  (Join-Path $rtl 'xianli32_alu.sv'), (Join-Path $rtl 'xianli32_decoder.sv'),
-  (Join-Path $rtl 'xianli32_mem.sv'), (Join-Path $rtl 'xianli32_muldiv.sv'),
-  (Join-Path $rtl 'xianli32_mmu.sv'), (Join-Path $rtl 'xianli32_tlb.sv'),
-  (Join-Path $rtl 'xianli32_core.sv'),
-  (Join-Path $root 'sim\tb_xianli32_s3a1_s2v2_cpu_compat.sv')
+  (Join-Path $rtl 'xilian32_pkg.sv'), (Join-Path $rtl 'xilian32_dec_pkg.sv'),
+  (Join-Path $rtl 'xilian32_alu.sv'), (Join-Path $rtl 'xilian32_decoder.sv'),
+  (Join-Path $rtl 'xilian32_mem.sv'), (Join-Path $rtl 'xilian32_muldiv.sv'),
+  (Join-Path $rtl 'xilian32_mmu.sv'), (Join-Path $rtl 'xilian32_tlb.sv'),
+  (Join-Path $rtl 'xilian32_core.sv'),
+  (Join-Path $root 'sim\tb_xilian32_s3a1_s2v2_cpu_compat.sv')
 )
 Set-Content -LiteralPath $log -Value "S3a-1 compat S2-v2 CPU directed tag=$Tag verilator=$verilator" -Encoding utf8
 "=== build compat TB (tag=$Tag) ===" | Tee-Object -FilePath $log -Append
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-MULTIDRIVEN --top-module tb_xianli32_s3a1_s2v2_cpu_compat --Mdir $obj -o xianli32_s2v2_cpu_compat.exe --build-jobs 2 @files 2>&1 | Tee-Object -FilePath (Join-Path $logs 's3a1_s2v2_cpu_compat_verilator_build.log') -Append | Select-Object -Last 3 | ForEach-Object { "$_" }
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-MULTIDRIVEN --top-module tb_xilian32_s3a1_s2v2_cpu_compat --Mdir $obj -o xilian32_s2v2_cpu_compat.exe --build-jobs 2 @files 2>&1 | Tee-Object -FilePath (Join-Path $logs 's3a1_s2v2_cpu_compat_verilator_build.log') -Append | Select-Object -Last 3 | ForEach-Object { "$_" }
 if ($LASTEXITCODE -ne 0) { "BUILD FAIL" | Tee-Object -FilePath $log -Append; exit 1 }
 $bin = Join-Path $build ('s3a1_s2v2_compat_cpu_' + $Tag + '.bin')
 $hex = Join-Path $build ('s3a1_s2v2_compat_cpu_' + $Tag + '.hex')

@@ -1,4 +1,4 @@
-# Contributing to Xianli-32
+# Contributing to Xilian-32
 
 Use [Issues](https://github.com/linbufan-create/xilian32/issues) for a reproducible bug or a proposed board port. Start with the path you used, the commit, tool versions, commands, expected behavior and the first mismatch. Remove private paths, tokens and device identifiers from logs.
 

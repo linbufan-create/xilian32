@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Independent opcode inventory audit for xianli32, standard library only.
+"""Independent opcode inventory audit for xilian32, standard library only.
 
 Two views are deliberately kept separate:
-  1. IMPLEMENTED: opcode slots manually transcribed from rtl/xianli32_decoder.sv
+  1. IMPLEMENTED: opcode slots manually transcribed from rtl/xilian32_decoder.sv
      at SHA256 d87900b3... This is a source-review allowlist, not a correctness
      claim and not a coverage measurement.
   2. EXERCISED: first opcode byte (or 0F second byte) of committed instructions

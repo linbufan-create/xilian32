@@ -3,7 +3,7 @@
 
 def chip():
     parts = ['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 550">
-<title>Illustration of a Xianli-32 processor package and routed signals</title>
+<title>Illustration of a Xilian-32 processor package and routed signals</title>
 <defs>
 <linearGradient id="edge" x2="1" y2="0">
 <stop stop-color="#236bca"/><stop offset=".48" stop-color="#142a50"/>
@@ -66,7 +66,7 @@ def chip():
 <circle cx="-120" cy="-120" r="5" fill="#48f4ff"/>
 <path d="M-30-74 14-19H31L-13-74Z" fill="#edfaff"/>
 <path d="M13-74H30L9-48 1-59ZM-11-43-3-32-14-19H-31Z" fill="#3de9ff"/>
-<text text-anchor="middle" y="31" fill="#eefaff" font-family="Arial,sans-serif" font-size="40" font-weight="700" letter-spacing="1">XIANLI-32</text>
+<text text-anchor="middle" y="31" fill="#eefaff" font-family="Arial,sans-serif" font-size="40" font-weight="700" letter-spacing="1">XILIAN-32</text>
 <text text-anchor="middle" y="62" font-size="12" letter-spacing="4">FPGA CORE</text>
 <path d="M-85 90H85" stroke="#5486ac"/>''')
     for i in range(44):

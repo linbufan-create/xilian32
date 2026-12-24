@@ -1,9 +1,9 @@
-; batch3 real-mode directed tests for xianli32
+; batch3 real-mode directed tests for xilian32
 ; Runs with CS = 0x3000 (physical base 0x30000), DS = SS = 0.
 ; Each slot is 0x100 bytes apart starting at IP 0x0000.
 ; Slot 0 (IP 0x0000): positive real-mode behavior of the new instructions.
 ; Other slots: single faulting instruction expected to triple fault (#UD/#GP)
-; with saved EIP / error-code flags checked by tb_xianli32_batch3.sv.
+; with saved EIP / error-code flags checked by tb_xilian32_batch3.sv.
 
 [BITS 16]
 [ORG 0x30000]

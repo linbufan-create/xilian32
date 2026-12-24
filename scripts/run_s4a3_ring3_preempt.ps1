@@ -55,26 +55,26 @@ for ($w = 0; $w -lt $progWords; $w++) {
 [System.IO.File]::WriteAllLines($hex, $lines)
 
 $files = @(
-  (Join-Path $root 'rtl\xianli32_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_dec_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_alu.sv'),
-  (Join-Path $root 'rtl\xianli32_decoder.sv'),
-  (Join-Path $root 'rtl\xianli32_mem.sv'),
-  (Join-Path $root 'rtl\xianli32_muldiv.sv'),
-  (Join-Path $root 'rtl\xianli32_mmu.sv'),
-  (Join-Path $root 'rtl\xianli32_tlb.sv'),
-  (Join-Path $root 'rtl\xianli32_core.sv'),
-  (Join-Path $root 'rtl\xianli32_bringup_ram.sv'),
-  (Join-Path $root 'rtl\xianli32_uart16550.sv'),
-  (Join-Path $root 'rtl\xianli32_boot_rom.sv'),
-  (Join-Path $root 'rtl\xianli32_pic8259.sv'),
-  (Join-Path $root 'rtl\xianli32_pit8254.sv'),
-  (Join-Path $root 'rtl\xianli32_soc.sv'),
-  (Join-Path $root 'sim\tb_xianli32_s4a3_ring3_preempt.sv')
+  (Join-Path $root 'rtl\xilian32_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_dec_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_alu.sv'),
+  (Join-Path $root 'rtl\xilian32_decoder.sv'),
+  (Join-Path $root 'rtl\xilian32_mem.sv'),
+  (Join-Path $root 'rtl\xilian32_muldiv.sv'),
+  (Join-Path $root 'rtl\xilian32_mmu.sv'),
+  (Join-Path $root 'rtl\xilian32_tlb.sv'),
+  (Join-Path $root 'rtl\xilian32_core.sv'),
+  (Join-Path $root 'rtl\xilian32_bringup_ram.sv'),
+  (Join-Path $root 'rtl\xilian32_uart16550.sv'),
+  (Join-Path $root 'rtl\xilian32_boot_rom.sv'),
+  (Join-Path $root 'rtl\xilian32_pic8259.sv'),
+  (Join-Path $root 'rtl\xilian32_pit8254.sv'),
+  (Join-Path $root 'rtl\xilian32_soc.sv'),
+  (Join-Path $root 'sim\tb_xilian32_s4a3_ring3_preempt.sv')
 )
 '== building S4a3 ring3 preemption test ==' | Tee-Object -FilePath $rawlog -Append
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_s4a3_ring3_preempt --Mdir $obj -o xianli32_s4a3_ring3_preempt.exe --build-jobs 2 @files 2>&1 | ForEach-Object { "$_" } | Add-Content -Path $rawlog
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xilian32_s4a3_ring3_preempt --Mdir $obj -o xilian32_s4a3_ring3_preempt.exe --build-jobs 2 @files 2>&1 | ForEach-Object { "$_" } | Add-Content -Path $rawlog
 $rc = $LASTEXITCODE
 if ($rc -ne 0) {
   'BUILD FAIL' | Tee-Object -FilePath $rawlog -Append
@@ -86,7 +86,7 @@ if ($rc -ne 0) {
 '== running S4a3 ring3 preemption test ==' | Tee-Object -FilePath $rawlog -Append
 Push-Location $root
 try {
-  & (Join-Path $obj 'xianli32_s4a3_ring3_preempt.exe') 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $rawlog -Append
+  & (Join-Path $obj 'xilian32_s4a3_ring3_preempt.exe') 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $rawlog -Append
   $rc = $LASTEXITCODE
 } finally {
   Pop-Location

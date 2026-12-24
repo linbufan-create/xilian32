@@ -1,4 +1,4 @@
-# run_core_smoke.ps1 -- build and run the M1 xianli32_core self-checking test.
+# run_core_smoke.ps1 -- build and run the M1 xilian32_core self-checking test.
 # ASCII only. Uses the MSYS2 Verilator binary directly with VERILATOR_ROOT set.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -12,23 +12,23 @@ New-Item -ItemType Directory -Force -Path $build | Out-Null
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 
 $files = @(
-  (Join-Path $root 'rtl\xianli32_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_dec_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_alu.sv'),
-  (Join-Path $root 'rtl\xianli32_decoder.sv'),
-  (Join-Path $root 'rtl\xianli32_mem.sv'),
-  (Join-Path $root 'rtl\xianli32_muldiv.sv'),
-  (Join-Path $root 'rtl\xianli32_mmu.sv'),
-  (Join-Path $root 'rtl\xianli32_tlb.sv'),
-  (Join-Path $root 'rtl\xianli32_core.sv'),
-  (Join-Path $root 'sim\tb_xianli32_core.sv')
+  (Join-Path $root 'rtl\xilian32_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_dec_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_alu.sv'),
+  (Join-Path $root 'rtl\xilian32_decoder.sv'),
+  (Join-Path $root 'rtl\xilian32_mem.sv'),
+  (Join-Path $root 'rtl\xilian32_muldiv.sv'),
+  (Join-Path $root 'rtl\xilian32_mmu.sv'),
+  (Join-Path $root 'rtl\xilian32_tlb.sv'),
+  (Join-Path $root 'rtl\xilian32_core.sv'),
+  (Join-Path $root 'sim\tb_xilian32_core.sv')
 )
 
-Write-Output '== building xianli32_core smoke =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_core --Mdir $obj -o xianli32_core_smoke.exe --build-jobs 2 @files
+Write-Output '== building xilian32_core smoke =='
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xilian32_core --Mdir $obj -o xilian32_core_smoke.exe --build-jobs 2 @files
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 
-Write-Output '== running xianli32_core smoke =='
-& (Join-Path $obj 'xianli32_core_smoke.exe')
+Write-Output '== running xilian32_core smoke =='
+& (Join-Path $obj 'xilian32_core_smoke.exe')
 if ($LASTEXITCODE -ne 0) { Write-Output 'SMOKE FAIL'; exit 1 }
 exit 0

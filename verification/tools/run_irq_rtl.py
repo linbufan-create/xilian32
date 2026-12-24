@@ -29,7 +29,7 @@ RTL_DIR = ROOT
 HEX_DIR = BUILD_DIR / "hex"
 TRACE_DIR = BUILD_DIR / "traces"
 OBJ_DIR = BUILD_DIR / "obj"
-EXE = OBJ_DIR / "xianli32_irq_golden.exe"
+EXE = OBJ_DIR / "xilian32_irq_golden.exe"
 TB = VERIF / "rtl" / "tb_irq_golden.sv"
 RESULTS_DIR = VERIF / "results"
 VERILATOR = Path("C:/msys64/ucrt64/bin/verilator_bin.exe")
@@ -50,7 +50,7 @@ def use_rtl_dir(raw: str) -> None:
         HEX_DIR = BUILD_DIR / "hex"
         TRACE_DIR = BUILD_DIR / "traces"
         OBJ_DIR = BUILD_DIR / "obj"
-        EXE = OBJ_DIR / "xianli32_irq_golden.exe"
+        EXE = OBJ_DIR / "xilian32_irq_golden.exe"
     missing = [str(RTL_DIR / Path(s).name) for s in RTL if not (RTL_DIR / Path(s).name).is_file()]
     if missing:
         raise SystemExit("missing RTL in snapshot: " + ", ".join(missing))

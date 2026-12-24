@@ -1,5 +1,5 @@
 ; s4a2_priv.asm -- S4a2-B ring3 CPL3 HLT precise #GP(0) and double-fault
-; redirect directed test for the real xianli32_soc with WAKEABLE_HLT=1.
+; redirect directed test for the real xilian32_soc with WAKEABLE_HLT=1.
 ; Assemble with -DB2_MODE for B2 (IDT[13] not present) or without for B1
 ; (IDT[13] present interrupt gate). ASCII only.
 ;
