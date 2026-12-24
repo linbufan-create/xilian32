@@ -15,7 +15,7 @@ int main(void) {
   for (uint32_t i = 0; i < 16; ++i) values[i] = seed + i;
   uint32_t result = sum(16);
   if (result != 232) return 2;
-  tn20_puts("Xianli C sum=0x");
+  tn20_puts("Xilian C sum=0x");
   for (int shift = 4; shift >= 0; shift -= 4)
     tn20_putc("0123456789ABCDEF"[(result >> shift) & 15]);
   tn20_puts("\r\n");

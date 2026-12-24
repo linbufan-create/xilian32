@@ -1,4 +1,4 @@
-# 星璃核 Xianli-32 微架构建议
+# 星璃核 Xilian-32 微架构建议
 
 > **当前发布基线 (D2a 文档统一已完成, 等待 root 整体裁定; 主树 RTL 未提升, 未正式发布; 2026-12-19; 优先于下方所有历史现状段)**: 唯一 canonical 已验收 RTL 是只读快照 [xianli32_s4a5_callret_4a977ced3acb](../snapshots/xianli32_s4a5_callret_4a977ced3acb/) 的 16 个 RTL 文件, 聚合 SHA256 `4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c`, core `f26d18f7...2976501`; 最新已接受软件切片是该 RTL 上的 D1 真实 C 裸机烟测 (官方独立 123 PASS / 0 FAIL, root 2026-12-19 14:30 仅接受该功能切片, 不签严格 UART 周期). 权威索引与边界见 [release_baseline.md](release_baseline.md), 官方记录见 [verification.md](verification.md) v3.16 (UART 独立时序审查第 0.13p 节实跑 6760 条 0 异常: 首帧 start 低宽 T-r, r 实测 0..D-1, 两帧 16 数据位精确 T, 但首 stop 间隙 T+1 与排队第二 start T-1 等使首 start 到第二 start 为 10T-r+1, 不是每位/每字节固定周期; 不签严格恒定 bit/byte 保证). 主树 rtl 仍是旧 final_251c67c5 14 模块基线; D2a 只统一文档, 不改 RTL/冻结快照/官方证据, D2b 只读候选已提交独立复核, 未验收未提升.
 > 当前唯一执行模型仍是串行多周期硬连线 FSM, 一次只完成并提交一条指令; 未改成流水线/微码引擎, 原蓝图中的流水线/预取/cache/store buffer 等是远期优化参考. Canonical S4a5 RTL 相对旧 final 基线已加入保护模式特权/ring3/TSS、多周期 PIT 中断唤醒、分页 walker 原型与 TLB 草案、o32 CALL/RET 族等已验证切片; 但**不是完整实现**上述高级特性, 未完成完整分页/可恢复缺页、完整 ISA、RTOS、真实 Linux 或 FPGA/综合时序结论. 下方 v0.7 及更早“当前状态/现行实现”均降为历史记录, 不能覆盖本段; 具体已验范围以 release_baseline 与契约/官方记录为准.
@@ -30,39 +30,39 @@
 
 ```
             +--------------------+     16B line     +--------------------+
-  imem <----| xianli32_icache /  |<-----------------| xianli32_prefetch  |
+  imem <----| xilian32_icache /  |<-----------------| xilian32_prefetch  |
   (valid/   | line fill + tags   |                  |  queue (32B)       |
    ready)   +---------+----------+                  +---------+----------+
                       |                                      | bytes
                       v                                      v
              +--------------------------------------------------------+
-             |                  xianli32_decode                        |
+             |                  xilian32_decode                        |
              | length scan (<=15B) -> decode -> uop / microcode entry  |
              +--------------------------+-----------------------------+
                                         | uop (or UCODE_ENTRY + macro PC)
                                         v
                               +---------+----------+       +------------------+
-                              |  uop issue / regs  |<------| xianli32_ucode   |
-                              |  xianli32_pipe_regs|------>|  ROM (512 x ~96) |
+                              |  uop issue / regs  |<------| xilian32_ucode   |
+                              |  xilian32_pipe_regs|------>|  ROM (512 x ~96) |
                               +---------+----------+       +------------------+
                                         v
        +----------------+     +--------------------+     +--------------------+
-       | xianli32_regfile|<--->| xianli32_alu       |     | xianli32_shifter   |
-       | 16 x 32, 3R1W  |     | (basic ALU + flags)|     | / xianli32_muldiv  |
+       | xilian32_regfile|<--->| xilian32_alu       |     | xilian32_shifter   |
+       | 16 x 32, 3R1W  |     | (basic ALU + flags)|     | / xilian32_muldiv  |
        +----------------+     +---------+----------+     +--------------------+
                                         v
                               +---------+----------+
-                              |  xianli32_agu +    |  linear addr, seg checks
+                              |  xilian32_agu +    |  linear addr, seg checks
                               |  seg check         |
                               +---------+----------+
                                         v
                        +----------------+----------------+
-                       | xianli32_tlb + page walker      |<-- dmem bypass port
+                       | xilian32_tlb + page walker      |<-- dmem bypass port
                        | 32-entry FA, 4KB pages          |
                        +----------------+----------------+
                                         v
                               +---------+----------+
-                              | xianli32_lsu /     |<---> dmem (valid/ready)
+                              | xilian32_lsu /     |<---> dmem (valid/ready)
                               | store buffer (8)   |
                               +---------+----------+
                                         v
@@ -71,19 +71,19 @@
                               +--------------------+
 ```
 
-外设与系统集成(后续里程碑):`xianli32_soc` 连接 `xianli32_core`、RAM、启动 ROM、`xianli32_pic8259`(两片封装)、`xianli32_pit8254`、`xianli32_uart16550`、可选 `xianli32_sdram` 控制器与板级顶层 `xianli32_board_top`。仿真用行为级内存模型;FPGA 用同一核心 RTL + 同步 SRAM/SDRAM 外设;不改变核心接口语义。
+外设与系统集成(后续里程碑):`xilian32_soc` 连接 `xilian32_core`、RAM、启动 ROM、`xilian32_pic8259`(两片封装)、`xilian32_pit8254`、`xilian32_uart16550`、可选 `xilian32_sdram` 控制器与板级顶层 `xilian32_board_top`。仿真用行为级内存模型;FPGA 用同一核心 RTL + 同步 SRAM/SDRAM 外设;不改变核心接口语义。
 
 已有骨架模块:
-- `xianli32_pkg`:全部枚举、uop、trace、总线结构、异常常量、复位常量;`EXC_MC=18` 已加入。
-- `xianli32_alu`:组合 8/16/32 位 ADD/ADC/SUB/SBB/AND/OR/XOR/PASS/NOT/NEG/INC/DEC,输出 `{cf,pf,af,zf,sf,of}`;INC/DEC 的 CF 保持输入,由 flags mask 控制是否写回 CF。已 smoke 19 例。
-- `xianli32_regfile`:16x32(EAX..EDI,T0..T6,NONE 位置),3 组合读口 A/B/C,1 同步写口;复位清零;已 smoke。
+- `xilian32_pkg`:全部枚举、uop、trace、总线结构、异常常量、复位常量;`EXC_MC=18` 已加入。
+- `xilian32_alu`:组合 8/16/32 位 ADD/ADC/SUB/SBB/AND/OR/XOR/PASS/NOT/NEG/INC/DEC,输出 `{cf,pf,af,zf,sf,of}`;INC/DEC 的 CF 保持输入,由 flags mask 控制是否写回 CF。已 smoke 19 例。
+- `xilian32_regfile`:16x32(EAX..EDI,T0..T6,NONE 位置),3 组合读口 A/B/C,1 同步写口;复位清零;已 smoke。
 
 ## 3. 前端:取指、小指令 cache、长度解码
 
 ### 3.1 取指接口
 
 - `imem` 以 16B 对齐行为单位;核心同一时刻只发一个 outstanding 请求,valid 保持到 `req_ready_i`;响应 `rsp_i.valid` 给 128 位数据与 `err`。仿真内存可零等待或固定延迟。
-- 计划中 `xianli32_prefetch` 维护 32B(2 行)循环/移位缓冲,保存每字节对应的物理行号与有效位。字节从缓冲头部消费;不足 15B 且未到已知指令末尾时请求下一 16B 对齐行。跨页/跨行由前端拼装,不向 imem 发非对齐请求。
+- 计划中 `xilian32_prefetch` 维护 32B(2 行)循环/移位缓冲,保存每字节对应的物理行号与有效位。字节从缓冲头部消费;不足 15B 且未到已知指令末尾时请求下一 16B 对齐行。跨页/跨行由前端拼装,不向 imem 发非对齐请求。
 - 请求的物理地址来自当前取指线性地址 `fetch_linear = CS.base + EIP`(32 位回绕)的翻译;`imem_req.bypass` 在页表遍历或 CR0.CD=1 时为 1,正常缓存取指为 0。
 - 坏行标记:响应 `err=1` 时不把垃圾字节当有效指令;缓冲项带 `bad` 位。仅当译码器真正需要从 bad 行取指令起始字节时报告 #MC(18),saved_eip=该指令起始 EIP;若坏行只是预取到或指令实际全部在好行内,不报。
 
@@ -98,23 +98,23 @@
 - x86 变长 1-15 字节。长度解码器对缓冲头部的字节流做有界扫描:传统前缀(66/67/F0/F2/F3,段前缀 2E/36/3E/26/64/65),单字节/双字节(0F)操作码,ModRM/SIB,位移与立即数长度(由 opcode 表、地址/操作数大小决定)。前缀按 IA-32 规则后者覆盖前者组内选择;重复前缀 F2/F3 与 F0 同时出现或超过 15 字节 -> #UD(具体非法组合表在 M2 冻结)。
 - 若缓冲内完整指令不足 15B 且尚未见指令结束,继续取指;越过 15B 仍无结束 -> #UD。取指缺页:只有当指令起始字节所在页不可读或后续字节跨越到不可读页且确属该指令时才报;若指令实际在页尾结束,不应为预取下一页而报 #PF(验证方案 T-M3-006)。
 - 译码输出两类:
-  1. **单 uop 指令**:译码器直接产生一个 `xianli32_uop_t` 与宏指令元数据(EIP、长度、原始字节、下一条 EIP、是否控制流/串行化/字符串 REP),进入后端。
+  1. **单 uop 指令**:译码器直接产生一个 `xilian32_uop_t` 与宏指令元数据(EIP、长度、原始字节、下一条 EIP、是否控制流/串行化/字符串 REP),进入后端。
   2. **微码入口**:译码器给出 `UOP_MICROCODE` 或微码起始地址 `ucode_pc`、微操作数宽度、前缀修饰、ModRM 已解析出的寻址模式/寄存器号,后续 uop 从 ROM 逐个发出。
 - 微码内部格式:见第 4 节。译码表用 SystemVerilog `case`/组合查找实现,指令长度与语义标志放在表项中,避免 15 层嵌套 if;编译期常量 ROM 用 `case` 便于综合成 BRAM/ROM。
 - 前缀/寄存器宽度:M1 只要求 32 位默认与 66/67 基本支持;M2 完整覆盖 8/16/32 位寄存器映射(AH/CH/DH/BH 与 REX 无关的 x86 规则:有 66 前缀时 AH..BH 不可直接编码,对应 SP/BP/SI/DI 低字节需统一处理)。
 
 ## 4. uop 与微码格式
 
-`xianli32_pkg::xianli32_uop_t`(逻辑布局,约 94 位,工具补到 96 位)字段语义:
+`xilian32_pkg::xilian32_uop_t`(逻辑布局,约 94 位,工具补到 96 位)字段语义:
 
 | 字段 | 含义 |
 |---|---|
-| `op` | `xianli32_uop_op_e`:NOP, ALU, MOV, LOAD, STORE, LEA, JMP, JCC, CALL, RET, PUSH, POP, SHIFT, MULDIV, SYSTEM, IRET, INT, HLT, MICROCODE, COMMIT |
+| `op` | `xilian32_uop_op_e`:NOP, ALU, MOV, LOAD, STORE, LEA, JMP, JCC, CALL, RET, PUSH, POP, SHIFT, MULDIV, SYSTEM, IRET, INT, HLT, MICROCODE, COMMIT |
 | `alu_sel` | ALU/shift/条件子操作编号;不同 op 下复用,在 ucode 宏里定义常量 |
 | `width` | WIDTH_8/16/32 |
 | `dst, src_a, src_b, src_c` | 4 位寄存器索引:0-7 为 EAX..EDI,8-14 为 T0..T6,15 为 NONE |
 | `dst_kind, a_kind, b_kind, c_kind` | K_REG(用寄存器索引)、K_IMM(用 imm)、K_SPECIAL(用 imm 低位选 CR/DR/段/GDTR 等)、K_ZERO(恒 0) |
-| `imm` | 立即数、位移、或特殊寄存器编号(`xianli32_special_e` 的 6 位编码) |
+| `imm` | 立即数、位移、或特殊寄存器编号(`xilian32_special_e` 的 6 位编码) |
 | `flags_r, flags_w` | 5 位 CF/PF/AF/ZF/SF/OF 读/写掩码;DF/IF 等由专门 uop 更新 |
 | `seq` | 微码定序模式(草案):0=next(顺序),1=goto ucode_pc,2=若 cond 真 goto 否则 next,3=若 cond 真 next 否则 goto,4=按微码循环计数器重复/结束,5=结束并提交。M2 冻结具体编码 |
 | `last` | 本条 uop 是宏指令/REP 迭代的最后一个;只有带 last 的提交点才允许写架构可见结果、发 trace、采样中断 |
@@ -130,17 +130,17 @@
 
 ### 5.1 寄存器堆
 
-- `xianli32_regfile`:16x32,3 个组合读口(raddr_a/b/c -> rdata_a/b/c),1 个同步写口。三读口足以让 ALU 取两个源、store 取数据、或微码同时读三个临时值;写口在 WB 级占用。索引 15(NONE)约定读出 0、写入丢弃;复位清零 T 与 GPR(复位清零仅为仿真确定性,不属 IA-32 语义;可综合为寄存器复位)。
+- `xilian32_regfile`:16x32,3 个组合读口(raddr_a/b/c -> rdata_a/b/c),1 个同步写口。三读口足以让 ALU 取两个源、store 取数据、或微码同时读三个临时值;写口在 WB 级占用。索引 15(NONE)约定读出 0、写入丢弃;复位清零 T 与 GPR(复位清零仅为仿真确定性,不属 IA-32 语义;可综合为寄存器复位)。
 - 架构 EFLAGS 与临时标志:EFLAGS 寄存 CF/PF/AF/ZF/SF/OF/TF/IF/DF/IOPL/NT/RF/VM/AC/VIF/VIP/ID 的可读写子集(不实现的位按 IA-32 固定值:bit1=1,VM/VIF/VIP 可存但不产生功能);ALU 输出 flags 在 WB 按 `flags_w` 合并,INC/DEC 不写 CF,移位/乘除用 ALU 之外单元产生后同样按 mask 合并。
 
 ### 5.2 ALU 与桶形移位
 
-- `xianli32_alu` 已有基本整数运算;位宽 8/16 时对低有效位运算,高位结果按 32 位零扩展输出,标志只取对应宽度。
-- `xianli32_shifter`(M2 计划):32 位桶形移位器,支持 SHL/SHR/SAR/ROL/ROR/RCL/RCR/SHLD/SHRD 的 8/16/32 位变体。计数低 5 位有效(8 位操作按 IA-32 规则对 32 取模后对 8 位旋转取模);计数为 0 不改标志。移位器可组合实现(32 位桶形约 5 级 32:1 mux,对 50MHz 级 FPGA 不是瓶颈),RCL/RCR 和 SHLD/SHRD 由微码拆成两次通过 ALU/移位器传进位;双精度移位可组合实现或用微码多用一拍,优先简单正确。DF 位由 CLD/STD 与 POPF 维护,影响串操作地址递增/递减。
+- `xilian32_alu` 已有基本整数运算;位宽 8/16 时对低有效位运算,高位结果按 32 位零扩展输出,标志只取对应宽度。
+- `xilian32_shifter`(M2 计划):32 位桶形移位器,支持 SHL/SHR/SAR/ROL/ROR/RCL/RCR/SHLD/SHRD 的 8/16/32 位变体。计数低 5 位有效(8 位操作按 IA-32 规则对 32 取模后对 8 位旋转取模);计数为 0 不改标志。移位器可组合实现(32 位桶形约 5 级 32:1 mux,对 50MHz 级 FPGA 不是瓶颈),RCL/RCR 和 SHLD/SHRD 由微码拆成两次通过 ALU/移位器传进位;双精度移位可组合实现或用微码多用一拍,优先简单正确。DF 位由 CLD/STD 与 POPF 维护,影响串操作地址递增/递减。
 
 ### 5.3 乘法与除法
 
-- `xianli32_muldiv`(M2 计划):迭代式 radix-2(或 radix-4)移位加/减乘除,多周期启动/忙/完成,不使用 DSP 原语(DSP 可省略;若后续追求频率/吞吐再评估用 DSP 做更快乘法)。
+- `xilian32_muldiv`(M2 计划):迭代式 radix-2(或 radix-4)移位加/减乘除,多周期启动/忙/完成,不使用 DSP 原语(DSP 可省略;若后续追求频率/吞吐再评估用 DSP 做更快乘法)。
   - MUL r/m8:AX = AL * src;MUL r/m16/32:DX:AX 或 EDX:EAX;IMUL 一/二/三操作数形式按 8/16/32 位符号扩到双倍宽;溢出设置 CF=OF=1(高位非符号扩展),其余标志未定义(保持或清零固定为一种)。
   - DIV/IDIV:被除数 16/32/64 位除以 8/16/32 位;商溢出或除数为 0 -> #DE,且不写 EAX/EDX。32 位除法最多约 32-33 个迭代周期,启动后微码等待 done;期间中断不采样(到指令边界)。
   - 面积换时间:单个迭代数据通路可由加减/移位器复用。若 M2 进度紧,先做正确但较慢的逐位实现。
@@ -188,17 +188,17 @@
 ### 7.2 精确异常与冲刷规则
 
 - 所有可能产生同步 fault 的操作在 EX/MEM 完成检查;若产生 fault,把该 uop 标记为 faulting,冲刷它和所有更年轻的 uop(含未发完的微码、取指队列),撤销本宏指令的 store buffer 项(TLB A/D 位回写是允许的例外),清除本宏指令对架构 GPR/EFLAGS 的未提交写。由于架构写只发生在 last 提交 uop 且其前的 faultable 步骤不会触及架构可见状态,只需回滚临时寄存器(可直接丢弃/由下一次微码初始化)并排空错误路径。
-- fault 的交付在流水线排空后由专门的异常入口微码/状态机完成:根据向量读 IDT 门、检查门类型/特权、计算新 CPL、按需切栈(读取 TSS 的 SS0:ESP0)、压 EFLAGS/CS/EIP/错误码、清 IF(中断门)、TF/NT/RF 等、装入 CS:EIP 与 SS:ESP 隐藏缓存、发出 `xianli32_exc_trace_t`,然后从 handler 取指。交付过程自身若再次 fault,按第 3.2 节转 #DF 或终止。异常入口不受 STI/MOV SS 阴影影响;压入 EFLAGS 时 IF 值应为清 IF 前的值(IA-32 语义),M4 时按参考模型逐位核对。
+- fault 的交付在流水线排空后由专门的异常入口微码/状态机完成:根据向量读 IDT 门、检查门类型/特权、计算新 CPL、按需切栈(读取 TSS 的 SS0:ESP0)、压 EFLAGS/CS/EIP/错误码、清 IF(中断门)、TF/NT/RF 等、装入 CS:EIP 与 SS:ESP 隐藏缓存、发出 `xilian32_exc_trace_t`,然后从 handler 取指。交付过程自身若再次 fault,按第 3.2 节转 #DF 或终止。异常入口不受 STI/MOV SS 阴影影响;压入 EFLAGS 时 IF 值应为清 IF 前的值(IA-32 语义),M4 时按参考模型逐位核对。
 - 中断在接受点(一条宏指令提交完成且流水线中无更老未决指令)注入一个伪异常事件(向量来自外部),`saved_eip` 是下一条未执行指令的 EIP;中断在指令之间,不需要回滚已完成指令。若下一条指令尚未取指/译码,须先把 `saved_eip` 定为正确边界值(CS:EIP 更新到当前边界),不要用已预取的年轻 uop 的 EIP。
 - 串行化指令(MOV CR/DR、LGDT/LIDT/LLDT/LTR/LMSW/SMSW、IRET、INVLPG、CPUID、RDTSC 按需、WBINVD 若实现、写 CR0 的 PE/PG/WP、MOV SS/POP SS 的部分效果)在提交后冲刷前端取指/译码管线并重新开始;MOV CR0 改 PG/CD 或 CR3 时同时清 TLB,改 CD/NW 清 I-cache。页表修改后依赖软件执行 INVLPG 或写 CR3,这是 x86 软件契约(Linux 遵守)。
 - HLT 在 WB/提交点进入 halted:停取指,等可接受中断;被中断唤醒后从 HLT 的下一条开始;trace 在进入时发一次 eip=下一条。shutdown(#DF 交付失败或 #MC 交付失败)进入不可唤醒的 halted,仅复位退出,可输出 halted 状态供 SoC 点灯。
 
 ## 8. 外设控制器与 SoC 集成(部分实现:COM1 轮询 TX 与初始化 ROM 已接入 SoC 并可自检;PIC/PIT/中断、DMA/块设备与最终主存仍是计划)
 
-- **中断控制器协议(计划,M4)**:`xianli32_pic8259` 对外是两片级联的 8259A 兼容寄存器组(主 0x20/0x21,从 0xA0/0xA1)。CPU 现有实际端口为 `irq_i`、`int_vec_valid_i`、`int_vec_i[7:0]`、`nmi_i`、`int_ack_o`;M1 未服务中断,最小 SoC 全绑为非活动。M4 将明确 `irq_i`(可服务请求)、`int_vec_i`(外部给出的向量)与 `int_ack_o`(接受中断应答)的协议以及 PIC 在应答拍更新 IRR/ISR、软件写 OCW2 EOI 清 ISR 的时序;若需 INTA 脉冲/读 ISR 的握手,在 M4 更新 `xianli32_pkg.sv` 与本文后双方同步。spurious IRQ7/15 按 8259A 方式处理,具体让 Linux 的 mask_and_ack_8259A 实测通过为准,测试包括 OCW3 读 IRR/ISR、特殊屏蔽/优先级轮转按需。边沿/电平触发在 M4 固定并通过 Linux 定时器中断验证。
+- **中断控制器协议(计划,M4)**:`xilian32_pic8259` 对外是两片级联的 8259A 兼容寄存器组(主 0x20/0x21,从 0xA0/0xA1)。CPU 现有实际端口为 `irq_i`、`int_vec_valid_i`、`int_vec_i[7:0]`、`nmi_i`、`int_ack_o`;M1 未服务中断,最小 SoC 全绑为非活动。M4 将明确 `irq_i`(可服务请求)、`int_vec_i`(外部给出的向量)与 `int_ack_o`(接受中断应答)的协议以及 PIC 在应答拍更新 IRR/ISR、软件写 OCW2 EOI 清 ISR 的时序;若需 INTA 脉冲/读 ISR 的握手,在 M4 更新 `xilian32_pkg.sv` 与本文后双方同步。spurious IRQ7/15 按 8259A 方式处理,具体让 Linux 的 mask_and_ack_8259A 实测通过为准,测试包括 OCW3 读 IRR/ISR、特殊屏蔽/优先级轮转按需。边沿/电平触发在 M4 固定并通过 Linux 定时器中断验证。
 - **8254 PIT**:三通道计数;通道 0 方式 2(速率发生器)或方式 3(方波)接 IRQ0;支持读写计数锁存/状态;输入时钟参数化(默认 1.193182MHz),仿真可缩放但不改变软件分频语义。Linux 用通道 0 校时/产生节拍;通道 2 可作蜂鸣器/门控不做要求。
 - **16550A UART**:寄存器组按 16550 标准;16B 收发 FIFO;THRE 中断、接收数据中断;波特率分频 115200@基准时钟(参数化);环回模式用于自检。仿真后端把 TX 字节写到日志/控制台,可注入 RX;FPGA 后端接板载/外接 USB-TTL 或对应引脚,波特率固定。Linux 8250 驱动应识别为 16550A(读 IIR/FCR 能力位与 scratch 回读)。
-- **SoC 地址译码与握手(现状说明)**:`xianli32_soc` 当前接真实核心、256KiB `xianli32_bringup_ram`(仅仿真,不是最终 Linux 主存)、COM1 `0x3F8-0x3FF` 的真实 `xianli32_uart16550`(8 位端口访问,单拍 io 应答,其余端口读 0)以及参数 `BOOT_ROM_ENABLE=1` 时映射到 `0xFFFF0000` 以上的 `xianli32_boot_rom`。RAM 写入与取指均可到 bring-up RAM;复位向量 `0xFFFFFFF0` 取指在未开 ROM 时由测试台预载并走既有取指路径。核心的 `irq_i/int_vec_valid_i/int_vec_i/nmi_i` 仍绑定 0,`int_ack_o` 未连接外设。最终主存采用现成内存条/带 DRAM 硬控方案,核外经可替换总线适配层接入,具体待选板后定;板级顶层只例化通用 RTL、现成硬控/厂商存储 IP 与时钟/PLL/引脚原语,核心 RTL 不含厂商 IP。下文 PIC/PIT/中断路由为计划。
+- **SoC 地址译码与握手(现状说明)**:`xilian32_soc` 当前接真实核心、256KiB `xilian32_bringup_ram`(仅仿真,不是最终 Linux 主存)、COM1 `0x3F8-0x3FF` 的真实 `xilian32_uart16550`(8 位端口访问,单拍 io 应答,其余端口读 0)以及参数 `BOOT_ROM_ENABLE=1` 时映射到 `0xFFFF0000` 以上的 `xilian32_boot_rom`。RAM 写入与取指均可到 bring-up RAM;复位向量 `0xFFFFFFF0` 取指在未开 ROM 时由测试台预载并走既有取指路径。核心的 `irq_i/int_vec_valid_i/int_vec_i/nmi_i` 仍绑定 0,`int_ack_o` 未连接外设。最终主存采用现成内存条/带 DRAM 硬控方案,核外经可替换总线适配层接入,具体待选板后定;板级顶层只例化通用 RTL、现成硬控/厂商存储 IP 与时钟/PLL/引脚原语,核心 RTL 不含厂商 IP。下文 PIC/PIT/中断路由为计划。
 
 ## 9. 资源与频率粗估(未综合,仅工程量级)
 
@@ -222,7 +222,7 @@
 
 已落盘(2026-12-18 M0/M1 基线):
 - 文档:`docs/architecture.md`, `docs/microarchitecture.md`, `docs/milestones.md`, `docs/fpga_board_requirements.md`, `README.md`。
-- RTL:`rtl/xianli32_pkg.sv`, `xianli32_dec_pkg.sv`, `xianli32_alu.sv`, `xianli32_regfile.sv`, `xianli32_decoder.sv`, `xianli32_mem.sv`, `xianli32_muldiv.sv`(迭代式乘除,已接入核心), `xianli32_uart16550.sv`(16550,已接 SoC COM1 做轮询 TX,中断未接核心), `xianli32_boot_rom.sv`(可综合初始化引导 ROM,含复位桩,已由 SoC 例化), `xianli32_core.sv`(串行多周期 FSM,含 M1、M2 整数/位/乘除/字符串/IN/OUT 与保护模式首版), `xianli32_bringup_ram.sv`(256KiB 仿真 RAM), `xianli32_soc.sv`(core + bring-up RAM + COM1 UART + 可选初始化 ROM)。全部通过 Verilator lint(9 个 lint 顶层)。
-- 仿真与脚本:`sim/tb_xianli32_smoke.sv`, `sim/tb_xianli32_core.sv`, `sim/tb_xianli32_soc_smoke.sv`;`scripts/lint.ps1`, `scripts/run_smoke.ps1`, `scripts/run_core_smoke.ps1`, `scripts/run_soc_smoke.ps1`。核内 smoke 169 条提交通过,SoC smoke 20 条提交通过;独立 golden(T2 验证侧维护,12/12)与 M1 RTL 对齐。详见 README 实跑证据。
+- RTL:`rtl/xilian32_pkg.sv`, `xilian32_dec_pkg.sv`, `xilian32_alu.sv`, `xilian32_regfile.sv`, `xilian32_decoder.sv`, `xilian32_mem.sv`, `xilian32_muldiv.sv`(迭代式乘除,已接入核心), `xilian32_uart16550.sv`(16550,已接 SoC COM1 做轮询 TX,中断未接核心), `xilian32_boot_rom.sv`(可综合初始化引导 ROM,含复位桩,已由 SoC 例化), `xilian32_core.sv`(串行多周期 FSM,含 M1、M2 整数/位/乘除/字符串/IN/OUT 与保护模式首版), `xilian32_bringup_ram.sv`(256KiB 仿真 RAM), `xilian32_soc.sv`(core + bring-up RAM + COM1 UART + 可选初始化 ROM)。全部通过 Verilator lint(9 个 lint 顶层)。
+- 仿真与脚本:`sim/tb_xilian32_smoke.sv`, `sim/tb_xilian32_core.sv`, `sim/tb_xilian32_soc_smoke.sv`;`scripts/lint.ps1`, `scripts/run_smoke.ps1`, `scripts/run_core_smoke.ps1`, `scripts/run_soc_smoke.ps1`。核内 smoke 169 条提交通过,SoC smoke 20 条提交通过;独立 golden(T2 验证侧维护,12/12)与 M1 RTL 对齐。详见 README 实跑证据。
 
-后续(按里程碑逐步添加,当前均未实现,不是已有交付):保护模式/分段检查与 GDT/IDT/异常入口、ring3/系统调用、`xianli32_tlb.sv`, `xianli32_ptw.sv`、`xianli32_pic8259.sv`, `xianli32_pit8254.sv`、核心/SoC 中 UART 的端口 I/O 与串口输出接入、ROM 引导桩、主存硬控适配层,以及 C/RTOS/Linux 所需指令。预取队列、`xianli32_icache.sv`、微码 ROM/微序列器、流水寄存器、store buffer 等属于功能基线跑通后的优化选项,是否引入按实测决定。命名维持 `xianli32_` 前缀;最终模块拆分以演进时评审为准。
+后续(按里程碑逐步添加,当前均未实现,不是已有交付):保护模式/分段检查与 GDT/IDT/异常入口、ring3/系统调用、`xilian32_tlb.sv`, `xilian32_ptw.sv`、`xilian32_pic8259.sv`, `xilian32_pit8254.sv`、核心/SoC 中 UART 的端口 I/O 与串口输出接入、ROM 引导桩、主存硬控适配层,以及 C/RTOS/Linux 所需指令。预取队列、`xilian32_icache.sv`、微码 ROM/微序列器、流水寄存器、store buffer 等属于功能基线跑通后的优化选项,是否引入按实测决定。命名维持 `xilian32_` 前缀;最终模块拆分以演进时评审为准。

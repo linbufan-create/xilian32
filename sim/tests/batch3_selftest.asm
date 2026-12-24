@@ -1,4 +1,4 @@
-; batch3_selftest.asm -- ISA gap batch 3 directed self-test (xianli32 core).
+; batch3_selftest.asm -- ISA gap batch 3 directed self-test (xilian32 core).
 ; Boots in real mode at 0x1000, copies GDT/IDT/LDT/TSS templates to fixed
 ; physical addresses (GDT 0x20000 limit 0xB7, IDT 0x21000 limit 0x6F,
 ; LDT 0x22000 limit 0x3F, TSS 0x23000), enters flat 32-bit ring-0 protected

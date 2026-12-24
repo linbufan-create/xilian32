@@ -46,8 +46,8 @@ def check(isa: dict, testplan: dict | None = None) -> list[str]:
             err(f"missing top-level key {key}")
     if isa.get("schema") != "xianli32-isa-subset/1":
         err("unexpected schema id")
-    if isa.get("core") != "Xianli-32":
-        err("core must be Xianli-32")
+    if isa.get("core") != "Xilian-32":
+        err("core must be Xilian-32")
     if isa.get("trace_event_kinds") != ["commit", "exc"]:
         err("trace_event_kinds must be ['commit','exc']")
 

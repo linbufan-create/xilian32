@@ -1,4 +1,4 @@
-# 星璃核 Xianli-32 FPGA 开发板选型门槛与候选
+# 星璃核 Xilian-32 FPGA 开发板选型门槛与候选
 
 > 版本 0.3 (2026-12-18 22:11 定案更新)。**用户已拍板:目标板为 Arty A7-100T(AMD Artix-7 XC7A100T),接受 Vivado 与厂商 MIG/DDR3L 硬内存控制器,工具链与预算无问题;主存使用板载现成 DDR3L 内存,由板级 MIG 硬控对接,不自研 SDRAM 控制器或 DRAM PHY。** 核心 RTL 保持无厂商 IP,板级顶层集成 MIG;具体时钟/复位/引脚约束与 UART 型号在实现板级顶层时按官方手册核对。尚未运行 Vivado 综合/实现或上板,**没有任何实测资源/时序/频率结论**。以下历史初筛与估算仅作背景保留。
 
@@ -33,7 +33,7 @@
 
 ## 3. 候选对比(公开资料摘要,待官方手册复核)
 
-| 候选 | FPGA/逻辑 | 片上存储/DSP | 板载主存 | 串口/JTAG | 工具链 | 对 Xianli-32 的匹配度(按新主存决定重评) |
+| 候选 | FPGA/逻辑 | 片上存储/DSP | 板载主存 | 串口/JTAG | 工具链 | 对 Xilian-32 的匹配度(按新主存决定重评) |
 |---|---|---|---|---|---|---|
 | **Terasic DE10-Lite**(需重新评估) | Intel MAX 10 10M50DAF484C7G,约 50K LE | 1,638 Kb M9K;144 个 18x18 乘法器;4 PLL | 64MB SDRAM x16 | 板载 USB-Blaster JTAG;**未确认有板载 USB-UART,很可能需外接 3.3V USB-TTL 到 GPIO**;Arduino UNO R3 + 2x20 GPIO | Quartus Prime Lite(Windows 支持) | 原 v0.1 依赖自研 SDRAM 控制器,已与用户决定冲突;公开资料未见可直接使用的 DRAM 硬控,不能假定可用。逻辑 50K LE 本身也偏紧;若仅作低内存教学/原型需用户另行确认,不作为最终 Linux 主存推荐 |
 | **ULX3S-85F**(需重新评估) | Lattice ECP5 LFE5U-85F-6BG381C,约 84K LUT4 | 约 208 个 18Kb BRAM(~3.7Mb,需核对);DSP 块约 156 个 18x18(需核对) | 32MB SDRAM,标称 166MHz | FTDI FT231XS 提供 USB 串口(加 JTAG,速率上限需核对);4-16MB QSPI Flash;56 个 GPIO | 开源 Yosys/nextpnr/project trellis(oss-cad-suite);也可看厂商工具 | 原 v0.1 依赖自研 SDRAM 控制器,已与用户决定冲突;其 SDRAM 为裸颗粒接口,是否存在用户可接受的现成硬控方案需另行核验,不能默认。开源流程对 SystemVerilog 子集的支持也需验证 |

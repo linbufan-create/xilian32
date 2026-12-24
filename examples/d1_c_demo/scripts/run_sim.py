@@ -23,7 +23,7 @@ def main():
     work = Path(a.work).resolve()
     logs = work / "logs"
     logs.mkdir(parents=True, exist_ok=True)
-    exe = work / "obj_d1" / "xianli32_d1_c_demo.exe"
+    exe = work / "obj_d1" / "xilian32_d1_c_demo.exe"
     image = Path(a.image).resolve() if a.image else work / "guest" / "demo.image.hex"
     if not exe.is_file():
         raise SystemExit(f"missing simulator {exe}; run scripts/build_sim.py first")

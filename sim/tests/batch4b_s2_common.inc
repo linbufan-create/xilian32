@@ -1,7 +1,7 @@
 ; batch4b_s2_common.inc -- constants/macros for the S2 paging-protection
 ; directed self-test (CPL3 page protection, CR0.WP, COW repair + retry,
 ; zero-side-effect faults, delivery from CPL3, IRET outer return).
-; ASCII only. Flat binary loaded at 0x1000 by tb_xianli32_batch4b_s2.
+; ASCII only. Flat binary loaded at 0x1000 by tb_xilian32_batch4b_s2.
 %ifndef BATCH4B_S2_COMMON_INC
 %define BATCH4B_S2_COMMON_INC
 

@@ -189,7 +189,7 @@ def run_irq_image(image_path: str | Path, output_path: str | Path,
     regions = list(memory_regions or [])
     regions = [(TRIGGER_ADDR, 4)] + [r for r in regions if r[0] != TRIGGER_ADDR]
     result = {
-        "schema": "xianli32-irq-golden-v1",
+        "schema": "xilian32-irq-golden-v1",
         "source": "verification/ref/irq_ref.py (independent hand-written contract model; not RTL/QEMU derived)",
         "image": Path(image_path).name,
         "contract": "slice-A-external-irq-ring0-v1",

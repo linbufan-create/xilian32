@@ -18,6 +18,6 @@ $guest = & "$PSScriptRoot/build_tn20_c.ps1" -Source "$root/examples/tn20/hello.c
 Copy-Item -LiteralPath $guest -Destination "$out/hello.bin"
 $memory = & "$PSScriptRoot/build_tn20_c.ps1" -Source "$root/examples/tn20/memory.c"
 Copy-Item -LiteralPath $memory -Destination "$out/memory.bin"
-$rtl = @('-DXIANLI32_LOADER_TEST') + $rtl
-Invoke-Tn20Simulation -Root $root -OutputDir $out -Top 'tb_xianli32_tn20_sdram' -Sources $rtl
+$rtl = @('-DXILIAN32_LOADER_TEST') + $rtl
+Invoke-Tn20Simulation -Root $root -OutputDir $out -Top 'tb_xilian32_tn20_sdram' -Sources $rtl
 exit 0

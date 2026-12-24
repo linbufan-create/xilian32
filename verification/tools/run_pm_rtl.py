@@ -25,21 +25,21 @@ RTL_DIR = ROOT
 HEX_DIR = BUILD_DIR / "hex"
 TRACE_DIR = BUILD_DIR / "traces"
 OBJ_DIR = BUILD_DIR / "obj"
-EXE = OBJ_DIR / "xianli32_pm_golden.exe"
+EXE = OBJ_DIR / "xilian32_pm_golden.exe"
 TB = VERIF / "rtl" / "tb_pm_golden.sv"
 RESULTS_DIR = VERIF / "results"
 VERILATOR = Path("C:/msys64/ucrt64/bin/verilator_bin.exe")
 VERILATOR_ROOT = Path("C:/msys64/ucrt64/share/verilator")
 RTL = [
-    "rtl/xianli32_pkg.sv",
-    "rtl/xianli32_dec_pkg.sv",
-    "rtl/xianli32_alu.sv",
-    "rtl/xianli32_decoder.sv",
-    "rtl/xianli32_mem.sv",
-    "rtl/xianli32_muldiv.sv",
-    "rtl/xianli32_mmu.sv",
-    "rtl/xianli32_tlb.sv",
-    "rtl/xianli32_core.sv",
+    "rtl/xilian32_pkg.sv",
+    "rtl/xilian32_dec_pkg.sv",
+    "rtl/xilian32_alu.sv",
+    "rtl/xilian32_decoder.sv",
+    "rtl/xilian32_mem.sv",
+    "rtl/xilian32_muldiv.sv",
+    "rtl/xilian32_mmu.sv",
+    "rtl/xilian32_tlb.sv",
+    "rtl/xilian32_core.sv",
 ]
 
 
@@ -56,7 +56,7 @@ def use_rtl_dir(raw: str) -> None:
         HEX_DIR = BUILD_DIR / "hex"
         TRACE_DIR = BUILD_DIR / "traces"
         OBJ_DIR = BUILD_DIR / "obj"
-        EXE = OBJ_DIR / "xianli32_pm_golden.exe"
+        EXE = OBJ_DIR / "xilian32_pm_golden.exe"
     missing = [str(RTL_DIR / Path(s).name) for s in RTL if not (RTL_DIR / Path(s).name).is_file()]
     if missing:
         raise SystemExit("missing RTL in snapshot: " + ", ".join(missing))
@@ -141,7 +141,7 @@ def parse_actual(text: str) -> tuple[list[dict], dict[int, int], dict[int, bytes
                 "fs_sel": int(p[25], 16), "gs_sel": int(p[26], 16),
             })
         elif p[0] == "E":
-            # Only values actually on xianli32_exc_trace_t. The post-delivery
+            # Only values actually on xilian32_exc_trace_t. The post-delivery
             # handler EFLAGS/ESP are checked through following commits/RAM.
             if len(p) != 6:
                 raise ValueError(f"malformed E line: {line[:200]}")

@@ -14,7 +14,7 @@ $nasm = 'C:\Strawberry\c\bin\nasm.exe'
 $build = Join-Path $root 'build'
 New-Item -ItemType Directory -Force -Path $build | Out-Null
 $obj = Join-Path $build ('obj_s2v2_cpu_' + $Tag)
-$exe = Join-Path $obj 'xianli32_s2v2_cpu.exe'
+$exe = Join-Path $obj 'xilian32_s2v2_cpu.exe'
 $log = Join-Path $build ('s2v2_cpu_' + $Tag + '.log')
 $rtlBase = Join-Path $root 'rtl'
 $rtlAlt = Join-Path $root $RtlDir
@@ -24,20 +24,20 @@ function Pick-Rtl([string]$name) {
   return (Join-Path $rtlBase $name)
 }
 $files = @(
-  (Pick-Rtl 'xianli32_pkg.sv'),
-  (Pick-Rtl 'xianli32_dec_pkg.sv'),
-  (Pick-Rtl 'xianli32_alu.sv'),
-  (Pick-Rtl 'xianli32_decoder.sv'),
-  (Pick-Rtl 'xianli32_mem.sv'),
-  (Pick-Rtl 'xianli32_muldiv.sv'),
-  (Pick-Rtl 'xianli32_mmu.sv'),
-  (Pick-Rtl 'xianli32_tlb.sv'),
-  (Pick-Rtl 'xianli32_core.sv'),
-  (Join-Path $root 'sim\tb_xianli32_s2v2_cpu.sv')
+  (Pick-Rtl 'xilian32_pkg.sv'),
+  (Pick-Rtl 'xilian32_dec_pkg.sv'),
+  (Pick-Rtl 'xilian32_alu.sv'),
+  (Pick-Rtl 'xilian32_decoder.sv'),
+  (Pick-Rtl 'xilian32_mem.sv'),
+  (Pick-Rtl 'xilian32_muldiv.sv'),
+  (Pick-Rtl 'xilian32_mmu.sv'),
+  (Pick-Rtl 'xilian32_tlb.sv'),
+  (Pick-Rtl 'xilian32_core.sv'),
+  (Join-Path $root 'sim\tb_xilian32_s2v2_cpu.sv')
 )
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 Write-Output ('=== build (RtlDir=' + $RtlDir + ', Tag=' + $Tag + ') ===')
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-MULTIDRIVEN --top-module tb_xianli32_s2v2_cpu --Mdir $obj -o xianli32_s2v2_cpu.exe --build-jobs 2 @files 2>&1 | Select-Object -Last 4
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-MULTIDRIVEN --top-module tb_xilian32_s2v2_cpu --Mdir $obj -o xilian32_s2v2_cpu.exe --build-jobs 2 @files 2>&1 | Select-Object -Last 4
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 $bin = Join-Path $build ('s2v2_cpu_main_' + $Tag + '.bin')
 $hex = Join-Path $build ('s2v2_cpu_main_' + $Tag + '.hex')

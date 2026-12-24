@@ -1,5 +1,5 @@
 # run_s3a1_s2_tlb_adapt.ps1 -- S3a-1 TLB adaptation of the frozen Batch 4B S2
-# directed self-test. Same TB checks as sim/tb_xianli32_batch4b_s2.sv; the
+# directed self-test. Same TB checks as sim/tb_xilian32_batch4b_s2.sv; the
 # asm (sim/tests/batch4b_s2_main_tlb.asm) differs only by explicit INVLPG /
 # CR3-reload invalidation after each pte update while paging is enabled.
 # Also supports -OriginalAsm to run the UNMODIFIED s2_main.hex against the
@@ -17,7 +17,7 @@ $verilator = 'C:\msys64\ucrt64\bin\verilator_bin.exe'
 $env:VERILATOR_ROOT = 'C:\msys64\ucrt64\share\verilator'
 $build = Join-Path $root 'build'
 $obj = Join-Path $build 'obj_s3a1_s2_tlb_adapt'
-$exe = Join-Path $obj 'xianli32_s3a1_s2_tlb_adapt.exe'
+$exe = Join-Path $obj 'xilian32_s3a1_s2_tlb_adapt.exe'
 $logs = Join-Path $root 'logs_s3a1'
 New-Item -ItemType Directory -Force -Path $build, $logs | Out-Null
 $nasm = (Get-Command nasm -ErrorAction SilentlyContinue).Source
@@ -41,19 +41,19 @@ function Convert-BinToHex([string]$bin, [string]$hex) {
 if ($Rebuild -or -not (Test-Path $exe)) {
   if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
   $files = @(
-    (Join-Path $root 'rtl\xianli32_pkg.sv'),
-    (Join-Path $root 'rtl\xianli32_dec_pkg.sv'),
-    (Join-Path $root 'rtl\xianli32_alu.sv'),
-    (Join-Path $root 'rtl\xianli32_decoder.sv'),
-    (Join-Path $root 'rtl\xianli32_mem.sv'),
-    (Join-Path $root 'rtl\xianli32_muldiv.sv'),
-    (Join-Path $root 'rtl\xianli32_mmu.sv'),
-    (Join-Path $root 'rtl\xianli32_tlb.sv'),
-    (Join-Path $root 'rtl\xianli32_core.sv'),
-    (Join-Path $root 'sim\tb_xianli32_s3a1_s2_tlb_adapt.sv')
+    (Join-Path $root 'rtl\xilian32_pkg.sv'),
+    (Join-Path $root 'rtl\xilian32_dec_pkg.sv'),
+    (Join-Path $root 'rtl\xilian32_alu.sv'),
+    (Join-Path $root 'rtl\xilian32_decoder.sv'),
+    (Join-Path $root 'rtl\xilian32_mem.sv'),
+    (Join-Path $root 'rtl\xilian32_muldiv.sv'),
+    (Join-Path $root 'rtl\xilian32_mmu.sv'),
+    (Join-Path $root 'rtl\xilian32_tlb.sv'),
+    (Join-Path $root 'rtl\xilian32_core.sv'),
+    (Join-Path $root 'sim\tb_xilian32_s3a1_s2_tlb_adapt.sv')
   )
-  Write-Output '== building xianli32_core S3a-1 S2-TLB-adapt bench =='
-  & $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-MULTIDRIVEN --top-module tb_xianli32_s3a1_s2_tlb_adapt --Mdir $obj -o xianli32_s3a1_s2_tlb_adapt.exe --build-jobs 2 @files 2>&1 | Tee-Object -FilePath (Join-Path $logs 'build_s2_tlb_adapt.log') | Select-Object -Last 6
+  Write-Output '== building xilian32_core S3a-1 S2-TLB-adapt bench =='
+  & $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-MULTIDRIVEN --top-module tb_xilian32_s3a1_s2_tlb_adapt --Mdir $obj -o xilian32_s3a1_s2_tlb_adapt.exe --build-jobs 2 @files 2>&1 | Tee-Object -FilePath (Join-Path $logs 'build_s2_tlb_adapt.log') | Select-Object -Last 6
   if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 }
 

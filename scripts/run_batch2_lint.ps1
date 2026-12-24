@@ -1,4 +1,4 @@
-# run_batch2_lint.ps1 -- Verilator lint for all Xianli-32 RTL after batch 2.
+# run_batch2_lint.ps1 -- Verilator lint for all Xilian-32 RTL after batch 2.
 # Private log: build/c190_batch2/lint.log. ASCII only.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -10,22 +10,22 @@ $log = Join-Path $build 'lint.log'
 $lines = New-Object System.Collections.Generic.List[string]
 $fail = 0
 function Rtl([string]$name) { return (Join-Path $root ('rtl\' + $name)) }
-$pkg = Rtl 'xianli32_pkg.sv'
-$decpkg = Rtl 'xianli32_dec_pkg.sv'
-$alu = Rtl 'xianli32_alu.sv'
-$rf = Rtl 'xianli32_regfile.sv'
-$dec = Rtl 'xianli32_decoder.sv'
-$mem = Rtl 'xianli32_mem.sv'
-$muldiv = Rtl 'xianli32_muldiv.sv'
-$mmu = Rtl 'xianli32_mmu.sv'
-$tlb = Rtl 'xianli32_tlb.sv'
-$uart = Rtl 'xianli32_uart16550.sv'
-$bootrom = Rtl 'xianli32_boot_rom.sv'
-$pic = Rtl 'xianli32_pic8259.sv'
-$pit = Rtl 'xianli32_pit8254.sv'
-$core = Rtl 'xianli32_core.sv'
-$ram = Rtl 'xianli32_bringup_ram.sv'
-$soc = Rtl 'xianli32_soc.sv'
+$pkg = Rtl 'xilian32_pkg.sv'
+$decpkg = Rtl 'xilian32_dec_pkg.sv'
+$alu = Rtl 'xilian32_alu.sv'
+$rf = Rtl 'xilian32_regfile.sv'
+$dec = Rtl 'xilian32_decoder.sv'
+$mem = Rtl 'xilian32_mem.sv'
+$muldiv = Rtl 'xilian32_muldiv.sv'
+$mmu = Rtl 'xilian32_mmu.sv'
+$tlb = Rtl 'xilian32_tlb.sv'
+$uart = Rtl 'xilian32_uart16550.sv'
+$bootrom = Rtl 'xilian32_boot_rom.sv'
+$pic = Rtl 'xilian32_pic8259.sv'
+$pit = Rtl 'xilian32_pit8254.sv'
+$core = Rtl 'xilian32_core.sv'
+$ram = Rtl 'xilian32_bringup_ram.sv'
+$soc = Rtl 'xilian32_soc.sv'
 
 function LintOne([string]$name, [string[]]$files) {
   $script:lines.Add("== lint $name ==")
@@ -40,16 +40,16 @@ function LintOne([string]$name, [string[]]$files) {
   }
 }
 
-LintOne 'xianli32_alu' @($pkg, $alu)
-LintOne 'xianli32_regfile' @($rf)
-LintOne 'xianli32_tlb' @($tlb)
-LintOne 'xianli32_core' @($pkg, $decpkg, $alu, $dec, $mem, $muldiv, $mmu, $tlb, $core)
-LintOne 'xianli32_uart16550' @($uart)
-LintOne 'xianli32_bringup_ram' @($pkg, $ram)
-LintOne 'xianli32_boot_rom' @($bootrom)
-LintOne 'xianli32_pic8259' @($pic)
-LintOne 'xianli32_pit8254' @($pit)
-LintOne 'xianli32_soc' @($pkg, $decpkg, $alu, $dec, $mem, $muldiv, $mmu, $tlb, $core, $ram, $uart, $bootrom, $pic, $pit, $soc)
+LintOne 'xilian32_alu' @($pkg, $alu)
+LintOne 'xilian32_regfile' @($rf)
+LintOne 'xilian32_tlb' @($tlb)
+LintOne 'xilian32_core' @($pkg, $decpkg, $alu, $dec, $mem, $muldiv, $mmu, $tlb, $core)
+LintOne 'xilian32_uart16550' @($uart)
+LintOne 'xilian32_bringup_ram' @($pkg, $ram)
+LintOne 'xilian32_boot_rom' @($bootrom)
+LintOne 'xilian32_pic8259' @($pic)
+LintOne 'xilian32_pit8254' @($pit)
+LintOne 'xilian32_soc' @($pkg, $decpkg, $alu, $dec, $mem, $muldiv, $mmu, $tlb, $core, $ram, $uart, $bootrom, $pic, $pit, $soc)
 
 if ($fail -ne 0) { $lines.Add('LINT FAIL') } else { $lines.Add('LINT PASS') }
 [System.IO.File]::WriteAllLines($log, $lines)

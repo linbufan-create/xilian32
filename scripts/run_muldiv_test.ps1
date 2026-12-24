@@ -1,4 +1,4 @@
-# run_muldiv_test.ps1 -- build and run the xianli32_muldiv self-checking test.
+# run_muldiv_test.ps1 -- build and run the xilian32_muldiv self-checking test.
 # ASCII only. Uses the MSYS2 Verilator binary directly with VERILATOR_ROOT set.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -23,18 +23,18 @@ $env:PATH = $shim + ';' + $env:PATH
 $obj = Join-Path $build 'obj_dir'
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 
-$rtl = Join-Path $root 'rtl\xianli32_muldiv.sv'
-$tb  = Join-Path $root 'sim\tb_xianli32_muldiv.sv'
+$rtl = Join-Path $root 'rtl\xilian32_muldiv.sv'
+$tb  = Join-Path $root 'sim\tb_xilian32_muldiv.sv'
 
-Write-Output '== lint xianli32_muldiv (RTL only, -Wall) =='
-& $verilator --lint-only -Wall --top-module xianli32_muldiv $rtl
+Write-Output '== lint xilian32_muldiv (RTL only, -Wall) =='
+& $verilator --lint-only -Wall --top-module xilian32_muldiv $rtl
 if ($LASTEXITCODE -ne 0) { Write-Output 'RTL LINT FAIL'; exit 1 }
 
-Write-Output '== building xianli32_muldiv test =='
-& $verilator --binary --timing -Wall -Wno-fatal --top-module tb_xianli32_muldiv --Mdir $obj -o xianli32_muldiv_test.exe --build-jobs 2 @($rtl, $tb)
+Write-Output '== building xilian32_muldiv test =='
+& $verilator --binary --timing -Wall -Wno-fatal --top-module tb_xilian32_muldiv --Mdir $obj -o xilian32_muldiv_test.exe --build-jobs 2 @($rtl, $tb)
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 
-Write-Output '== running xianli32_muldiv test =='
-& (Join-Path $obj 'xianli32_muldiv_test.exe')
+Write-Output '== running xilian32_muldiv test =='
+& (Join-Path $obj 'xilian32_muldiv_test.exe')
 if ($LASTEXITCODE -ne 0) { Write-Output 'TEST FAIL'; exit 1 }
 exit 0

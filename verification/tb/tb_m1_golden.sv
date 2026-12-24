@@ -1,35 +1,35 @@
-// ASCII only. Independent M1 golden-image harness for xianli32_core.
+// ASCII only. Independent M1 golden-image harness for xilian32_core.
 // Loads a 64 KiB ROM image (verification/build/m1/*.bin converted to byte hex)
 // at linear FFFF0000..FFFFFFFF. Data RAM is a flat 1 MiB byte array addressed
 // by linear[19:0]; the M1 golden tests only touch low RAM below 0x8100.
 // Emits machine-readable TRACE / EXC / RAM / STOP lines for
 // verification/tools/run_m1_golden.py. Does not modify RTL or the designer TB.
 module tb_m1_golden;
-  import xianli32_pkg::*;
+  import xilian32_pkg::*;
 
   logic clk;
   logic rst_n;
-  xianli32_imem_req_t imem_req;
+  xilian32_imem_req_t imem_req;
   logic imem_req_ready;
-  xianli32_imem_rsp_t imem_rsp;
-  xianli32_dmem_req_t dmem_req;
+  xilian32_imem_rsp_t imem_rsp;
+  xilian32_dmem_req_t dmem_req;
   logic dmem_req_ready;
-  xianli32_dmem_rsp_t dmem_rsp;
-  xianli32_io_req_t io_req;
+  xilian32_dmem_rsp_t dmem_rsp;
+  xilian32_io_req_t io_req;
   logic io_req_ready;
-  xianli32_io_rsp_t io_rsp;
+  xilian32_io_rsp_t io_rsp;
   logic irq;
   logic int_vec_valid;
   logic [7:0] int_vec;
   logic nmi;
   logic int_ack;
-  xianli32_trace_t trace;
-  xianli32_exc_trace_t exc_trace;
+  xilian32_trace_t trace;
+  xilian32_exc_trace_t exc_trace;
   logic [5:0] dbg_reg;
   logic [31:0] dbg_data;
   logic halted;
 
-  xianli32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
+  xilian32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
     .clk_i(clk), .rst_ni(rst_n),
     .imem_req_o(imem_req), .imem_req_ready_i(imem_req_ready), .imem_rsp_i(imem_rsp),
     .dmem_req_o(dmem_req), .dmem_req_ready_i(dmem_req_ready), .dmem_rsp_i(dmem_rsp),

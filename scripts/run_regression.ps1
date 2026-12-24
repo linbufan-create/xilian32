@@ -17,7 +17,7 @@ $scripts += Get-ChildItem -Path $PSScriptRoot -File -Filter 'run_*.ps1' |
 
 $timer = [System.Diagnostics.Stopwatch]::StartNew()
 Write-Output ("== REGRESSION scripts=$($scripts.Count) jobs=$Jobs ==")
-$results = @(Invoke-XianliRegression -Scripts $scripts -LogDir $build -Prefix 'regress_' -Jobs $Jobs)
+$results = @(Invoke-XilianRegression -Scripts $scripts -LogDir $build -Prefix 'regress_' -Jobs $Jobs)
 foreach ($r in $results) {
   Write-Output ('== RUN ' + $r.Script + ' ==')
   $r.Tail | ForEach-Object { Write-Output ('  ' + $_) }

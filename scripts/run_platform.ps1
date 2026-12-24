@@ -13,5 +13,5 @@ $rtl = Get-Content "$root/fpga/common/platform.f" | ForEach-Object {
   Copy-Item -LiteralPath (Join-Path $root $_) -Destination $out
   Split-Path -Leaf $_
 }
-Invoke-Tn20Simulation -Root $root -OutputDir $out -Top 'tb_xianli32_platform' -Sources $rtl
+Invoke-Tn20Simulation -Root $root -OutputDir $out -Top 'tb_xilian32_platform' -Sources $rtl
 exit 0

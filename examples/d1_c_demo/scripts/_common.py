@@ -4,15 +4,15 @@ from pathlib import Path
 EX = Path(__file__).resolve().parent.parent          # candidate/examples/d1_c_demo
 CAND = EX.parents[1]                                 # candidate release root
 RTL = CAND / "rtl"
-TB = EX / "sim" / "tb_xianli32_d1_c_demo.sv"
+TB = EX / "sim" / "tb_xilian32_d1_c_demo.sv"
 EXPECTED_TXT = EX / "expected" / "demo_uart.expected.txt"
 ZIG_VERSION = "0.17.1"
 
 RTL_FILES = [
-    "xianli32_pkg.sv", "xianli32_dec_pkg.sv", "xianli32_alu.sv", "xianli32_decoder.sv",
-    "xianli32_mem.sv", "xianli32_muldiv.sv", "xianli32_mmu.sv", "xianli32_tlb.sv",
-    "xianli32_core.sv", "xianli32_bringup_ram.sv", "xianli32_uart16550.sv",
-    "xianli32_boot_rom.sv", "xianli32_pic8259.sv", "xianli32_pit8254.sv", "xianli32_soc.sv",
+    "xilian32_pkg.sv", "xilian32_dec_pkg.sv", "xilian32_alu.sv", "xilian32_decoder.sv",
+    "xilian32_mem.sv", "xilian32_muldiv.sv", "xilian32_mmu.sv", "xilian32_tlb.sv",
+    "xilian32_core.sv", "xilian32_bringup_ram.sv", "xilian32_uart16550.sv",
+    "xilian32_boot_rom.sv", "xilian32_pic8259.sv", "xilian32_pit8254.sv", "xilian32_soc.sv",
 ]
 
 CC_FLAGS = [

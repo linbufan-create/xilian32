@@ -35,13 +35,13 @@ def main():
             raise SystemExit(f"missing input: {p}")
     cmd = [str(Path(a.verilator).resolve()), "--binary", "--timing", "-Wno-fatal", "-Wno-DECLFILENAME",
            "-Wno-UNUSED", "-Wno-WIDTH", "-Wno-WIDTHEXPAND", "-Wno-WIDTHTRUNC",
-           "--top-module", "tb_xianli32_d1_c_demo", "--Mdir", str(obj),
-           "-o", "xianli32_d1_c_demo.exe", "--build-jobs", str(a.jobs),
+           "--top-module", "tb_xilian32_d1_c_demo", "--Mdir", str(obj),
+           "-o", "xilian32_d1_c_demo.exe", "--build-jobs", str(a.jobs),
            "+incdir+" + str(EX / "sim")] + [str(p) for p in rtl_files + [TB]]
     print("building D1 simulation from candidate RTL:", len(rtl_files), "files, jobs", a.jobs, flush=True)
     r = subprocess.run(cmd, cwd=str(CAND), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
     (logs / "verilator_build.log").write_text(r.stdout + "\n[stderr]\n" + r.stderr + f"\n[exit {r.returncode}]\n", encoding="utf-8")
-    exe = obj / "xianli32_d1_c_demo.exe"
+    exe = obj / "xilian32_d1_c_demo.exe"
     info = {"verilator": str(Path(a.verilator).resolve()), "verilator_root_env": env.get("VERILATOR_ROOT"),
             "jobs": a.jobs, "returncode": r.returncode, "exe": str(exe), "exe_exists": exe.is_file(),
             "tb_sha256": __import__("hashlib").sha256(TB.read_bytes()).hexdigest(),

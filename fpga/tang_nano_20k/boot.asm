@@ -1,4 +1,4 @@
-; Xianli-32 Tang Nano 20K guest. Execute from CS base FFFF0000.
+; Xilian-32 Tang Nano 20K guest. Execute from CS base FFFF0000.
 ; Ordinary 16-bit x86 with operand/address overrides. No data ROM alias.
 ; A byte x on COM1 requests the 32-bit result x * 0x10203 + 0x12345678.
 bits 16

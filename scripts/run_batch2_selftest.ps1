@@ -33,24 +33,24 @@ Write-Output ("assembled batch2.bin bytes=" + $bytes.Length)
 
 if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
 $files = @(
-  (Join-Path $root 'rtl\xianli32_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_dec_pkg.sv'),
-  (Join-Path $root 'rtl\xianli32_alu.sv'),
-  (Join-Path $root 'rtl\xianli32_decoder.sv'),
-  (Join-Path $root 'rtl\xianli32_mem.sv'),
-  (Join-Path $root 'rtl\xianli32_muldiv.sv'),
-  (Join-Path $root 'rtl\xianli32_mmu.sv'),
-  (Join-Path $root 'rtl\xianli32_tlb.sv'),
-  (Join-Path $root 'rtl\xianli32_core.sv'),
-  (Join-Path $root 'sim\tb_xianli32_batch2_selftest.sv')
+  (Join-Path $root 'rtl\xilian32_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_dec_pkg.sv'),
+  (Join-Path $root 'rtl\xilian32_alu.sv'),
+  (Join-Path $root 'rtl\xilian32_decoder.sv'),
+  (Join-Path $root 'rtl\xilian32_mem.sv'),
+  (Join-Path $root 'rtl\xilian32_muldiv.sv'),
+  (Join-Path $root 'rtl\xilian32_mmu.sv'),
+  (Join-Path $root 'rtl\xilian32_tlb.sv'),
+  (Join-Path $root 'rtl\xilian32_core.sv'),
+  (Join-Path $root 'sim\tb_xilian32_batch2_selftest.sv')
 )
-Write-Output '== building xianli32_core batch2 selftest =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-TIMESCALEMOD --top-module tb_xianli32_batch2_selftest --Mdir $obj -o xianli32_batch2.exe --build-jobs 2 @files
+Write-Output '== building xilian32_core batch2 selftest =='
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-TIMESCALEMOD --top-module tb_xilian32_batch2_selftest --Mdir $obj -o xilian32_batch2.exe --build-jobs 2 @files
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
-Write-Output '== running xianli32_core batch2 selftest =='
+Write-Output '== running xilian32_core batch2 selftest =='
 Push-Location $root
 try {
-  & (Join-Path $obj 'xianli32_batch2.exe') @args
+  & (Join-Path $obj 'xilian32_batch2.exe') @args
   $rc = $LASTEXITCODE
 } finally {
   Pop-Location

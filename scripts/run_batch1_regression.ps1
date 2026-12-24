@@ -20,13 +20,14 @@ $logs = Join-Path $verify 'logs'
 if (Test-Path $verify) { Write-Output ('verify tag already exists: ' + $verify); exit 2 }
 New-Item -ItemType Directory -Force -Path $proj, $logs | Out-Null
 Copy-Item -Recurse (Join-Path $root 'rtl') (Join-Path $proj 'rtl')
+Copy-Item -Recurse (Join-Path $root 'fpga') (Join-Path $proj 'fpga')
 Copy-Item -Recurse (Join-Path $root 'sim') (Join-Path $proj 'sim')
 Copy-Item -Recurse (Join-Path $root 'scripts') (Join-Path $proj 'scripts')
 . (Join-Path $PSScriptRoot '_regression.ps1')
 $scripts = foreach ($name in $Names) {
   Get-Item -LiteralPath (Join-Path $proj ('scripts\' + $name + '.ps1'))
 }
-$results = @(Invoke-XianliRegression -Scripts $scripts -LogDir $logs -Jobs $Jobs -StrictLint)
+$results = @(Invoke-XilianRegression -Scripts $scripts -LogDir $logs -Jobs $Jobs -StrictLint)
 $failed = 0
 foreach ($r in $results) {
   if ($r.Status -ne 'PASS') { $failed++ }

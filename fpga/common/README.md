@@ -1,20 +1,20 @@
 # 星璃核精简版的可移植平台层
 
-[平台顶层](xianli32_platform.sv) 提供独立于板卡引脚的集成入口。它使用现有精简核的外部 RAM 与统一取指配置。原有 Tang Nano 20K 工程继续直接使用自己的系统顶层、ROM 和 SDRAM 控制器。两个入口互不替换。
+[平台顶层](xilian32_platform.sv) 提供独立于板卡引脚的集成入口。它使用现有精简核的外部 RAM 与统一取指配置。原有 Tang Nano 20K 工程继续直接使用自己的系统顶层、ROM 和 SDRAM 控制器。两个入口互不替换。
 
 ## 模块和板级责任
 
 ```text
-BSP                            xianli32_platform
+BSP                            xilian32_platform
 clock / reset ---------------> reset synchronizer ---> platform_rst_no
-64 KiB ROM <-----------------> xianli32_compact
-                                |-- xianli32_decoder
-                                |-- xianli32_regfile
-                                |-- xianli32_alu
-                                |-- xianli32_muldiv_iter
-UART RX / TX <---------------> xianli32_uart16550 <--> port decode
+64 KiB ROM <-----------------> xilian32_compact
+                                |-- xilian32_decoder
+                                |-- xilian32_regfile
+                                |-- xilian32_alu
+                                |-- xilian32_muldiv_iter
+UART RX / TX <---------------> xilian32_uart16550 <--> port decode
 status pin <------------------ logical status <------- OUT 0x80
-word memory <----------------> xianli32_word_bridge <-> compact byte port
+word memory <----------------> xilian32_word_bridge <-> compact byte port
 ```
 
 [综合清单](platform.f) 按依赖顺序列出两个包和八个模块，不包含 Tang 顶层、ROM 固件、管脚、SDRAM 控制器或厂商原语。板级工程负责产生稳定时钟、复位、引脚极性和电气标准，提供 ROM 与能访问完整 8 MiB 的存储后端。需要跨时钟传输时，由板级工程实现握手或异步 FIFO。在得到目标板的时序、复位和管脚证据之前，不把这个顶层直接连接到实体引脚。
@@ -44,7 +44,7 @@ pwsh -NoProfile -File scripts/synth_platform.ps1 -Family all
 pwsh -NoProfile -File scripts/run_regression.ps1 -NamePattern 'run_tn20*.ps1' -Jobs 2
 ```
 
-[测试台](../../sim/tb_xianli32_platform.sv) 在外部 ROM 中使用原版 loader.asm，通过模拟串口传入 flat32.asm。该测试固定程序长度、CRC、参数和返回地址。修改测试程序时需要独立检查反汇编与预期值。零等待模型和延迟模型均要打印 32、DONE 和 READY。测试还检查 ROM 故障、事务未完成时复位、载荷稳定、字节掩码、去重和高地址栈。
+[测试台](../../sim/tb_xilian32_platform.sv) 在外部 ROM 中使用原版 loader.asm，通过模拟串口传入 flat32.asm。该测试固定程序长度、CRC、参数和返回地址。修改测试程序时需要独立检查反汇编与预期值。零等待模型和延迟模型均要打印 32、DONE 和 READY。测试还检查 ROM 故障、事务未完成时复位、载荷稳定、字节掩码、去重和高地址栈。
 
 ## 本次证据范围
 

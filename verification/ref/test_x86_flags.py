@@ -1,4 +1,4 @@
-"""Self-tests for the independent Xianli-32 EFLAGS/ALU model.
+"""Self-tests for the independent Xilian-32 EFLAGS/ALU model.
 
 Run: python verification/ref/test_x86_flags.py
 Uses only the Python standard library.  The exhaustive 8-bit oracle below

@@ -1,4 +1,4 @@
-# Xianli-32 website
+# Xilian-32 website
 
 Run from the repository root with Python 3.10 or newer. The static generator uses only the standard library. No package install, CDN or API key is required.
 

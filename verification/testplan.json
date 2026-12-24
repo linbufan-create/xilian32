@@ -68,7 +68,7 @@
         "clk_i",
         "rst_ni"
       ],
-      "check": "非交互构建 xianli32_core 最小壳；rst_ni 异步置位同步释放；两次运行同一镜像输出逐拍一致；记录 git 版本与工具版本。",
+      "check": "非交互构建 xilian32_core 最小壳；rst_ni 异步置位同步释放；两次运行同一镜像输出逐拍一致；记录 git 版本与工具版本。",
       "oracle": "hand"
     },
     {
@@ -94,8 +94,8 @@
       "kind": "harness",
       "title": "轨迹采集器与 JSONL 写出自检",
       "features": [
-        "xianli32_trace_t",
-        "xianli32_exc_trace_t",
+        "xilian32_trace_t",
+        "xilian32_exc_trace_t",
         "trace_writer"
       ],
       "check": "用合成激励验证 JSONL 字段、seq 递增、kind 区分、截断与复位清空；适配器夹具单元测试防止解析错位。",
@@ -276,12 +276,12 @@
       "kind": "directed",
       "title": "提交快照逐条回放与轨迹契约",
       "features": [
-        "xianli32_trace_t.valid",
-        "xianli32_trace_t.gpr",
-        "xianli32_trace_t.eflags",
-        "xianli32_trace_t.eip",
-        "xianli32_trace_t.instr",
-        "xianli32_trace_t.len"
+        "xilian32_trace_t.valid",
+        "xilian32_trace_t.gpr",
+        "xilian32_trace_t.eflags",
+        "xilian32_trace_t.eip",
+        "xilian32_trace_t.instr",
+        "xilian32_trace_t.len"
       ],
       "check": "TRACE_LEVEL=2 下对首批程序的每条提交比对参考模型的 GPR/EFLAGS/下一条 EIP/字节长度；valid 单拍；与异常 trace 互斥；复位后无 X；HLT 终止语义与 pkg 一致。",
       "oracle": "model"
@@ -423,7 +423,7 @@
         "UART16550",
         "loopback"
       ],
-      "check": "8/32 位 IN/OUT(按实现)地址与数据/宽度正确、xianli32_io_req_t.valid 保持到 io_req_ready_i、io_rsp_i.done 单拍应答；初始化 UART 回环发送字符串并逐字节读回；轮询 LSR 不丢字符。",
+      "check": "8/32 位 IN/OUT(按实现)地址与数据/宽度正确、xilian32_io_req_t.valid 保持到 io_req_ready_i、io_rsp_i.done 单拍应答；初始化 UART 回环发送字符串并逐字节读回；轮询 LSR 不丢字符。",
       "oracle": "uart_model"
     },
     {
@@ -559,8 +559,8 @@
         "STOS",
         "DF",
         "REP",
-        "xianli32_trace_t.rep",
-        "xianli32_trace_t.iter_last"
+        "xilian32_trace_t.rep",
+        "xilian32_trace_t.iter_last"
       ],
       "check": "DF=0/1；REP 计数 0/1/n；每迭代提交 rep=1，非最后迭代 eip 指回 REP 且 iter_last=0，最后迭代 iter_last=1 且 eip 为下一条；ESI/EDI/ECX 每迭代更新正确；中间状态与最终内存镜像一致；地址/操作数宽度覆盖按实现。",
       "oracle": "qemu+model"
@@ -1113,7 +1113,7 @@
         "RMW",
         "PUSH"
       ],
-      "check": "多故障并存时按 SDM/架构优先级交付；PUSH/RMW/CALL 等遇到故障时无部分寄存器/内存提交；修复原因后 IRET 重试完成恰好一次；故障指令不产生普通提交(xianli32_trace_t.valid=0)，只产生 xianli32_exc_trace_t.valid 且 saved_eip=故障指令 EIP。",
+      "check": "多故障并存时按 SDM/架构优先级交付；PUSH/RMW/CALL 等遇到故障时无部分寄存器/内存提交；修复原因后 IRET 重试完成恰好一次；故障指令不产生普通提交(xilian32_trace_t.valid=0)，只产生 xilian32_exc_trace_t.valid 且 saved_eip=故障指令 EIP。",
       "oracle": "hand+qemu"
     },
     {
@@ -1305,8 +1305,8 @@
       "features": [
         "REP",
         "interrupt",
-        "xianli32_trace_t.rep",
-        "xianli32_trace_t.iter_last",
+        "xilian32_trace_t.rep",
+        "xilian32_trace_t.iter_last",
         "restart",
         "REP_iteration"
       ],
@@ -1347,7 +1347,7 @@
         "REP",
         "halted"
       ],
-      "check": "令 dmem_rsp.err 在数据访问当拍生效(注意 xianli32_io_rsp_t 只有 done/rdata, 无 err; xianli32_imem/dmem_rsp_t 才有 err): 进入机器检查向量 18(#MC)并总是发一次 xianli32_exc_trace_t.valid(vector=18, saved_eip=...); 不提交出错指令任何 GPR/EFLAGS 修改, 不发有效写(内存镜像无半写), 冲刷流水; 非 REP 指令 saved_eip=该指令起始 EIP; REP 已完成迭代保留且 saved_eip 指回 REP 指令; 不实现 IA32_MCG_STATUS 等 MSR, 属文档化偏差。取指侧规则见 T-M4-019。",
+      "check": "令 dmem_rsp.err 在数据访问当拍生效(注意 xilian32_io_rsp_t 只有 done/rdata, 无 err; xilian32_imem/dmem_rsp_t 才有 err): 进入机器检查向量 18(#MC)并总是发一次 xilian32_exc_trace_t.valid(vector=18, saved_eip=...); 不提交出错指令任何 GPR/EFLAGS 修改, 不发有效写(内存镜像无半写), 冲刷流水; 非 REP 指令 saved_eip=该指令起始 EIP; REP 已完成迭代保留且 saved_eip 指回 REP 指令; 不实现 IA32_MCG_STATUS 等 MSR, 属文档化偏差。取指侧规则见 T-M4-019。",
       "oracle": "hand+model"
     },
     {
@@ -1365,7 +1365,7 @@
         "halted",
         "double_fault"
       ],
-      "check": "取指返回 err 的行只标记 bad 不立即报错; 若分支跳走从不执行该行则永不报; 只有取指/译码真正需要执行该行内指令时才报 #MC, saved_eip=该指令起始 EIP 且只发一次异常 trace。复位早期/IDT 尚不可用(IDT limit=0)或 #MC 交付期间再次总线出错时进入终止态 halted=1 不再取指, 但仍保持那一次 xianli32_exc_trace_t.valid; 交付成功时处理程序入口与压栈状态正确, 未定义 MSR 访问按架构。",
+      "check": "取指返回 err 的行只标记 bad 不立即报错; 若分支跳走从不执行该行则永不报; 只有取指/译码真正需要执行该行内指令时才报 #MC, saved_eip=该指令起始 EIP 且只发一次异常 trace。复位早期/IDT 尚不可用(IDT limit=0)或 #MC 交付期间再次总线出错时进入终止态 halted=1 不再取指, 但仍保持那一次 xilian32_exc_trace_t.valid; 交付成功时处理程序入口与压栈状态正确, 未定义 MSR 访问按架构。",
       "oracle": "hand+model"
     },
     {

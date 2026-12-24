@@ -1,5 +1,5 @@
 ; soc_uart_hello.asm -- real-mode COM1 16550 bring-up program for the
-; Xianli-32 SoC (xianli32_soc + real xianli32_core + xianli32_uart16550).
+; Xilian-32 SoC (xilian32_soc + real xilian32_core + xilian32_uart16550).
 ; Loaded at physical 0x0000; the testbench reset stump at FFFFFFF0 only
 ; performs a far jump 0000:0000 after setting up real-mode segments.
 ;
@@ -24,7 +24,7 @@
 ; 0xFFFF0000 without DS/stack accesses (characters are emitted from
 ; immediates), and a reset stub is placed at offset 0xFFF0 so that reset
 ; at FFFFFFF0 executes `cli; jmp near 0x0000`. The resulting 64 KiB image
-; is what rtl/xianli32_boot_rom.sv stores as line constants.
+; is what rtl/xilian32_boot_rom.sv stores as line constants.
 ; ASCII only.
 [BITS 16]
 [ORG 0x0000]

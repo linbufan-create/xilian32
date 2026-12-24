@@ -30,7 +30,7 @@ LOG = VERIF / "results" / "m1_rtl_vs_golden.log"
 RTL_DIR = ROOT / "rtl"
 VERILATOR = Path(r"C:\msys64\ucrt64\bin\verilator_bin.exe")
 VERILATOR_ROOT = r"C:\msys64\ucrt64\share\verilator"
-EXE = OBJ / "xianli32_m1_golden.exe"
+EXE = OBJ / "xilian32_m1_golden.exe"
 
 TRACE_RE = re.compile(
     r"^TRACE seq=(\d+) eip=([0-9a-fA-F]+) len=(\d+) instr=([0-9a-fA-F]+) "
@@ -47,15 +47,15 @@ STOP_RE = re.compile(r"^STOP halted=([01]) reason=(\d+) committed=(\d+) exc_seen
 def build() -> None:
     OBJ.mkdir(parents=True, exist_ok=True)
     files = [
-        RTL_DIR / "xianli32_pkg.sv",
-        RTL_DIR / "xianli32_dec_pkg.sv",
-        RTL_DIR / "xianli32_alu.sv",
-        RTL_DIR / "xianli32_decoder.sv",
-        RTL_DIR / "xianli32_mem.sv",
-        RTL_DIR / "xianli32_muldiv.sv",
-        RTL_DIR / "xianli32_mmu.sv",
-        RTL_DIR / "xianli32_tlb.sv",
-        RTL_DIR / "xianli32_core.sv",
+        RTL_DIR / "xilian32_pkg.sv",
+        RTL_DIR / "xilian32_dec_pkg.sv",
+        RTL_DIR / "xilian32_alu.sv",
+        RTL_DIR / "xilian32_decoder.sv",
+        RTL_DIR / "xilian32_mem.sv",
+        RTL_DIR / "xilian32_muldiv.sv",
+        RTL_DIR / "xilian32_mmu.sv",
+        RTL_DIR / "xilian32_tlb.sv",
+        RTL_DIR / "xilian32_core.sv",
         VERIF / "tb" / "tb_m1_golden.sv",
     ]
     cmd = [
@@ -237,11 +237,11 @@ def main() -> int:
             raise SystemExit("--log-name must be a basename")
         tag = "".join(ch if ch.isalnum() else "_" for ch in RTL_DIR.parent.name)[-40:]
         OBJ = VERIF / "build" / ("obj_m1_golden_" + tag)
-        EXE = OBJ / "xianli32_m1_golden.exe"
+        EXE = OBJ / "xilian32_m1_golden.exe"
         LOG = VERIF / "results" / args.log_name
-    missing = [name for name in ("xianli32_pkg.sv", "xianli32_dec_pkg.sv", "xianli32_alu.sv",
-                                 "xianli32_decoder.sv", "xianli32_mem.sv", "xianli32_muldiv.sv", "xianli32_mmu.sv", "xianli32_tlb.sv",
-                                 "xianli32_core.sv") if not (RTL_DIR / name).is_file()]
+    missing = [name for name in ("xilian32_pkg.sv", "xilian32_dec_pkg.sv", "xilian32_alu.sv",
+                                 "xilian32_decoder.sv", "xilian32_mem.sv", "xilian32_muldiv.sv", "xilian32_mmu.sv", "xilian32_tlb.sv",
+                                 "xilian32_core.sv") if not (RTL_DIR / name).is_file()]
     if missing:
         raise SystemExit(f"missing RTL inputs in {RTL_DIR}: {missing}")
     if args.build or not EXE.exists():
@@ -256,10 +256,10 @@ def main() -> int:
     def emit(s: str = "") -> None:
         print(s)
         lines.append(s)
-    emit(f"xianli32 M1 RTL vs frozen golden: {len(goldens)} tests, started {time.strftime('%Y-%m-%d %H:%M:%S')}")
+    emit(f"xilian32 M1 RTL vs frozen golden: {len(goldens)} tests, started {time.strftime('%Y-%m-%d %H:%M:%S')}")
     emit(f"RTL dir: {RTL_DIR}")
-    for name in ("xianli32_pkg.sv", "xianli32_dec_pkg.sv", "xianli32_alu.sv", "xianli32_decoder.sv",
-                 "xianli32_mem.sv", "xianli32_muldiv.sv", "xianli32_mmu.sv", "xianli32_tlb.sv", "xianli32_core.sv"):
+    for name in ("xilian32_pkg.sv", "xilian32_dec_pkg.sv", "xilian32_alu.sv", "xilian32_decoder.sv",
+                 "xilian32_mem.sv", "xilian32_muldiv.sv", "xilian32_mmu.sv", "xilian32_tlb.sv", "xilian32_core.sv"):
         emit(f"  {hashlib.sha256((RTL_DIR / name).read_bytes()).hexdigest()}  {RTL_DIR / name}")
     for gp in goldens:
         exp = json.loads(gp.read_text(encoding="utf-8"))

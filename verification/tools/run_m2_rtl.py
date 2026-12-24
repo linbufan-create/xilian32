@@ -26,20 +26,20 @@ HEX_DIR = BUILD_DIR / "hex"
 TRACE_DIR = BUILD_DIR / "traces"
 OBJ_DIR = BUILD_DIR / "obj"
 GOLDEN_BIN_DIR = VERIF / "build" / "m2"
-EXE = OBJ_DIR / "xianli32_m2_golden.exe"
+EXE = OBJ_DIR / "xilian32_m2_golden.exe"
 TB = VERIF / "rtl" / "tb_m2_golden.sv"
 VERILATOR = Path("C:/msys64/ucrt64/bin/verilator_bin.exe")
 VERILATOR_ROOT = Path("C:/msys64/ucrt64/share/verilator")
 RTL = [
-    "rtl/xianli32_pkg.sv",
-    "rtl/xianli32_dec_pkg.sv",
-    "rtl/xianli32_alu.sv",
-    "rtl/xianli32_decoder.sv",
-    "rtl/xianli32_mem.sv",
-    "rtl/xianli32_muldiv.sv",
-    "rtl/xianli32_mmu.sv",
-    "rtl/xianli32_tlb.sv",
-    "rtl/xianli32_core.sv",
+    "rtl/xilian32_pkg.sv",
+    "rtl/xilian32_dec_pkg.sv",
+    "rtl/xilian32_alu.sv",
+    "rtl/xilian32_decoder.sv",
+    "rtl/xilian32_mem.sv",
+    "rtl/xilian32_muldiv.sv",
+    "rtl/xilian32_mmu.sv",
+    "rtl/xilian32_tlb.sv",
+    "rtl/xilian32_core.sv",
 ]
 RTL_DIR = ROOT / "rtl"
 LOG_NAME = "m2_rtl_vs_golden.log"
@@ -340,7 +340,7 @@ def main() -> int:
         RTL_DIR = Path(args.rtl_dir).resolve()
         tag = "".join(ch if ch.isalnum() else "_" for ch in RTL_DIR.parent.name)[-40:]
         OBJ_DIR = BUILD_DIR / ("obj_" + tag)
-        EXE = OBJ_DIR / "xianli32_m2_golden.exe"
+        EXE = OBJ_DIR / "xilian32_m2_golden.exe"
         if Path(args.log_name).name != args.log_name:
             raise SystemExit("--log-name must be a basename")
         LOG_NAME = args.log_name

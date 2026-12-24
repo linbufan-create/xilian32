@@ -1,4 +1,4 @@
-# 星璃核 Xianli-32 (`xianli32`) 验证目录入口
+# 星璃核 Xilian-32 (`xilian32`) 验证目录入口
 
 本目录只放独立验证资产。完整策略、95 条架构级计划和门禁阈值见 [`../docs/verification.md`](../docs/verification.md)；本文件是 v3.18 的实测速查：怎么跑、测了什么、哪些通过、哪些仍未覆盖。
 

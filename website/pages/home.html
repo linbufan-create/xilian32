@@ -1,16 +1,16 @@
 <section class="hero">
   <div>
     <p class="tag"><i></i> <span lang="zh-CN">星璃核</span> &nbsp; / &nbsp; SystemVerilog &nbsp; · &nbsp; IA-32</p>
-    <h1>Xianli<span>-32</span></h1>
+    <h1>Xilian<span>-32</span></h1>
     <p class="slogan">One CPU. Multiple FPGAs.<br>Infinite Possibilities.</p>
     <p class="intro">A portable 32-bit CPU and SoC platform for the open FPGA ecosystem.</p>
     <p class="cn" lang="zh-CN">一颗开源 x86 软核，三家 FPGA 逻辑综合。<br>在 Tang Nano 20K 上运行你的第一个 C 程序。</p>
     <div class="actions"><a class="btn primary" href="$architecture">Explore Architecture <b>→</b></a>
     <a class="btn" href="$repo">View GitHub <b>↗</b></a></div>
-    <a class="more demo-link" href="#lab" lang="zh-CN">查看实板演示 ↓</a>
+    <a class="more demo-link" href="#lab" lang="zh-CN">查看串口示例 ↓</a>
     <a class="more" href="$roadmap">Development Roadmap <b>→</b></a>
   </div>
-  <figure><img src="${base}assets/chip.svg" width="680" height="550" alt="Illustration of an Xianli-32 chip with cyan signal traces">
+  <figure><img src="${base}assets/chip.svg" width="680" height="550" alt="Illustration of a Xilian-32 chip with cyan signal traces">
     <figcaption>FIG 01 &nbsp; / &nbsp; CONCEPT RENDER</figcaption></figure>
 </section>
 <section class="specs" aria-label="Tang Nano 20K reference configuration">
@@ -24,7 +24,7 @@
   <h2>换一块 FPGA，哪些逻辑可以复用？</h2>
   <p>选择目标系列，查看同一份精简核 RTL 在 Yosys 中的综合结果。各厂商的单元定义不同，数量不能直接比较。</p>
   <div class="routing">
-    <a href="${src}fpga/common/xianli32_platform.sv"><small>Shared RTL ↗</small>32 位精简核</a>
+    <a href="${src}fpga/common/xilian32_platform.sv"><small>Shared RTL ↗</small>32 位精简核</a>
     <span>16550 串口</span><span>内存桥</span><span>复位同步</span>
   </div>
   <fieldset class="targets">
@@ -50,13 +50,13 @@
 </section>
 <section class="split block" id="lab">
   <div><p class="tag">03 / Tang Nano 20K</p><h2 lang="zh-CN">从 C 源码到串口回显</h2>
-    <p lang="zh-CN">示例把 7 到 22 相加，在串口输出十六进制结果 <code>0xE8</code>，即十进制的 232。展开测试记录可以查看从上传到返回加载器的过程。</p><p>Once the loader is configured, change your program without rebuilding the FPGA. The example adds the integers 7 through 22 and prints the result in hexadecimal.</p><a class="more" href="$documentation">Open the quick start →</a></div>
+    <p lang="zh-CN">示例把 7 到 22 相加，在串口输出十六进制结果 <code>0xE8</code>，即十进制的 232。展开串口示例可以查看从上传到返回加载器的过程。</p><p>Once the loader is configured, change your program without rebuilding the FPGA. The example adds the integers 7 through 22 and prints the result in hexadecimal.</p><a class="more" href="$documentation">Open the quick start →</a></div>
   <div class="terminal"><small><i></i> hello.c &nbsp; / &nbsp; UART · 562500 baud</small>
-    <details lang="zh-CN"><summary>展开实板上传记录</summary><pre>XL32 READY
-Uploading 280 bytes CRC=7593
+    <details lang="zh-CN"><summary>展开加载流程示例</summary><pre>XL32 READY
+Uploading 280 bytes CRC=0CDA
 XL32 SEND</pre></details>
     <pre>XL32 RUN
-<span>Xianli C sum=0xE8</span>
+<span>Xilian C sum=0xE8</span>
 XL32 DONE
 XL32 READY</pre><a href="${src}examples/tn20/hello.c">examples/tn20/hello.c ↗</a></div>
 </section>

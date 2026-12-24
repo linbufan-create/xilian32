@@ -1,4 +1,4 @@
-"""Independent IA-32 integer ALU / EFLAGS reference for Xianli-32 verification.
+"""Independent IA-32 integer ALU / EFLAGS reference for Xilian-32 verification.
 
 Scope: 8/16/32-bit integer add, adc, sub, sbb, cmp, and, or, xor, test,
 inc, dec, neg, not.  This module is deliberately small, dependency-free and

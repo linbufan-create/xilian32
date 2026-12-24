@@ -10,14 +10,14 @@
 pwsh -NoProfile -File scripts/build_tn20.ps1 -Loader
 ```
 
-使用 Gowin Programmer 的 SRAM Program 将该次输出目录中 `impl/pnr/xianli32_tn20.fs` 下载到 GW2AR-18C。仅配置一次即可连续上传。断电后需重新配置。默认构建使用片上 RAM，`-Sdram` 单独使用时运行[全容量自检](tn20_sdram.md)，会覆盖 SDRAM。
+使用 Gowin Programmer 的 SRAM Program 将该次输出目录中 `impl/pnr/xilian32_tn20.fs` 下载到 GW2AR-18C。仅配置一次即可连续上传。断电后需重新配置。默认构建使用片上 RAM，`-Sdram` 单独使用时运行[全容量自检](tn20_sdram.md)，会覆盖 SDRAM。
 
 ```powershell
 pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/hello.asm -WaitForHalt
 pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/patch.asm -WaitForHalt
 ```
 
-第一条输出 `Hello from Xianli-32 SDRAM!`，第二条输出 `B`。传入 .c 会构建 32 位程序，.asm 会调用 NASM，其余文件按裸二进制读取。省略 `-WaitForHalt` 时脚本在收到 RUN 后关闭串口。等待模式默认等待程序 30 秒，可以用 `-TimeoutSeconds` 调整。超时只结束电脑端等待。程序死循环时按板上复位键重新进入 ROM。
+第一条输出 `Hello from Xilian-32 SDRAM!`，第二条输出 `B`。传入 .c 会构建 32 位程序，.asm 会调用 NASM，其余文件按裸二进制读取。省略 `-WaitForHalt` 时脚本在收到 RUN 后关闭串口。等待模式默认等待程序 30 秒，可以用 `-TimeoutSeconds` 调整。超时只结束电脑端等待。程序死循环时按板上复位键重新进入 ROM。
 
 ### 裸机 C 程序
 
@@ -28,7 +28,7 @@ pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/hello
 pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/memory.c -WaitForHalt
 ```
 
-第一个程序检查初始数据和 BSS，计算 7 至 22 的和，输出 `Xianli C sum=0xE8`。第二个检查内存复制、重叠移动、填充和比较，成功输出 `C memory OK`。直接上传 C 文件会自动启用 XL33。分开构建和上传时可使用以下命令。多个源文件可以用 PowerShell 数组传给 `-Source`。
+第一个程序检查初始数据和 BSS，计算 7 至 22 的和，输出 `Xilian C sum=0xE8`。第二个检查内存复制、重叠移动、填充和比较，成功输出 `C memory OK`。直接上传 C 文件会自动启用 XL33。分开构建和上传时可使用以下命令。多个源文件可以用 PowerShell 数组传给 `-Source`。
 
 ```powershell
 $bin = & ./scripts/build_tn20_c.ps1 -Source examples/tn20/hello.c

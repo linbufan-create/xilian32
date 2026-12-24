@@ -19,4 +19,4 @@ wait_tx:
     jmp next
 done:
     hlt
-message db 'Hello from Xianli-32 SDRAM!',13,10,0
+message db 'Hello from Xilian-32 SDRAM!',13,10,0

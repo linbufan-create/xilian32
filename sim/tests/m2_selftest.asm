@@ -1,4 +1,4 @@
-; m2_selftest.asm -- self-checking M2 arithmetic/string/IO slice for Xianli-32.
+; m2_selftest.asm -- self-checking M2 arithmetic/string/IO slice for Xilian-32.
 ; Flat 16-bit real-mode program loaded at physical 0x1000. Ends in HLT with
 ; EAX=0x5A5A1234 on success or EAX=0xBAD000nn on failure. ASCII only.
 [BITS 16]

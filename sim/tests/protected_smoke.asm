@@ -1,4 +1,4 @@
-; protected_smoke.asm -- Xianli-32 protected-mode vertical slice self-test.
+; protected_smoke.asm -- Xilian-32 protected-mode vertical slice self-test.
 ; Boots flat real-mode at 0x1000, loads GDT/IDT, sets CR0.PE, far-jumps to a
 ; 32-bit ring-0 code segment, loads data/stack segment caches, checks integer,
 ; bit, branch, stack and string operations in protected mode, exercises segment

@@ -1,4 +1,4 @@
-"""Independent reference interpreter for the Xianli-32 M1 subset.
+"""Independent reference interpreter for the Xilian-32 M1 subset.
 
 This is a small, readable golden model written from the Intel SDM encoding
 rules and the verification ISA manifest (verification/isa/isa_subset.json).
@@ -118,7 +118,7 @@ class Machine:
     def __init__(self) -> None:
         self.ram = bytearray(RAM_SIZE)
         self.rom = bytearray(ROM_SIZE)
-        self.regs: list[int] = [0] * 8  # order in xianli32_pkg / trace: EAX,ECX,EDX,EBX,ESP,EBP,ESI,EDI
+        self.regs: list[int] = [0] * 8  # order in xilian32_pkg / trace: EAX,ECX,EDX,EBX,ESP,EBP,ESI,EDI
         self.eip = RESET_EIP
         self.eflags = RESET_EFLAGS
         self.cr0 = RESET_CR0

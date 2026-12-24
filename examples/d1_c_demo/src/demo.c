@@ -1,5 +1,5 @@
 /*
- * D1 oracle guest: freestanding 32-bit x86 integer workload for xianli32.
+ * D1 oracle guest: freestanding 32-bit x86 integer workload for xilian32.
  * No libc, no compiler runtime calls intended. Pure integer C plus byte-wide
  * port-I/O helpers for the 16550 COM1 at 0x3F8 (the baseline SoC has no MMIO
  * UART). Every run-time input is volatile so the compiler must emit real code.
