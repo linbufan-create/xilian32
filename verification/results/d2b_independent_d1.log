@@ -1,3 +1,0 @@
-SUMMARY d2b_d1_independent pass=30 fail=0 total=30
-RUN1 bytes=413 sha=80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178 gaps=1920..1920 first_rx=750374 last_rx=1541414 RET=87710 final_cyc=1541708 complete=1 rx=413 halted=1 exc=0 hlt=1 raw_sha=490ab62ddeecb348203fe3752ec5adcd9b33b748e50b02c913d7da1a266f52f2
-RUN2 bytes=413 sha=80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178 gaps=1920..1920 first_rx=750374 last_rx=1541414 RET=87710 final_cyc=1541708 complete=1 rx=413 halted=1 exc=0 hlt=1 raw_sha=672ef9e6373e6898eba99e95c2c65846bf4e04b76ac15de6bbe8e58ef980465b

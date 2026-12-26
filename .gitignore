@@ -3,7 +3,15 @@
 /snapshots/
 /verification/build/
 /verification/prep/
+/verification/results/
+/results/
+/release_candidates/
+/.agents/
 
 # Python bytecode
 __pycache__/
 *.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
