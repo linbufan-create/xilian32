@@ -1,3 +1,21 @@
+# Xingli Core Xilian-32 FPGA Development Board Selection Threshold and Candidates (English)
+
+> Version 0.3 (2026-12-18 22:11 final update). **User has decided: target board is Arty A7-100T (AMD Artix-7 XC7A100T), accepts Vivado and vendor MIG/DDR3L hard memory controller, toolchain and budget no issue; main memory uses onboard ready-made DDR3L memory, connected by board-level MIG hard controller, does not self-develop SDRAM controller or DRAM PHY.** Core RTL remains vendor-IP-free, board-level top integrates MIG; specific clock/reset/pin constraints and UART model checked against official manual when implementing board-level top. Have not run Vivado synthesis/implementation or board run, **no measured resource/timing/frequency conclusions**. Below historical initial screening and estimates only kept as background.
+
+## 1. Decided premises (user decided)
+
+- First use **ready-made FPGA development board** to verify CPU and boot chain; core interface and resource usage frozen then consider custom motherboard.
+- **Main memory route decided by user (2026-12-18): abandon first-version self-developed SDRAM controller, chip parallel and self-developed DRAM PHY, switch to ready-made memory stick/ready-made solution with DRAM hard memory controller.** Therefore original v0.1 "parallel SDR SDRAM easiest to write controller" recommendation logic voided; core does not integrate DRAM controller, only keeps clear replaceable memory bus boundary, does not assume 64MiB or specific DRAM model. Board-level using ready-made hard controller/vendor memory IP is allowed board-level integration, but must verify specific board/module availability, resource usage, tool support and interface, currently not selected.
+- First version is **serial headless console** (16550 UART, typical 115200 8N1), does not treat VGA/HDMI, USB, PS/2, case as v1 prerequisite; display/USB/PS/case are subsequent stages.
+- Core RTL remains general, synthesizable, vendor-IP-free; board-level top handles clock/PLL/pins and ready-made hard memory controller integration.
+- Target board decided Arty A7-100T; DE10-Lite/ULX3S-85F no longer selection candidates, only kept as historical background. Budget and toolchain confirmed acceptable Vivado.
+
+## 2. Resource threshold (based on current rough estimate)
+
+Core + basic SoC engineering scale rough estimate (see `docs/microarchitecture.md` section 9, not synthesized; does not include DRAM hard controller/PHY resources, latter must be counted per selected solution's actual synthesis report):
+
+## Xingli Core Xilian-32 FPGA Development Board Selection Threshold and Candidates (Chinese)
+
 # 星璃核 Xilian-32 FPGA 开发板选型门槛与候选
 
 > 版本 0.3 (2026-12-18 22:11 定案更新)。**用户已拍板:目标板为 Arty A7-100T(AMD Artix-7 XC7A100T),接受 Vivado 与厂商 MIG/DDR3L 硬内存控制器,工具链与预算无问题;主存使用板载现成 DDR3L 内存,由板级 MIG 硬控对接,不自研 SDRAM 控制器或 DRAM PHY。** 核心 RTL 保持无厂商 IP,板级顶层集成 MIG;具体时钟/复位/引脚约束与 UART 型号在实现板级顶层时按官方手册核对。尚未运行 Vivado 综合/实现或上板,**没有任何实测资源/时序/频率结论**。以下历史初筛与估算仅作背景保留。

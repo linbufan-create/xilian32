@@ -1,3 +1,20 @@
+# Xingli Core Slim Version Using Tang Nano 20K's 8 MiB SDRAM (English)
+
+**Every configuration or KEY1 reset overwrites all SDRAM content.** After test completes, stack, normal data and serial program computation results all use SDRAM. Instructions still fetched from independent 64 KiB ROM window. This configuration only uses flat 23-bit physical data address in Xingli core board-level integer subset, and uses address size to cover access high address. No protected mode, paging, loading executable from RAM or unified fetch implemented.
+
+## Build and retest
+
+Use PowerShell 7, NASM, MSYS2 UCRT64 Verilator and Gowin Education 1.9.11.03. Below commands execute at repo root, will not touch development board.
+
+```powershell
+pwsh -NoProfile -File scripts/run_regression.ps1 -NamePattern 'run_tn20*.ps1' -Jobs 2
+pwsh -NoProfile -File scripts/build_tn20.ps1 -Sdram
+```
+
+Omitting `-Sdram` builds original [8 KiB on-chip RAM version](tang_nano_20k.md). When using SDRAM, script puts project into newly created `build/obj_tn20_sdram_*` directory. Output includes boot binary, NASM listing, generated ROM, project, timing report and `impl/pnr/xilian32_tn20.fs`.
+
+## Xingli Core Slim Version Using Tang Nano 20K's 8 MiB SDRAM (Chinese)
+
 # 星璃核精简版使用 Tang Nano 20K 的 8 MiB SDRAM
 
 **每次配置或按 KEY1 复位都会覆盖全部 SDRAM 内容。** 测试完成后，栈、普通数据和串口程序的计算结果都使用 SDRAM。指令仍从独立的 64 KiB ROM 窗口取出。该配置只在星璃核板级整数子集中使用平坦的 23 位物理数据地址，并以地址大小覆盖访问高地址。没有实现保护模式、分页、从 RAM 装载可执行文件或统一取指。

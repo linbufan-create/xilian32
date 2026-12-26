@@ -1,3 +1,21 @@
+# Xingli Core Xianli-32 Release Baseline Index (D2 root accepted) (English)
+
+Status: 2026-12-19. **D2 clean release candidate has obtained root verdict acceptance and completed local main-tree promotion, local commit `94a7622`; code promotion commit not yet pushed, no release tag created.** This page is the sole index entry for current release status, read-only snapshot and independent verification evidence, takes priority over historical "current status" paragraphs preserved in various technical docs. Root verdict and two residual exceptions see [d2_release_acceptance.md](d2_release_acceptance.md). D2a only unified docs and evidence index; D2b is original read-only candidate; D2c is clean candidate based on original payload only changing two description docs and desensitizing, after official incremental independent re-check finally verdicted by root. See [section 7](#7-d2b-独立只读复核结果与只读候选文档勘误) for details.
+
+## 1. Sole canonical accepted baseline
+
+Current sole canonical release baseline is 16 SystemVerilog files in read-only snapshot `snapshots/xianli32_s4a5_callret_4a977ced3acb/rtl/`:
+
+| Item | Fixed value |
+|---|---|
+| Authoritative RTL path | `snapshots/xianli32_s4a5_callret_4a977ced3acb/rtl/` |
+| RTL file count | 16 |
+| RTL per-file manifest aggregate SHA256 | `4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c` |
+| `xianli32_core.sv` SHA256 | `f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501` |
+| Candidate authoritative manifest `S4A5_MANIFEST.json` SHA256 | `90a6f42a7d72693c110bfdbbf705373592fa62d10a65ce044cfce3299b7306a4` |
+
+## Xingli Core Xianli-32 Release Baseline Index (D2 root accepted) (Chinese)
+
 # 星璃核 Xianli-32 发布基线索引 (D2 root 接受)
 
 状态: 2026-12-19. **D2 干净发布候选已获 root 裁定接受并完成本地主树提升, 本地提交 `94a7622`; 代码提升提交尚未推送, 未创建发布 tag.** 本页是当前发布状态、只读快照与独立验证证据的唯一索引入口, 优先于各技术文档中保留的历史“当前状态”段落. root 裁定与两处残余例外见 [d2_release_acceptance.md](d2_release_acceptance.md). D2a 只统一文档与证据索引; D2b 是原只读候选; D2c 是在原载荷基础上只改两份说明文档并脱敏后的干净候选, 经官方增量独立复核后由 root 最终裁定. 详见[第 7 节](#7-d2b-独立只读复核结果与只读候选文档勘误).
