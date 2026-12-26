@@ -1,0 +1,101 @@
+== lint rc=0 PASS
+  - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+  - Verilator: Built from 0.043 MB sources in 3 modules, into 0.113 MB in 3 C++ files needing 0.000 MB
+  - Verilator: Walltime 0.022 s (elab=0.001, cvt=0.008, bld=0.000); cpu 0.000 s on 1 threads; allocated 19.066 MB
+  == lint xianli32_soc ==
+  - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+  - Verilator: Built from 2.223 MB sources in 15 modules, into 5.454 MB in 5 C++ files needing 0.000 MB
+  - Verilator: Walltime 0.701 s (elab=0.026, cvt=0.604, bld=0.000); cpu 0.000 s on 1 threads; allocated 67.145 MB
+  LINT PASS
+== run_smoke rc=0 PASS
+  ok   RF  reset_zero     0        0        0       
+  ok   RF  ports          a5a55a5a 7c00     0       
+  ok   RF  unwritten      0        0        0       
+  SMOKE PASS: xianli32_alu + xianli32_regfile
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_smoke.sv:186: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 52ps; walltime 0.000 s; speed 0.000 s/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+== run_core_smoke rc=0 PASS
+  - Verilator: Built from 0.843 MB sources in 10 modules, into 5.926 MB in 10 C++ files needing 0.010 MB
+  - Verilator: Walltime 8.198 s (elab=0.024, cvt=0.668, bld=7.404); cpu 0.000 s on 16 threads; allocated 92.426 MB
+  == running xianli32_core smoke ==
+  RESULT PASS: xianli32_core M1 smoke, 169 committed instructions, final EAX=600d600d
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_core.sv:423: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 18us; walltime 0.003 s; speed 7.083 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+== run_m2_selftest rc=0 PASS
+  TRACE 297 eip=00001633 eax=111100c3 ecx=00000000 edx=ffff0081 ebx=00000007 esi=0000164b edi=0000166b eflags=00000046 rep=0 last=0
+  TRACE 298 eip=0000163e eax=5a5a1234 ecx=00000000 edx=ffff0081 ebx=00000007 esi=0000164b edi=0000166b eflags=00000046 rep=0 last=0
+  TRACE 299 eip=00001645 eax=5a5a1234 ecx=00000000 edx=ffff0081 ebx=00000007 esi=0000164b edi=0000166b eflags=00000046 rep=0 last=0
+  RESULT PASS: xianli32_core M2 slice selftest, 300 committed instructions, final EAX=5a5a1234
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_m2_selftest.sv:170: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 32us; walltime 0.010 s; speed 3.316 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+== run_batch1_selftest rc=0 PASS
+  - Verilator: Walltime 8.342 s (elab=0.023, cvt=0.582, bld=7.644); cpu 0.000 s on 16 threads; allocated 88.684 MB
+  == running xianli32_core batch1 selftest ==
+  RESULT PASS: xianli32_core batch1 selftest, 708 committed instructions, final EAX=600d0001
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_batch1.sv:134: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 83us; walltime 0.015 s; speed 5.510 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  BATCH1 SELFTEST PASS
+== run_moffs_selftest rc=0 PASS
+  - Verilator: $finish at 266ns; walltime 0.001 s; speed 257.783 us/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  RESULT PASS: illegal prefix F0 a3 raised #UD vector=6 saved_eip=0000100c has_error=0, only reset trampoline committed, no memory side effect
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_moffs.sv:193: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 266ns; walltime 0.001 s; speed 265.134 us/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  MOFFS SELFTEST ALL PASS (positive + 4 illegal prefix cases)
+== run_far_flags_test rc=0 PASS
+  EXC #29 vector=8 saved_eip=0000329b has_err=1 code=00000000
+  RESULT PASS: xianli32_core far-flags selftest, 2045 committed instructions, 29 hardware exceptions delivered (UD=1 DF=3 NP=7 SS=2 GP=16), final EAX=5a5a1234
+    checks: PM POPF16 white-box eflags=abcd7fd7 (high16 preserved), leave-PM eflags=00000702 (bits15:12/high16 clear), RM terminal #SS saved_eip=0000329b, sentinels [FFFF]=5A [10000]=A5, SW INT trace.eip=000015b6 expected=000015b6
+    #DF checks: phase2 #DF delivered=3 (expect 3: A hw-NP, C2 bad-INT+bad-IDT13, B hw-NP), phase2 exceptions=7, terminal S_EXC_HALT df_halt_q=1 halted=1 EAX=dfdf0002 ESP=00070000, markers A/B/C=0a/0b/0c, stack sentinel intact, terminal #DF saved_eip=0000329b
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_far_flags.sv:337: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 302us; walltime 0.066 s; speed 4.583 ms/s
+  - Verilator: cpu 0.031 s on 1 threads; allocated 7 MB
+== run_muldiv_test rc=0 PASS
+  - Verilator: Walltime 3.541 s (elab=0.003, cvt=0.026, bld=3.486); cpu 0.000 s on 16 threads; allocated 23.598 MB
+  == running xianli32_muldiv test ==
+  xianli32_muldiv vector counts: MUL=126896 IMUL=126896 DIV=92272 IDIV=92272
+  RESULT PASS: xianli32_muldiv 438336 vectors verified, 0 errors
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_muldiv.sv:585: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 438ns; walltime 0.067 s; speed 6.582 us/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+== run_protected_smoke rc=0 PASS
+  TRACE 1132 eip=00002144 eax=00000000 ecx=00002052 edx=cafebabe ebx=4444bbbb esi=00002796 edi=0000279e eflags=00000046 rep=0 last=0
+  TRACE 1133 eip=00002146 eax=5a5a1234 ecx=00002052 edx=cafebabe ebx=4444bbbb esi=00002796 edi=0000279e eflags=00000046 rep=0 last=0
+  TRACE 1134 eip=0000214d eax=5a5a1234 ecx=00002052 edx=cafebabe ebx=4444bbbb esi=00002796 edi=0000279e eflags=00000046 rep=0 last=0
+  RESULT PASS: xianli32_core protected-mode slice selftest, 1135 committed instructions, 17 hardware exceptions delivered, final EAX=5a5a1234
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_protected.sv:136: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 178us; walltime 0.033 s; speed 5.469 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+== run_uart_test rc=0 PASS
+  info @274546000 TX monitor frame 13 = 0x77
+  -- phase 8: modem status interrupt (IER.3) with loopback
+  -- phase 9: final checks
+  RESULT PASS: xianli32_uart16550 reset/DLAB/TX(13 frames)/RX/FIFO(16+OE)/loopback/IRQ RDA+THRE+RLS+MSI, errors=0 mon_err=0
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_uart16550.sv:528: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 295us; walltime 0.021 s; speed 14.348 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+== run_ext_irq_test rc=0 PASS
+    ack sequence: #6 vec=21 ret=0000140a | #7 vec=26 ret=000014fe | #8 vec=27 ret=0000191c | #9 vec=24 ret=000015cc | #10 vec=24 ret=0000163a | #11 vec=28 ret=000016c8
+    shadow: setters=15 shadow_boundaries=15 pending_suppressions=10 benign_consumes=5 STI_commits=6 POPFD_IF_rise=5 POPFD_oldIF1_keep=2 REP_ack_cycles=1201 (deferred over all 200 iterations)
+    DF upgrade: #DF event #1 vec=08 has_error=1 err=00000000 saved_eip=000016c8 (== ack #11 ret_eip) after bad-gate vec=28; h_df IRETD resumed main at s11_bad_gate, h_count unchanged
+    handler checks in asm: IF0 hold + frame + IRETD, STI shadow, STI;CLI, MOV SS/POP SS shadow, POPFD IF-rise shadow, POPFD old IF=1 no-shadow, REP ret EIP, trap-gate IF/TF/NT, nested IRQ in handler, valid=0/irq=0 no-accept, bad-gate IRQ -> #DF -> IRETD
+  - C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1\proj\sim\tb_xianli32_ext_irq.sv:497: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 108us; walltime 0.025 s; speed 4.292 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+REGRESSION_SUMMARY failed=0 total=11 verify=C:\Tools\x86_cpu_from_scratch\build\c190_final\proj\build\c190_verify_run1
+ISOLATED REGRESSION PASS
