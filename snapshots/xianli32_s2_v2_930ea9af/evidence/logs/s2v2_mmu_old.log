@@ -1,0 +1,178 @@
+S2-v2 directed MMU TB tag=old rtl=old_rtl_ref verilator=C:\msys64\ucrt64\bin\verilator_bin.exe
+=== build (old) rtl=old_rtl_ref ===
+make: Entering directory '/c/Tools/x86_cpu_from_scratch/build/c190_s2v2_work/build/obj_s2v2_mmu_old'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/build/c190_s2v2_work/build/obj_s2v2_mmu_old'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.195 s (elab=0.000, cvt=0.000, bld=0.155); cpu 0.000 s on 8 threads; allocated 7.680 MB
+=== run (old) ===
+=== G1 reset first-request non-identity (PG enabled at reset deassert) ===
+CHECK FAIL [RESET_FIRST->FETCH] fetch trace: PDE@10004 then PTE@20004, bypass reads
+CHECK FAIL [RESET_FIRST->FETCH] fetch final physical imem@00041000, not VA 00401000
+CHECK FAIL [RESET_FIRST->FETCH] fetch line data from mapped PA 00041000
+COVER FAIL RESET_FIRST->FETCH
+CHECK FAIL [RESET_FIRST->PRB] prb trace: PDE@10004 then PTE@20004, bypass reads
+COVER FAIL RESET_FIRST->PRB
+CHECK FAIL [RESET_FIRST->LD_RD] ld read trace: PDE@10004, PTE@20004 then final
+CHECK FAIL [RESET_FIRST->LD_RD] ld read final physical dmem@00041234, not VA 00401234
+CHECK FAIL [RESET_FIRST->LD_RD] ld read data from mapped PA 00041234
+COVER FAIL RESET_FIRST->LD_RD
+CHECK FAIL [RESET_FIRST->LD_WR] ld write trace: PDE@10004, PTE@20004 then commit write
+CHECK FAIL [RESET_FIRST->LD_WR] commit writes physical dword@00041234
+CHECK FAIL [RESET_FIRST->LD_WR] mapped PA 00041234 holds committed value
+CHECK FAIL [RESET_FIRST->LD_WR] direct-VA physical decoy 00401234 untouched by normal write
+COVER FAIL RESET_FIRST->LD_WR
+=== G2 transition matrix prev->next (all non-identity, PG=1) ===
+COVER PASS PREV_FETCH->FETCH
+COVER PASS PREV_FETCH->PRB
+COVER PASS PREV_FETCH->LD_RD
+COVER PASS PREV_FETCH->LD_WR
+COVER PASS PREV_PRB->FETCH
+COVER PASS PREV_PRB->PRB
+COVER PASS PREV_PRB->LD_RD
+COVER PASS PREV_PRB->LD_WR
+COVER PASS PREV_LD_RD->FETCH
+COVER PASS PREV_LD_RD->PRB
+COVER PASS PREV_LD_RD->LD_RD
+COVER PASS PREV_LD_RD->LD_WR
+COVER PASS PREV_LD_WR->FETCH
+COVER PASS PREV_LD_WR->PRB
+COVER PASS PREV_LD_WR->LD_RD
+COVER PASS PREV_LD_WR->LD_WR
+CHECK FAIL [PREV_XB_RD->FETCH] fetch trace: PDE@10004 then PTE@20004, bypass reads
+CHECK FAIL [PREV_XB_RD->FETCH] fetch final physical imem@00041000, not VA 00401000
+CHECK FAIL [PREV_XB_RD->FETCH] fetch line data from mapped PA 00041000
+COVER FAIL PREV_XB_RD->FETCH
+CHECK FAIL [PREV_XB_RD->PRB] prb trace: PDE@10004 then PTE@20004, bypass reads
+COVER FAIL PREV_XB_RD->PRB
+CHECK FAIL [PREV_XB_RD->LD_RD] ld read trace: PDE@10004, PTE@20004 then final
+CHECK FAIL [PREV_XB_RD->LD_RD] ld read final physical dmem@00041234, not VA 00401234
+CHECK FAIL [PREV_XB_RD->LD_RD] ld read data from mapped PA 00041234
+COVER FAIL PREV_XB_RD->LD_RD
+CHECK FAIL [PREV_XB_RD->LD_WR] ld write trace: PDE@10004, PTE@20004 then commit write
+CHECK FAIL [PREV_XB_RD->LD_WR] commit writes physical dword@00041234
+CHECK FAIL [PREV_XB_RD->LD_WR] mapped PA 00041234 holds committed value
+CHECK FAIL [PREV_XB_RD->LD_WR] direct-VA physical decoy 00401234 untouched by normal write
+COVER FAIL PREV_XB_RD->LD_WR
+CHECK FAIL [PREV_XB_WR->FETCH] fetch trace: PDE@10004 then PTE@20004, bypass reads
+CHECK FAIL [PREV_XB_WR->FETCH] fetch final physical imem@00041000, not VA 00401000
+CHECK FAIL [PREV_XB_WR->FETCH] fetch line data from mapped PA 00041000
+COVER FAIL PREV_XB_WR->FETCH
+CHECK FAIL [PREV_XB_WR->PRB] prb trace: PDE@10004 then PTE@20004, bypass reads
+COVER FAIL PREV_XB_WR->PRB
+CHECK FAIL [PREV_XB_WR->LD_RD] ld read trace: PDE@10004, PTE@20004 then final
+CHECK FAIL [PREV_XB_WR->LD_RD] ld read final physical dmem@00041234, not VA 00401234
+CHECK FAIL [PREV_XB_WR->LD_RD] ld read data from mapped PA 00041234
+COVER FAIL PREV_XB_WR->LD_RD
+CHECK FAIL [PREV_XB_WR->LD_WR] ld write trace: PDE@10004, PTE@20004 then commit write
+CHECK FAIL [PREV_XB_WR->LD_WR] commit writes physical dword@00041234
+CHECK FAIL [PREV_XB_WR->LD_WR] mapped PA 00041234 holds committed value
+CHECK FAIL [PREV_XB_WR->LD_WR] direct-VA physical decoy 00401234 untouched by normal write
+COVER FAIL PREV_XB_WR->LD_WR
+=== G3 normal-then-bypass must bypass ===
+CHECK FAIL [POST_FETCH->XB_RD] bypass read is single direct dmem@00401234 (no PDE/PTE)
+CHECK FAIL [POST_FETCH->XB_RD] bypass read returns decoy physical data at VA numeric address
+COVER FAIL POST_FETCH->XB_RD
+CHECK FAIL [POST_FETCH->XB_WR] bypass write commit is single direct dmem@00401008 (no PDE/PTE)
+CHECK FAIL [POST_FETCH->XB_WR] bypass write lands at direct physical 00401008
+CHECK FAIL [POST_FETCH->XB_WR] mapped physical 00041008 untouched by bypass write
+COVER FAIL POST_FETCH->XB_WR
+CHECK FAIL [POST_PRB->XB_RD] bypass read is single direct dmem@00401234 (no PDE/PTE)
+CHECK FAIL [POST_PRB->XB_RD] bypass read returns decoy physical data at VA numeric address
+COVER FAIL POST_PRB->XB_RD
+CHECK FAIL [POST_PRB->XB_WR] bypass write commit is single direct dmem@00401008 (no PDE/PTE)
+CHECK FAIL [POST_PRB->XB_WR] bypass write lands at direct physical 00401008
+CHECK FAIL [POST_PRB->XB_WR] mapped physical 00041008 untouched by bypass write
+COVER FAIL POST_PRB->XB_WR
+CHECK FAIL [POST_LD_RD->XB_RD] bypass read is single direct dmem@00401234 (no PDE/PTE)
+CHECK FAIL [POST_LD_RD->XB_RD] bypass read returns decoy physical data at VA numeric address
+COVER FAIL POST_LD_RD->XB_RD
+CHECK FAIL [POST_LD_RD->XB_WR] bypass write commit is single direct dmem@00401008 (no PDE/PTE)
+CHECK FAIL [POST_LD_RD->XB_WR] bypass write lands at direct physical 00401008
+CHECK FAIL [POST_LD_RD->XB_WR] mapped physical 00041008 untouched by bypass write
+COVER FAIL POST_LD_RD->XB_WR
+CHECK FAIL [POST_LD_WR->XB_RD] bypass read is single direct dmem@00401234 (no PDE/PTE)
+CHECK FAIL [POST_LD_WR->XB_RD] bypass read returns decoy physical data at VA numeric address
+COVER FAIL POST_LD_WR->XB_RD
+CHECK FAIL [POST_LD_WR->XB_WR] bypass write commit is single direct dmem@00401008 (no PDE/PTE)
+CHECK FAIL [POST_LD_WR->XB_WR] bypass write lands at direct physical 00401008
+CHECK FAIL [POST_LD_WR->XB_WR] mapped physical 00041008 untouched by bypass write
+COVER FAIL POST_LD_WR->XB_WR
+=== G4 non-identity permission + page-fault behavior ===
+CHECK FAIL [PF_PT1_SUP_READ_OK] CPL0 read RO page allowed through mapped PA 00043234
+CHECK FAIL [PF_PT1_SUP_READ_OK] RO page read trace PDE,PTE,final mapped PA
+CHECK FAIL [PF_PT2_SUP_WP_WRITE_FAULT] CPL0 WP=1 write to RO page raises page fault, ld_rsp pulses err=0
+CHECK FAIL [PF_PT2_SUP_WP_WRITE_FAULT] fault err=0x03 (P=1,W/R=1), cr2=LA
+CHECK FAIL [PF_PT2_SUP_WP_WRITE_FAULT] fault trace only PDE,PTE reads; no final write on bus
+CHECK FAIL [PF_PT2_SUP_WP_WRITE_FAULT] commit after faulted write has nothing buffered, no bus write
+CHECK FAIL [PF_PT3_SUP_WP0_WRITE_OK] trace PDE,PTE,commit write@00043234
+CHECK FAIL [PF_PT3_SUP_WP0_WRITE_OK] mapped PA updated with written data
+CHECK FAIL [PF_PT3_SUP_WP0_WRITE_OK] decoy direct VA physical untouched
+CHECK FAIL [PF_PT4_USER_READ_SUPERVISOR_FAULT] CPL3 read of supervisor page raises page fault
+CHECK FAIL [PF_PT4_USER_READ_SUPERVISOR_FAULT] fault err=0x05 (P=1,U/S=1), cr2=LA
+CHECK FAIL [PF_PT4_USER_READ_SUPERVISOR_FAULT] fault trace only PDE,PTE reads, no final data read
+CHECK FAIL [PF_PT5_USER_WRITE_SUPERVISOR_FAULT] CPL3 write of supervisor page raises page fault
+CHECK FAIL [PF_PT5_USER_WRITE_SUPERVISOR_FAULT] fault err=0x07 (P=1,W/R=1,U/S=1), cr2=LA
+CHECK FAIL [PF_PT5_USER_WRITE_SUPERVISOR_FAULT] fault trace only PDE,PTE reads, no final write
+CHECK FAIL [PF_PT6_SUP_RW_READ_OK] CPL0 read supervisor RW page allowed via mapped PA
+CHECK FAIL [PF_PT6_SUP_RW_READ_OK] trace final mapped PA 00045388
+CHECK FAIL [PF_PT7_USER_RW_PAGE_OK] CPL3 read user page allowed via mapped PA 00046244
+CHECK FAIL [PF_PT8_USER_FETCH_SUPERVISOR_FAULT] CPL3 fetch of supervisor page faults
+CHECK FAIL [PF_PT8_USER_FETCH_SUPERVISOR_FAULT] fetch fault err=0x15 (I/D=1,U/S=1,P=1), cr2=aligned line 00405AB0
+CHECK FAIL [PF_PT8_USER_FETCH_SUPERVISOR_FAULT] fetch fault trace only PDE,PTE reads, no imem access
+CHECK FAIL [PF_PT9_SUP_RO_FETCH_OK] CPL0 fetch of supervisor RO page allowed, data from mapped PA 00043100
+CHECK FAIL [PF_PT9_SUP_RO_FETCH_OK] fetch trace PDE,PTE,imem@00043100
+CHECK FAIL [PF_NP1_SUP_READ_NOT_PRESENT] not-present PTE read faults instead of bypassing to decoy data
+CHECK FAIL [PF_NP1_SUP_READ_NOT_PRESENT] NP read err=0x00 (P=0), cr2=LA
+CHECK FAIL [PF_NP1_SUP_READ_NOT_PRESENT] NP fault trace only PDE@10004,PTE@20010 reads, no final read
+CHECK FAIL [PF_NP2_USER_WRITE_NOT_PRESENT] CPL3 write not-present PTE faults
+CHECK FAIL [PF_NP2_USER_WRITE_NOT_PRESENT] NP user write err=0x06, cr2=LA
+CHECK FAIL [PF_NP2_USER_WRITE_NOT_PRESENT] NP user write trace only PDE,PTE reads
+CHECK FAIL [PF_RS1_PTE_RESERVED_BIT7] PTE bit7 reserved present faults
+CHECK FAIL [PF_RS1_PTE_RESERVED_BIT7] RSVD PTE err=0x09 (P=1,RSVD=1), cr2=LA
+CHECK FAIL [PF_RS1_PTE_RESERVED_BIT7] RSVD fault trace only PDE,PTE reads (PTE idx7@2001C)
+CHECK FAIL [PF_RS2_FETCH_PTE_RESERVED] fetch RSVD PTE err=0x19, cr2=aligned line 00407140
+CHECK FAIL [PF_RS2_FETCH_PTE_RESERVED] fetch RSVD trace only PDE,PTE reads, no imem
+CHECK FAIL [PF_RS3_PDE_PS_RESERVED] PDE PS/reserved present faults
+CHECK FAIL [PF_RS3_PDE_PS_RESERVED] PDE PS fault err=0x09, cr2=LA
+CHECK FAIL [PF_RS3_PDE_PS_RESERVED] PDE PS fault trace single PDE read@1000C, no PTE read
+CHECK FAIL [PF_NP3_FETCH_NOT_PRESENT] fetch NP PTE err=0x10, cr2=aligned line 00404210
+CHECK FAIL [PF_NP3_FETCH_NOT_PRESENT] fetch NP trace only PDE,PTE reads, no imem
+CHECK FAIL [PF_X1_FETCH_NORMAL_PATH] normal fetch returns mapped line 00041A30 data
+CHECK FAIL [PF_X1_FETCH_NORMAL_PATH] normal fetch trace PDE,PTE,imem@00041A30
+=== G5 probe channel non-identity / crossing / permission ===
+CHECK FAIL [PRB1_NORMAL_NONIDENTITY_NB1] prb nb=1 walks PDE@10004,PTE@20004 and done
+CHECK FAIL [PRB2_NORMAL_NONIDENTITY_NB2] prb nb=2 walks PDE@10004,PTE@20004 and done
+CHECK FAIL [PRB3_END_AT_BOUNDARY_NO_CROSS] prb at offset FFC nb=4 ends at 1000, stays single walk
+CHECK FAIL [PRB4_CROSS_PDE_BOUNDARY_TWO_WALKS] crossing probe performs two full walks (4 dmem reads, no data access)
+CHECK FAIL [PRB4_CROSS_PDE_BOUNDARY_TWO_WALKS] crossing walk #1: PDE@10004, PTE@20FFC (VA 7FFFF000)
+CHECK FAIL [PRB4_CROSS_PDE_BOUNDARY_TWO_WALKS] crossing walk #2: PDE@10008, PTE@21000 (VA 80000000)
+CHECK FAIL [PRB4_CROSS_PDE_BOUNDARY_TWO_WALKS] probe crossing only reads tables, never writes
+CHECK FAIL [PRB5_USER_WRITE_SUPERVISOR_FAULT] CPL3 probe write on supervisor page faults
+CHECK FAIL [PRB5_USER_WRITE_SUPERVISOR_FAULT] prb fault err=0x07, cr2=probe LA
+CHECK FAIL [PRB5_USER_WRITE_SUPERVISOR_FAULT] prb fault trace only PDE,PTE reads
+CHECK FAIL [PRB6_SUP_WP_WRITE_RO_FAULT] CPL0 WP=1 prb write on RO page err=0x03, cr2=probe LA
+CHECK FAIL [PRB6_SUP_WP_WRITE_RO_FAULT] RO probe fault trace only PDE,PTE reads
+CHECK FAIL [PRB7_READ_PROBE_RO_OK] read-direction prb on RO page allowed after walk
+CHECK FAIL [PRB8_NOT_PRESENT_WRITE_FAULT] prb NP write err=0x02, cr2=probe LA
+CHECK FAIL [PRB8_NOT_PRESENT_WRITE_FAULT] prb NP fault trace PDE@10004,PTE@20010 reads
+CHECK FAIL [PRB9_RESERVED_PTE_WRITE_FAULT] prb RSVD PTE write err=0x0B, cr2=probe LA
+CHECK FAIL [PRB9_RESERVED_PTE_WRITE_FAULT] prb RSVD fault trace PDE@10004,PTE@2001C
+=== G6 alternating chain non-identity PG=1 ===
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain2 normal fetch walks -> mapped PA
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain4 bypass read direct decoy after prb
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain5 normal ld read walks -> mapped PA
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain6 bypass write direct single commit
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain6 bypass write hits decoy physical, mapped untouched
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain7 normal write walks through tables
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain7 normal write commit lands at mapped PA only
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain8 normal read sees mapped committed value
+CHECK FAIL [CHAIN_XB_F_P_XB_L_XBW_P_L_XB] chain9 final bypass read direct decoy
+COVER FAIL CHAIN_XB_F_P_XB_L_XBW_P_L_XB
+DIRECTED_MMU_SUMMARY checks_passed=103 checks_failed=120 reset_first_pass=0 reset_first_fail=4 matrix_pass=16 matrix_fail=8 bypass_pass=0 bypass_fail=9 perm_pass=0 perm_fail=16 prb_pass=0 prb_fail=9 mmu_pf_events=0
+DIRECTED_MMU_RESULT FAIL
+[8816000] %Fatal: tb_xianli32_mmu_s2v2.sv:903: Assertion failed in tb_xianli32_mmu_s2v2: directed MMU regression failures: 120
+%Error: C:\Tools\x86_cpu_from_scratch\build\c190_s2v2_work\sim\tb_xianli32_mmu_s2v2.sv:903: Verilog $stop
+Aborting...
+=== end (old) sim_rc=1 log=C:\Tools\x86_cpu_from_scratch\build\c190_s2v2_work\build\s2v2_mmu_old.log ===

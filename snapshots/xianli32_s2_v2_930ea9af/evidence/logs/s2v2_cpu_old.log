@@ -1,0 +1,62 @@
+PG_ON cycle=118574 cr0=e0000011 cr3=00020000
+BUS #0 cyc=118582 I RD pa=000011e0 bypass=1
+SUMMARY test=s2v2_cpu_old cycles=118591 tr=8189 state=5 halted=1 sig=00000000 stage2_tag=00000000 pg_next_va=000011e0 exp_alias_fetch_line=000401e0
+MONITOR pg_active=1 first_bus_is_d=0 first_bus_addr=000011e0 first_bus_byp=1 first_imem_addr=000011e0 first_imem_byp=1 imem_pg=1 dmem_pg=0
+MONITOR pde0_reads=0 pde1_reads=0 pte1_reads=0 pte50_reads=0 pte80_reads=0 pte81_reads=0 wr_70004=0 wr_70008=0 wr_80000_region=0 io_count=0 exc_seen=0
+CHECK PASS: core reached HALT within timeout
+CHECK PASS: ended in S_HALT (state_q==5)
+CHECK FAIL: OBS_SIG success signature expected=5a5a1234 actual=00000000
+CHECK PASS: CK_MAGIC expected=53325632 actual=53325632
+CHECK FAIL: stage2 entered at VA 0x50000 (tag STEP) expected=53544550 actual=00000000
+CHECK PASS: bus activity observed after PG enable
+CHECK PASS: CR0.PG observed high
+CHECK FAIL: first post-PG bus transaction is a dmem table read (not direct imem)
+CHECK FAIL: first post-PG transaction reads PDE[0] at phys 0x20000 expected=00020000 actual=000011e0
+CHECK PASS: first post-PG PDE read is a bypass walker read
+CHECK FAIL: PDE[0] read count >= 1
+CHECK FAIL: PT0[1] PTE (phys 0x21004) read count >= 1
+CHECK PASS: post-PG imem fetch observed
+CHECK PASS: post-PG first imem fetch is walker/translated bypass read
+CHECK FAIL: first post-PG imem physical line == alias 0x40000 page line expected=000401e0 actual=000011e0
+CHECK PASS: CK_PGNEXT lies in remapped VA page 0x1000..0x1FFF
+CHECK PASS: low physical original at pg_next is patched HLT 0xF4
+CHECK PASS: copied alias page at pg_next holds far JMP opcode 0xEA
+CHECK FAIL: PDE[0] reads for data/probe walks >= 1
+CHECK FAIL: PT0[0x50] read count >= 1 (stage2 fetch VA 0x50000)
+CHECK FAIL: PT0[0x80] read count >= 3 (normal ld read, write, readback)
+CHECK FAIL: PT0[0x81] read count >= 1 (RO INS probe walk)
+CHECK FAIL: multiple translated imem fetches after PG
+CHECK FAIL: normal ld write committed at mapped PA 0x70004
+CHECK FAIL: INS writeback committed at mapped PA 0x70008
+CHECK PASS: no post-PG write ever targets decoy physical 0x80000 page
+CHECK PASS: mapped PA 0x70000 holds preinit value expected=a5a50001 actual=a5a50001
+CHECK FAIL: mapped PA 0x70004 holds normal write data expected=11223344 actual=22222222
+CHECK FAIL: mapped PA 0x70008 holds INS port dword 0xA5 expected=000000a5 actual=33333333
+CHECK PASS: mapped PA 0x7000C unchanged after normal read expected=44444444 actual=44444444
+CHECK PASS: RO mapped PA 0x71000 unchanged by faulted INS expected=7100aaaa actual=7100aaaa
+CHECK PASS: decoy phys 0x80000 dword0 untouched expected=dead0001 actual=dead0001
+CHECK PASS: decoy phys 0x80004 dword1 untouched expected=dead0002 actual=dead0002
+CHECK PASS: decoy phys 0x80008 dword2 untouched expected=dead0003 actual=dead0003
+CHECK PASS: decoy phys 0x8000C dword3 untouched expected=dead0004 actual=dead0004
+CHECK PASS: decoy phys 0x80200 untouched expected=dead0200 actual=dead0200
+CHECK FAIL: CK_RD1 normal ld read returns mapped value expected=a5a50001 actual=00000000
+CHECK FAIL: CK_WR_RD normal ld write/readback expected=11223344 actual=00000000
+CHECK FAIL: CK_INS_EAX EAX retains preset value (core string-INS semantics) expected=55667788 actual=00000000
+CHECK FAIL: CK_INS_EDI EDI advanced by 4 after successful INSD expected=0008000c actual=00000000
+CHECK FAIL: CK_INS_RD readback after INS writeback expected=000000a5 actual=00000000
+CHECK FAIL: CK_RD_AFTER_PRB normal ld after prb expected=44444444 actual=00000000
+CHECK FAIL: CK_PFCNT exactly one #PF expected=00000001 actual=00000000
+CHECK FAIL: CK_PFERR supervisor write to RO present page (P=1,W=1) expected=00000003 actual=00000000
+CHECK FAIL: CK_PFCR2 faulting linear address expected=00081000 actual=00000000
+CHECK FAIL: CK_AFTER_FAULT handler resumed after faulting INSD expected=46554c54 actual=00000000
+CHECK FAIL: CK_FAULT_EAX EAX rolled back across faulted INS expected=99887766 actual=00000000
+CHECK FAIL: CK_FAULT_EDI EDI rolled back across faulted INS expected=00081000 actual=00000000
+CHECK FAIL: CK_PFEIP equals precomputed fault instruction VA expected=00050076 actual=00000000
+CHECK FAIL: CK_PFEIP lies in stage2 non-identity page
+CHECK FAIL: exactly one port transaction (faulted probe never reached port) expected=00000001 actual=00000000
+CHECK FAIL: exact one architectural exception trace (#PF) expected=00000001 actual=00000000
+CPU_DIRECTED_SUMMARY checks_passed=20 checks_failed=32 io_count=0 exc_seen=0 pf_count=0
+CPU_DIRECTED_RESULT FAIL
+[1185946000] %Fatal: tb_xianli32_s2v2_cpu.sv:325: Assertion failed in tb_xianli32_s2v2_cpu
+%Error: C:\Tools\x86_cpu_from_scratch\build\c190_s2v2_work\sim\tb_xianli32_s2v2_cpu.sv:325: Verilog $stop
+Aborting...

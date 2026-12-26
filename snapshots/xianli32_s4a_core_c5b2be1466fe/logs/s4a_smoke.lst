@@ -1,0 +1,351 @@
+     1                                  ; s4a_smoke.asm -- S4a wakeable HLT directed self-test (ring 0 only).
+     2                                  ; Covers STI, MOV SS and POP SS shadow, ordinary pending boundary delivery,
+     3                                  ; real sleep -> external IRQ wake -> IRETD resume, and IF=0 parked HLT.
+     4                                  ; Requires WAKEABLE_HLT=1. Doorbell at 0xF0000 is served by the TB.
+     5                                  ; ASCII only.
+     6                                  [BITS 16]
+     7                                  [ORG 0x1000]
+     8                                  
+     9                                  %define SEL_CODE 0x08
+    10                                  %define SEL_DATA 0x10
+    11                                  %define DB_CMD   0xF0000
+    12                                  %define CMD_REQ      0x00000020
+    13                                  %define CMD_RELEASE  0x00000100
+    14                                  %define CMD_ARM_DESC 0x00000420
+    15                                  %macro fail 1
+    16                                      mov dword [fail_marker], 0xBAD00000 + %1
+    17                                      jmp halt_fail
+    18                                  %endmacro
+    19                                  
+    20                                  start:
+    21 00000000 FA                          cli
+    22 00000001 31C0                        xor ax, ax
+    23 00000003 8ED8                        mov ds, ax
+    24 00000005 8EC0                        mov es, ax
+    25 00000007 8ED0                        mov ss, ax
+    26 00000009 BC0080                      mov sp, 0x8000
+    27 0000000C 0F0116[9003]                lgdt [gdtr_desc]
+    28 00000011 0F011E[980B]                lidt [idtr_desc]
+    29 00000016 0F20C0                      mov eax, cr0
+    30 00000019 6683C801                    or eax, 1
+    31 0000001D 0F22C0                      mov cr0, eax
+    32 00000020 66EA[28000000]0800          jmp dword SEL_CODE:pm_entry
+    33                                  
+    34                                  [BITS 32]
+    35                                  pm_entry:
+    36 00000028 66B81000                    mov ax, SEL_DATA
+    37 0000002C 8ED8                        mov ds, ax
+    38 0000002E 8EC0                        mov es, ax
+    39 00000030 8EE0                        mov fs, ax
+    40 00000032 8EE8                        mov gs, ax
+    41 00000034 8ED0                        mov ss, ax
+    42 00000036 BC00000800                  mov esp, 0x00080000
+    43 0000003B FC                          cld
+    44 0000003C 9C                          pushfd
+    45 0000003D 58                          pop eax
+    46 0000003E A900020000                  test eax, 0x200
+    47 00000043 740F                        jz .if_is_zero
+    48                                      fail 1
+    16 00000045 C705[D00B0000]0100- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 0000004D D0BA                <1>
+    17 0000004F E911030000          <1>  jmp halt_fail
+    49                                  .if_is_zero:
+    50 00000054 C70500000F00000100-         mov dword [DB_CMD], CMD_RELEASE
+    50 0000005D 00                 
+    51 0000005E C705[A00B0000]0000-         mov dword [h_count], 0
+    51 00000066 0000               
+    52                                  
+    53                                  ; ---- S1: IF=1, no pending -> HLT sleeps and is woken by TB IRQ ----
+    54 00000068 FB                          sti
+    55 00000069 90                          nop
+    56                                  s1_hlt:
+    57 0000006A F4                          hlt
+    58                                  s1_next:
+    59 0000006B FA                          cli
+    60 0000006C C705[B80B0000]0100-         mov dword [s1_marker], 1
+    60 00000074 0000               
+    61 00000076 833D[A00B0000]01            cmp dword [h_count], 1
+    62 0000007D 740F                        je .s1_c1
+    63                                      fail 10
+    16 0000007F C705[D00B0000]0A00- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 00000087 D0BA                <1>
+    17 00000089 E9D7020000          <1>  jmp halt_fail
+    64                                  .s1_c1:
+    65 0000008E B8[6B000000]                mov eax, s1_next
+    66 00000093 3B05[A40B0000]              cmp eax, [h_eip_last]
+    67 00000099 740F                        je .s1_e1
+    68                                      fail 11
+    16 0000009B C705[D00B0000]0B00- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 000000A3 D0BA                <1>
+    17 000000A5 E9BB020000          <1>  jmp halt_fail
+    69                                  .s1_e1:
+    70 000000AA 833D[AC0B0000]08            cmp dword [h_cs], SEL_CODE
+    71 000000B1 740F                        je .s1_e2
+    72                                      fail 12
+    16 000000B3 C705[D00B0000]0C00- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 000000BB D0BA                <1>
+    17 000000BD E9A3020000          <1>  jmp halt_fail
+    73                                  .s1_e2:
+    74 000000C2 F705[B00B0000]0002-         test dword [h_efl], 0x200
+    74 000000CA 0000               
+    75 000000CC 750F                        jnz .s1_ok
+    76                                      fail 13
+    16 000000CE C705[D00B0000]0D00- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 000000D6 D0BA                <1>
+    17 000000D8 E988020000          <1>  jmp halt_fail
+    77                                  .s1_ok:
+    78                                  
+    79                                  ; ---- S2: pending already present before STI; STI shadow lets HLT retire ----
+    80 000000DD C705[A00B0000]0000-         mov dword [h_count], 0
+    80 000000E5 0000               
+    81 000000E7 C705[BC0B0000]0000-         mov dword [s2_marker], 0
+    81 000000EF 0000               
+    82 000000F1 C70500000F00200000-         mov dword [DB_CMD], CMD_REQ
+    82 000000FA 00                 
+    83 000000FB 90                          nop
+    84 000000FC 90                          nop
+    85 000000FD FB                          sti
+    86                                  s2_hlt:
+    87 000000FE F4                          hlt
+    88                                  s2_next:
+    89 000000FF C705[BC0B0000]0100-         mov dword [s2_marker], 1
+    89 00000107 0000               
+    90 00000109 FA                          cli
+    91 0000010A 833D[A00B0000]01            cmp dword [h_count], 1
+    92 00000111 740F                        je .s2_c1
+    93                                      fail 20
+    16 00000113 C705[D00B0000]1400- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 0000011B D0BA                <1>
+    17 0000011D E943020000          <1>  jmp halt_fail
+    94                                  .s2_c1:
+    95 00000122 B8[FF000000]                mov eax, s2_next
+    96 00000127 3B05[A40B0000]              cmp eax, [h_eip_last]
+    97 0000012D 740F                        je .s2_e1
+    98                                      fail 21
+    16 0000012F C705[D00B0000]1500- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 00000137 D0BA                <1>
+    17 00000139 E927020000          <1>  jmp halt_fail
+    99                                  .s2_e1:
+   100 0000013E 833D[BC0B0000]01            cmp dword [s2_marker], 1
+   101 00000145 740F                        je .s2_m
+   102                                      fail 22
+    16 00000147 C705[D00B0000]1600- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 0000014F D0BA                <1>
+    17 00000151 E90F020000          <1>  jmp halt_fail
+   103                                  .s2_m:
+   104                                  
+   105                                  ; ---- S3: IF=1, pending raised during MOV SS S_DESC ----
+   106 00000156 C705[A00B0000]0000-         mov dword [h_count], 0
+   106 0000015E 0000               
+   107 00000160 C705[C00B0000]0000-         mov dword [s3_marker], 0
+   107 00000168 0000               
+   108 0000016A FB                          sti
+   109 0000016B 90                          nop
+   110 0000016C C70500000F00200400-         mov dword [DB_CMD], CMD_ARM_DESC
+   110 00000175 00                 
+   111 00000176 66B81000                    mov ax, SEL_DATA
+   112                                  s3_movss:
+   113 0000017A 8ED0                        mov ss, ax
+   114                                  s3_hlt:
+   115 0000017C F4                          hlt
+   116                                  s3_next:
+   117 0000017D C705[C00B0000]0100-         mov dword [s3_marker], 1
+   117 00000185 0000               
+   118 00000187 FA                          cli
+   119 00000188 833D[A00B0000]01            cmp dword [h_count], 1
+   120 0000018F 740F                        je .s3_c1
+   121                                      fail 30
+    16 00000191 C705[D00B0000]1E00- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 00000199 D0BA                <1>
+    17 0000019B E9C5010000          <1>  jmp halt_fail
+   122                                  .s3_c1:
+   123 000001A0 B8[7D010000]                mov eax, s3_next
+   124 000001A5 3B05[A40B0000]              cmp eax, [h_eip_last]
+   125 000001AB 740F                        je .s3_e1
+   126                                      fail 31
+    16 000001AD C705[D00B0000]1F00- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 000001B5 D0BA                <1>
+    17 000001B7 E9A9010000          <1>  jmp halt_fail
+   127                                  .s3_e1:
+   128 000001BC 833D[C00B0000]01            cmp dword [s3_marker], 1
+   129 000001C3 740F                        je .s3_m
+   130                                      fail 32
+    16 000001C5 C705[D00B0000]2000- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 000001CD D0BA                <1>
+    17 000001CF E991010000          <1>  jmp halt_fail
+   131                                  .s3_m:
+   132                                  
+   133                                  ; ---- S4: IF=1, pending raised during POP SS S_DESC ----
+   134 000001D4 C705[A00B0000]0000-         mov dword [h_count], 0
+   134 000001DC 0000               
+   135 000001DE C705[C40B0000]0000-         mov dword [s4_marker], 0
+   135 000001E6 0000               
+   136 000001E8 FB                          sti
+   137 000001E9 90                          nop
+   138 000001EA C70500000F00200400-         mov dword [DB_CMD], CMD_ARM_DESC
+   138 000001F3 00                 
+   139 000001F4 6A10                        push dword SEL_DATA
+   140                                  s4_popss:
+   141 000001F6 17                          pop ss
+   142                                  s4_hlt:
+   143 000001F7 F4                          hlt
+   144                                  s4_next:
+   145 000001F8 C705[C40B0000]0100-         mov dword [s4_marker], 1
+   145 00000200 0000               
+   146 00000202 FA                          cli
+   147 00000203 833D[A00B0000]01            cmp dword [h_count], 1
+   148 0000020A 740F                        je .s4_c1
+   149                                      fail 40
+    16 0000020C C705[D00B0000]2800- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 00000214 D0BA                <1>
+    17 00000216 E94A010000          <1>  jmp halt_fail
+   150                                  .s4_c1:
+   151 0000021B B8[F8010000]                mov eax, s4_next
+   152 00000220 3B05[A40B0000]              cmp eax, [h_eip_last]
+   153 00000226 740F                        je .s4_e1
+   154                                      fail 41
+    16 00000228 C705[D00B0000]2900- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 00000230 D0BA                <1>
+    17 00000232 E92E010000          <1>  jmp halt_fail
+   155                                  .s4_e1:
+   156 00000237 833D[C40B0000]01            cmp dword [s4_marker], 1
+   157 0000023E 740F                        je .s4_m
+   158                                      fail 42
+    16 00000240 C705[D00B0000]2A00- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 00000248 D0BA                <1>
+    17 0000024A E916010000          <1>  jmp halt_fail
+   159                                  .s4_m:
+   160                                  
+   161                                  ; ---- S5: pending at ordinary boundary, then real sleep and second wake ----
+   162 0000024F C705[A00B0000]0000-         mov dword [h_count], 0
+   162 00000257 0000               
+   163 00000259 C705[C80B0000]0000-         mov dword [s5_marker], 0
+   163 00000261 0000               
+   164 00000263 C705[A80B0000]0000-         mov dword [h_eip_first], 0
+   164 0000026B 0000               
+   165 0000026D FB                          sti
+   166 0000026E 90                          nop
+   167 0000026F C70500000F00200000-         mov dword [DB_CMD], CMD_REQ
+   167 00000278 00                 
+   168                                  s5_hlt:
+   169 00000279 F4                          hlt
+   170                                  s5_next:
+   171 0000027A C705[C80B0000]0100-         mov dword [s5_marker], 1
+   171 00000282 0000               
+   172 00000284 FA                          cli
+   173 00000285 833D[A00B0000]02            cmp dword [h_count], 2
+   174 0000028C 740F                        je .s5_c2
+   175                                      fail 50
+    16 0000028E C705[D00B0000]3200- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 00000296 D0BA                <1>
+    17 00000298 E9C8000000          <1>  jmp halt_fail
+   176                                  .s5_c2:
+   177 0000029D B8[79020000]                mov eax, s5_hlt
+   178 000002A2 3B05[A80B0000]              cmp eax, [h_eip_first]
+   179 000002A8 740F                        je .s5_e0
+   180                                      fail 51
+    16 000002AA C705[D00B0000]3300- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 000002B2 D0BA                <1>
+    17 000002B4 E9AC000000          <1>  jmp halt_fail
+   181                                  .s5_e0:
+   182 000002B9 B8[7A020000]                mov eax, s5_next
+   183 000002BE 3B05[A40B0000]              cmp eax, [h_eip_last]
+   184 000002C4 740F                        je .s5_e1
+   185                                      fail 52
+    16 000002C6 C705[D00B0000]3400- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 000002CE D0BA                <1>
+    17 000002D0 E990000000          <1>  jmp halt_fail
+   186                                  .s5_e1:
+   187 000002D5 833D[C80B0000]01            cmp dword [s5_marker], 1
+   188 000002DC 740C                        je .s5_m
+   189                                      fail 53
+    16 000002DE C705[D00B0000]3500- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 000002E6 D0BA                <1>
+    17 000002E8 EB7B                <1>  jmp halt_fail
+   190                                  .s5_m:
+   191                                  
+   192                                  ; ---- S6: IF=0 with pending -> parked terminal HLT, never wakes ----
+   193 000002EA C705[A00B0000]0000-         mov dword [h_count], 0
+   193 000002F2 0000               
+   194 000002F4 C705[CC0B0000]0000-         mov dword [s6_marker], 0
+   194 000002FC 0000               
+   195 000002FE FA                          cli
+   196 000002FF C70500000F00200000-         mov dword [DB_CMD], CMD_REQ
+   196 00000308 00                 
+   197 00000309 90                          nop
+   198 0000030A 90                          nop
+   199                                  s6_hlt:
+   200 0000030B F4                          hlt
+   201 0000030C C705[CC0B0000]AD0B-         mov dword [s6_marker], 0xBAD
+   201 00000314 0000               
+   202                                  fail 60
+    16 00000316 C705[D00B0000]3C00- <1>  mov dword [fail_marker], 0xBAD00000 + %1
+    16 0000031E D0BA                <1>
+    17 00000320 EB43                <1>  jmp halt_fail
+   203                                  
+   204                                  ; ---- IRQ handler: log EIP/CS/EFLAGS, count, return with IRETD ----
+   205                                  irq_handler:
+   206 00000322 50                          push eax
+   207 00000323 9C                          pushfd
+   208 00000324 58                          pop eax
+   209 00000325 A3[B40B0000]                mov [h_cur_efl], eax
+   210 0000032A 8B442404                    mov eax, [esp+4]
+   211 0000032E A3[A40B0000]                mov [h_eip_last], eax
+   212 00000333 833D[A00B0000]00            cmp dword [h_count], 0
+   213 0000033A 7505                        jne .not_first
+   214 0000033C A3[A80B0000]                mov [h_eip_first], eax
+   215                                  .not_first:
+   216 00000341 8B442408                    mov eax, [esp+8]
+   217 00000345 A3[AC0B0000]                mov [h_cs], eax
+   218 0000034A 8B44240C                    mov eax, [esp+12]
+   219 0000034E A3[B00B0000]                mov [h_efl], eax
+   220 00000353 FF05[A00B0000]              inc dword [h_count]
+   221 00000359 58                          pop eax
+   222 0000035A CF                          iretd
+   223                                  
+   224                                  ; ---- Failure parking loop (the TB reports a timeout with fail_marker set) ----
+   225                                  fail_entry:
+   226 0000035B C705[D00B0000]0000-         mov dword [fail_marker], 0xBAD00000
+   226 00000363 D0BA               
+   227                                  halt_fail:
+   228 00000365 C70500000F00000100-         mov dword [DB_CMD], CMD_RELEASE
+   228 0000036E 00                 
+   229 0000036F F4                          hlt
+   230 00000370 EBF3                        jmp halt_fail
+   231                                  
+   232 00000372 90<rep 6h>              align 8
+   233                                  gdt:
+   234 00000378 0000000000000000            dq 0x0000000000000000
+   235 00000380 FFFF0000009ACF00            dq 0x00CF9A000000FFFF
+   236 00000388 FFFF00000092CF00            dq 0x00CF92000000FFFF
+   237                                  gdt_end:
+   238                                  gdtr_desc:
+   239 00000390 1700                        dw gdt_end - gdt - 1
+   240 00000392 [78030000]                  dd gdt
+   241                                  
+   242 00000396 90<rep 2h>              align 8
+   243                                  idt:
+   244 00000398 0000000000000000-           times 0x20 dq 0
+   244 00000398 <rep 20h>          
+   245 00000498 [2203]0800008E0000          dw irq_handler, SEL_CODE, 0x8E00, 0x0000
+   246 000004A0 0000000000000000-           times (256 - 0x21) dq 0
+   246 000004A0 <rep DFh>          
+   247                                  idt_end:
+   248                                  idtr_desc:
+   249 00000B98 FF07                        dw idt_end - idt - 1
+   250 00000B9A [98030000]                  dd idt
+   251                                  
+   252 00000B9E 90<rep 2h>              align 4
+   253 00000BA0 00000000                h_count:     dd 0
+   254 00000BA4 00000000                h_eip_last:  dd 0
+   255 00000BA8 00000000                h_eip_first: dd 0
+   256 00000BAC 00000000                h_cs:        dd 0
+   257 00000BB0 00000000                h_efl:       dd 0
+   258 00000BB4 00000000                h_cur_efl:   dd 0
+   259 00000BB8 00000000                s1_marker:   dd 0
+   260 00000BBC 00000000                s2_marker:   dd 0
+   261 00000BC0 00000000                s3_marker:   dd 0
+   262 00000BC4 00000000                s4_marker:   dd 0
+   263 00000BC8 00000000                s5_marker:   dd 0
+   264 00000BCC 00000000                s6_marker:   dd 0
+   265 00000BD0 00000000                fail_marker: dd 0

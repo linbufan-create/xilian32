@@ -267,6 +267,13 @@ module tb_xilian32_tn20_sdram;
       check_c("hello.bin", "Xilian C sum=0xE8");
       check_c("hello.bin", "Xilian C sum=0xE8");
       if (errors != 0) $fatal(1, "FAIL C guest, 32-bit loader or legacy recovery");
+      check_c("int80_0.bin", "I");
+      for (int i = 1; i <= 7; ++i) begin
+        check_c($sformatf("int80_%0d.bin", i), "N", "FAULT");
+        if ((i != 6) && (memory[2097151] !== 32'hCAFE_5678))
+          $fatal(1, "FAIL INT 80h partial stack write case %0d", i);
+      end
+      if (errors != 0) $fatal(1, "FAIL INT 80h or IRETD");
       $display("TN20 LOADER SIM PASS");
 `endif
       $finish;

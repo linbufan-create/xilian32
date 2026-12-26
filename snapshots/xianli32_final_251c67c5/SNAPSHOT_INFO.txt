@@ -1,0 +1,6 @@
+Xianli-32 final merged RTL snapshot (2026-12-19)
+aggregate_sha256=251c67c52f5c9aa715da43dc4e82397f772af92247d53b9482d73a69bf809e6b
+aggregate_definition=SHA256 of the exact bytes of SHA256SUMS
+rtl_files=14
+baseline=hotfix1 3222f173 + batch2 plus batch3 merge (no force push of prior snapshots)
+note=not a Linux boot image; functional subset only; no FPGA synthesis done

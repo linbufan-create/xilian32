@@ -6,10 +6,26 @@
 
 | Goal | Implementation | Evidence |
 | --- | --- | --- |
+| Enter a 32-bit software interrupt | Compact XL33 INT 80h and IRETD | [Frame and fault checks](examples/tn20/int80.asm) |
 | Run a bare-metal C program | Tang Nano 20K compact core, unified SDRAM and serial loader | [Board tests and setup](docs/tn20_loader.md) |
 | Read microSD sectors | Optional Tang Nano 20K SPI controller and SDHC/SDXC C driver with CRC16 | [Read-only demo](docs/tn20_sd.md) |
 | Bring up the board | ROM with 8 KiB scratch RAM or a separate 8 MiB SDRAM sweep | [Board guide](docs/tang_nano_20k.md) · [Memory test](docs/tn20_sdram.md) |
 | Study interrupts and address translation | Simulation SoC with PIC, PIT, UART, MMU and TLB | [Pipeline](docs/pipeline.md) · [Verification ledger](docs/verification.md) |
+
+## Software interrupt on the compact core
+
+The unified 32-bit SDRAM build reports 0x80 at byte port 0x99. In this profile
+`CD 80` reads the 8-byte interrupt gate at 0x400 (fixed IDT base zero).
+Its low word is the low half of the handler address, followed by selector 8,
+attributes 0x8E00 and the high half of the address. Reserve that entry and
+at least 12 writable stack bytes. At handler entry [ESP], [ESP+4] and [ESP+8]
+contain the next EIP, CS and EFLAGS in 32-bit slots. `CF` (IRETD) restores
+the return address, ESP and CF, PF, AF, ZF, SF and OF. External IRQs stay
+disabled. This same-level gate provides no isolation or general IDT support.
+
+Use unprefixed encodings. Unsupported vectors, malformed gates, out-of-range
+frames and invalid return targets fault to the serial monitor. Run
+`pwsh -NoProfile -File scripts/run_tn20_loader.ps1` for the pin-level checks.
 
 ## Architecture
 
