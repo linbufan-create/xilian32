@@ -4,9 +4,15 @@
 
 Write Once, Run Across FPGAs.
 
+**[English](#xilian-32-english) | [中文](#xilian-32-中文)**
+
 **星璃核** · An open hardware project building a portable 32-bit CPU and SoC platform for multiple FPGA vendors and boards. The first hardware target is the **Gowin Tang Nano 20K**. The project implements a subset of IA-32 in SystemVerilog.
 
 [Project website](https://linbufan-create.github.io/xilian32/) · [Documentation](#documentation) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md) · [CERN-OHL-S-2.0](LICENSE)
+
+---
+
+## Xilian-32 (English)
 
 ## Choose your starting point
 
@@ -74,8 +80,13 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 | [docs](docs/) · [verification](verification/) | [Architecture history](docs/architecture.md), [ISA gaps](docs/isa_gap_audit.md), [exception boundaries](docs/exception_semantics_deviations.md) and evidence |
 | [website](website/) | [Site source, local preview and Pages instructions](website/README.md) |
 
-<details>
-<summary>中文技术说明 · 仿真核心、板级实现与验证方法</summary>
+## License
+
+[CERN Open Hardware Licence Version 2, Strongly Reciprocal](LICENSE) · CERN-OHL-S-2.0
+
+---
+
+## Xilian-32 (中文)
 
 星璃核是一个用 SystemVerilog 从零实现的 32 位 IA-32 兼容软核及配套的仿真优先片上系统。RTL 不依赖厂商处理器 IP，统一使用 `xilian32_` 前缀。核心采用顺序流水线，取指和译码可与上一条指令的多周期执行重叠，外围包含自研内存接口、分页与地址转换单元、中断控制器、定时器、串口和引导逻辑。
 
@@ -86,8 +97,6 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 [统一内存与 USB 串口加载器](docs/tn20_loader.md)使用同一片 SDRAM 存放指令、数据和栈。复位 ROM 接收程序并读回校验，随后转入 SDRAM 执行。程序用 `HLT` 返回加载器，可以连续换程序。构建时使用 `scripts/build_tn20.ps1 -Loader`，上传使用 `scripts/send_tn20.ps1`。汇编和二进制默认加载 16 位程序。添加 `-Mode32` 可加载最多 8120 KiB 的 32 位裸机映像，使用 32 位相对分支、近调用和高地址栈。
 
 [裸机 C 开发环境](docs/tn20_loader.md#裸机-c-程序)使用 Clang 和 LLD 生成 32 位映像。上传脚本可直接接收 `.c` 文件，自动编译、链接并通过 562500 波特串口发送。启动代码清零 BSS，进入 `main`，返回后交还控制权给 ROM。
-
-## 做了什么
 
 ### 处理器核心
 
@@ -118,8 +127,6 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 
 上述仿真 SoC 不包含 DDR 控制器、块设备、显示设备或外部总线桥，没有上板实现。
 
-## 怎么实现的
-
 ### 顺序流水线与多周期执行
 
 核心默认开启 `PIPELINE`。在未启用分页且操作安全时，前端利用已取回的 16 字节指令行提前译码下一条指令。后端锁存当前指令的控制信息，顺序执行和提交。前端只保存指令字节与位置，操作数在执行时读取。发生控制转移、异常或中断时，未采用的提前译码会被丢弃。需要换行时，前端等待指令边界再通过 MMU 取数。写内存、端口访问和系统状态切换仍按多周期状态机顺序处理。
@@ -148,7 +155,7 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 
 外设模块采用同步字节从机接口：读数据组合返回，写操作与读副作用在选通有效的时钟沿发生，每次被选通恰好执行一次。UART 用整数分频计数器产生 16 倍过采样节拍，接收器在起始位中点采样，收发各带 FIFO。PIC 用请求、服务中与屏蔽寄存器实现固定优先级仲裁，应答沿更新主从状态。PIT 在每个使能节拍递减计数器，按模式产生输出波形和边沿。SoC 顶层只做地址译码、字节访问的恰好一次选通、中断连线与读数据选择，不对核心做外设相关改动。
 
-## 源码结构
+### 源码结构
 
 | 路径 | 内容 |
 |---|---|
@@ -178,7 +185,7 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 
 RTL 使用可综合的 SystemVerilog 子集编写，仿真使用 Verilator 与 MSYS2 UCRT64 工具链。
 
-## 仿真与回归
+### 仿真与回归
 
 在 Windows 的 PowerShell 7 中，从仓库根目录运行以下命令。
 
@@ -193,9 +200,3 @@ pwsh -NoProfile -File scripts/run_soc_smoke.ps1
 ```
 
 回归入口按名称发现测试，每个脚本在独立的 PowerShell 进程中运行，日志保存在 `build/regress_*.log`，按发现顺序汇总。使用 `-Jobs 1` 可顺序运行，`-NamePattern` 可筛选脚本。
-
-</details>
-
-## License
-
-[CERN Open Hardware Licence Version 2, Strongly Reciprocal](LICENSE) · CERN-OHL-S-2.0

@@ -1,3 +1,19 @@
+# Tang Nano 20K Unified Memory and USB Serial Loader (English)
+
+Slim version located in `fpga/tang-nano-20k` branch. On-board ROM runs Xingli core supported x86 instructions, receives program via 16550. After boot, instructions, data and stack share same 8 MiB SDRAM. Program only writes volatile memory. Only upload trusted bare-metal programs, loader has no isolation or authentication.
+
+## Quick use
+
+At repo root use PowerShell 7, NASM and Gowin Education to build. Computer communicates via development board USB debugger serial, example port COM4. Close terminal occupying that port before upload.
+
+```powershell
+pwsh -NoProfile -File scripts/build_tn20.ps1 -Loader
+```
+
+Use Gowin Programmer's SRAM Program to download `impl/pnr/xilian32_tn20.fs` from that output directory to GW2AR-18C. Configure once then can continuously upload. After power-off need reconfigure. Default build uses on-chip RAM, `-Sdram` used alone runs [full-capacity self-test](tn20_sdram.md), will overwrite SDRAM.
+
+## Tang Nano 20K Unified Memory and USB Serial Loader (中文)
+
 # Tang Nano 20K 统一内存与 USB 串口加载器
 
 精简版位于 `fpga/tang-nano-20k` 分支。板上 ROM 运行星璃核支持的 x86 指令，通过 16550 接收程序。启动后指令、数据和栈共用同一片 8 MiB SDRAM。程序只写入易失内存。只上传可信的裸机程序，加载器没有隔离或身份认证。
