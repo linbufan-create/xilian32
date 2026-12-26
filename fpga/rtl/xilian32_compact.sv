@@ -1,7 +1,7 @@
 // Area-oriented, non-overlapped Xilian-32 execution engine for Tang Nano 20K.
 // Reset ROM, 16/32-bit defaults, flat data, 8 KiB scratch or 8 MiB SDRAM.
 // The released decoder holds a packet until the next start pulse. One GPR
-// write port serves every instruction. Only flat XL33 INT 80h and IRETD.
+// write port serves every instruction. Flat XL33 IDTR, software INT and IRETD.
 // No external interrupts, privilege change, paging or rollback.
 // UNIFIED enables a flat RAM program (0=16, 8=32) after a ROM far jump. Application
 // HLT and faults return to the ROM monitor. Other profiles halt permanently.
@@ -45,15 +45,21 @@ module xilian32_compact
     S_WB, S_HALT, S_FAULT, S_TRAP
   } state_e;
   state_e state_q;
-  typedef enum logic [2:0] {
-    T_GATE_LO, T_GATE_HI, T_PUSH_FLAGS, T_PUSH_CS, T_PUSH_IP,
+  typedef enum logic [3:0] {
+    T_IDT_LIMIT, T_IDT_BASE, T_GATE_LO, T_GATE_HI, T_PUSH_FLAGS, T_PUSH_CS, T_PUSH_IP,
     T_POP_IP, T_POP_CS, T_POP_FLAGS
   } trap_step_e;
   trap_step_e trap_step_q;
   logic trap_c;
   logic [31:0] saved_flags_c;
-  // Flat selector 8, fixed IDT base zero. No IF, TF or control flags.
-  localparam logic [31:0] INT80_GATE = 32'h0000_0400;
+  // Before LIDT, expose only the legacy gate at 0x400 to each new guest.
+  logic [31:0] idt_base_q;
+  logic [15:0] idt_limit_q;
+  logic        idt_loaded_q;
+  logic [7:0]  vector_c;
+  logic [31:0] gate_addr_c;
+  logic        flat32_c;
+  logic        table_op_c;
   logic [15:0] start_ip_q;
   logic [31:0] target_c, sp_next_q, stack_base_c, stack_after_c;
   logic mode32_q, indirect_push_c, return_c;
@@ -179,9 +185,12 @@ module xilian32_compact
     else if (state_q == S_STORE) ram_q[ram_addr_q] <= data_q[7:0];
     else if (state_q == S_LOAD) ram_byte_q <= ram_q[ram_addr_q];
   end
-  // Indirect pushes resolve the source before touching the stack (including [esp]).
-  assign trap_c = UNIFIED && EXTERNAL_RAM && mode32_q && ram_code_q &&
-                  ((d.op == OP_INT) || (d.op == OP_IRET));
+  assign flat32_c = UNIFIED && EXTERNAL_RAM && mode32_q && ram_code_q;
+  assign table_op_c = (d.op == OP_LIDT) || (d.op == OP_SIDT);
+  assign trap_c = flat32_c && (table_op_c || (d.op == OP_INT) || (d.op == OP_IRET) ||
+                               (d.op == OP_INT3) || (d.op == OP_INTO));
+  assign vector_c = (d.op == OP_INT3) ? 8'd3 : (d.op == OP_INTO) ? 8'd4 : d.imm[7:0];
+  assign gate_addr_c = idt_base_q + {21'd0, vector_c, 3'b000};
   always_comb begin
     saved_flags_c = 32'h0000_0002;
     saved_flags_c[0] = flags_q.cf;
@@ -383,6 +392,9 @@ module xilian32_compact
     if (!rst_ni) begin
       state_q <= S_CLEAR;
       trap_step_q <= T_GATE_LO;
+      idt_base_q <= 32'd0;
+      idt_limit_q <= 16'h0407;
+      idt_loaded_q <= 1'b0;
       ip_q <= RESET_EIP;
       mode32_q <= 1'b0;
       ram_code_q <= 1'b0;
@@ -458,6 +470,17 @@ module xilian32_compact
                        ((address_q > (DATA_LAST - {30'd0, last_q})) ||
                         (d.is_mem && (d.seg == 3'd1)))) begin
             state_q <= S_FAULT;
+          end else if (table_op_c) begin
+            // Validate all six bytes before issuing even the first SIDT store.
+            if (!flat32_c || !d.is_mem || (d.width != WIDTH_32) ||
+                d.rep || d.repne || (address_q > DATA_LAST - 32'd5)) begin
+              state_q <= S_FAULT;
+            end else begin
+              trap_step_q <= T_IDT_LIMIT;
+              last_q <= 2'd1;
+              data_q <= {16'd0, idt_limit_q};
+              state_q <= (d.op == OP_SIDT) ? S_STORE : S_LOAD;
+            end
           end else if (push_c && !indirect_push_c) begin
             case (d.op)
               OP_CALL_REL: data_q <= ip_q;
@@ -496,13 +519,26 @@ module xilian32_compact
         end
         S_TRAP: begin
           case (trap_step_q)
+            T_IDT_LIMIT: begin
+              reg_q <= data_q;
+              trap_word_f(T_IDT_BASE, address_q + 32'd2, d.op == OP_SIDT, idt_base_q);
+            end
+            T_IDT_BASE: begin
+              if (d.op == OP_LIDT) begin
+                idt_limit_q <= reg_q[15:0];
+                idt_base_q <= data_q;
+                idt_loaded_q <= 1'b1;
+              end
+              state_q <= S_START;
+            end
             T_GATE_LO: begin
               reg_q <= data_q;
-              trap_word_f(T_GATE_HI, INT80_GATE + 32'd4, 1'b0, 32'd0);
+              trap_word_f(T_GATE_HI, address_q + 32'd4, 1'b0, 32'd0);
             end
             T_GATE_HI: begin
               // Validate the complete gate and stack before the first store.
-              if ((reg_q[31:16] != 16'd8) || (data_q[15:0] != 16'h8E00) ||
+              if ((reg_q[31:16] != 16'd8) || ((data_q[15:0] != 16'h8E00) &&
+                  (data_q[15:0] != 16'h8F00)) ||
                   ({data_q[31:16], reg_q[15:0]} > DATA_LAST)) begin
                 state_q <= S_FAULT;
               end else begin
@@ -554,12 +590,20 @@ module xilian32_compact
         end
         S_EXEC: begin
           case (d.op)
-            OP_INT: begin
-              if (trap_c && (d.width == WIDTH_32) && (length_q == 4'd2) &&
-                  (d.imm[7:0] == 8'h80) && (ip_q <= DATA_LAST) &&
-                  (esp >= 32'd12) && (esp <= DATA_LAST + 32'd1))
-                trap_word_f(T_GATE_LO, INT80_GATE, 1'b0, 32'd0);
-              else state_q <= S_FAULT;
+            OP_INT, OP_INT3, OP_INTO: begin
+              if (!trap_c || (d.width != WIDTH_32) ||
+                  (length_q != ((d.op == OP_INT) ? 4'd2 : 4'd1))) begin
+                state_q <= S_FAULT;
+              end else if ((d.op == OP_INTO) && !flags_q.of) begin
+                state_q <= S_START;
+              end else if ((!idt_loaded_q && (vector_c != 8'h80)) ||
+                           ({5'd0, vector_c, 3'b111} > idt_limit_q) ||
+                           (idt_base_q > DATA_LAST) || (gate_addr_c > DATA_LAST - 32'd7) ||
+                           (ip_q > DATA_LAST) || (esp < 32'd12) || (esp > DATA_LAST + 32'd1)) begin
+                state_q <= S_FAULT;
+              end else begin
+                trap_word_f(T_GATE_LO, gate_addr_c, 1'b0, 32'd0);
+              end
             end
             OP_IRET: begin
               if (trap_c && (d.width == WIDTH_32) && (length_q == 4'd1) &&
@@ -593,7 +637,7 @@ module xilian32_compact
             OP_CWD_CDQ: write_reg_f(3'd2, {32{(d.width == WIDTH_16) ? eax[15] : eax[31]}},
                                     d.width);
             OP_JMP_FAR: begin
-              // The ROM can select flat 32-bit defaults. No descriptor tables.
+              // The ROM can select flat 32-bit defaults. No segment tables.
               if (UNIFIED && EXTERNAL_RAM && (d.width == WIDTH_16) &&
                   ((d.imm[31:16] == 16'd0) ||
                    (!ram_code_q && (d.imm[31:16] == 16'd8)))) begin
@@ -714,6 +758,9 @@ module xilian32_compact
         end
         S_HALT, S_FAULT: begin
           if (UNIFIED && ram_code_q) begin
+            idt_base_q <= 32'd0;
+            idt_limit_q <= 16'h0407;
+            idt_loaded_q <= 1'b0;
             exit_status_q <= (state_q == S_HALT) ? 2'd1 : 2'd2;
             mode32_q <= 1'b0;
             ram_code_q <= 1'b0;

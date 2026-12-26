@@ -10,11 +10,17 @@
 
 ### 精简核软件中断
 
-统一 SDRAM 的 XL33 版本在字节端口 `0x99` 返回 `0x80`。32 位模式下，`CD 80` 从固定地址 `0x400` 读取 8 字节中断门。IDT 基址固定为零，门内依次存放入口地址低 16 位、选择子 8、属性字 `0x8E00` 和入口地址高 16 位。程序需预留该表项和至少 12 字节可写栈空间。
+统一 SDRAM 的 XL33 版本通过字节端口 `0x99` 返回 `0x80`，通过 `0x9A` 返回可编程 IDT 版本 `1`。每个程序启动时 IDTR 基址为零，界限为 `0x407`。第一次执行 LIDT 前仅允许旧版 [INT 80h](examples/tn20/int80.asm) 访问 `0x400`。
 
-进入处理程序后，`[ESP]`、`[ESP+4]`、`[ESP+8]` 分别保存下一条指令的 EIP、CS 和 EFLAGS，各占 4 字节。`IRETD`（操作码 `CF`）恢复返回地址、ESP 和 CF、PF、AF、ZF、SF、OF。仅支持无前缀的同级调用，外部中断保持关闭，不提供特权隔离或通用 IDT。错误向量、无效门、栈越界和非法返回目标会触发故障并回到串口加载器。
+32 位 `LIDT` 和 `SIDT` 读写 6 字节小端描述符，前 2 字节是界限（含末字节），后 4 字节是线性基址。`INT imm8` 从 `基址 + 8 × 向量号` 选择 256 个门之一。`INT3` 使用向量 3，`INTO` 仅在溢出时使用向量 4。门内依次为入口低 16 位、选择子 8、属性字 `0x8E00` 或 `0x8F00`、入口高 16 位。整项必须落在界限和 SDRAM 范围内。
 
-[汇编测试](examples/tn20/int80.asm)通过 `pwsh -NoProfile -File scripts/run_tn20_loader.ps1` 在引脚级仿真中运行。
+进入处理程序后，`[ESP]`、`[ESP+4]`、`[ESP+8]` 分别保存下一条指令的 EIP、CS 和 EFLAGS。`IRETD` 恢复 EIP、ESP 和 CF、PF、AF、ZF、SF、OF。软件中断和返回使用无前缀编码。两种门均为同级调用，外部中断保持关闭，无特权隔离。无效门、非法栈帧和目标越界会返回串口加载器，尚不通过 IDT 自动分派 CPU 异常。
+
+运行 `pwsh -NoProfile -File scripts/run_tn20_loader.ps1` 仿真[全向量、嵌套、重定位和故障测试](examples/tn20/idt.asm)。在开发板进入 `XL32 READY` 后执行以下命令，成功时会依次看到 `D` 和 `XL32 DONE`。
+
+```powershell
+pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -Mode32 -File examples/tn20/idt.asm -WaitForHalt
+```
 
 [统一内存与 USB 串口加载器](docs/tn20_loader.md)使用同一片 SDRAM 存放指令、数据和栈。复位 ROM 接收程序并读回校验，随后转入 SDRAM 执行。程序用 `HLT` 返回加载器，可以连续换程序。构建时使用 `scripts/build_tn20.ps1 -Loader`，上传使用 `scripts/send_tn20.ps1`。汇编和二进制默认加载 16 位程序。添加 `-Mode32` 可加载最多 8120 KiB 的 32 位裸机映像，使用 32 位相对分支、近调用和高地址栈。
 
