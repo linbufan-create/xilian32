@@ -126,7 +126,7 @@ cpu-verify-planner 对同一快照做了独立静态和独立期望覆盖审计,
 
 ### 8.2 独立宽度审计后的 hotfix1(2026-12-19 00:45)
 
-- 验证侧对批次1冻结归档 8be022b7 的34个独立探针发现31 PASS / 3 FAIL, 连同静态核对定位以下真实缺陷; 主分支RTL暂不覆盖, 修复在只读验证快照 [xianli32_hotfix1_3222f173](C:/Tools/x86_cpu_from_scratch/snapshots/xianli32_hotfix1_3222f173/CONTRACT.md) 中, 清单SHA256 3222f1735247d9ee5e551d2be79d9eed5579f454af822f8ac0d2bbc4b342cc22. 该快照仍属于批次1范围加修复, 不代表批次2/3已合入.
+- 验证侧对批次1冻结归档 8be022b7 的34个独立探针发现31 PASS / 3 FAIL, 连同静态核对定位以下真实缺陷; 主分支RTL暂不覆盖, 修复在只读验证快照 [xianli32_hotfix1_3222f173](../snapshots/xianli32_hotfix1_3222f173/CONTRACT.md) 中, 清单SHA256 3222f1735247d9ee5e551d2be79d9eed5579f454af822f8ac0d2bbc4b342cc22. 该快照仍属于批次1范围加修复, 不代表批次2/3已合入.
 - D1(8C寄存器目的): 32位GPR目的改为零扩展写入全32位, 16位r16目的仍只写低16位; 内存目的仍16位. 16/32位操作数、GPR高半非零、ES/CS/SS/DS/FS/GS、相邻内存哨兵均纳入定向 selftest.
 - D2(SMSW 32位GPR目的): 本核现在明确选择零扩展CR0[15:0]到32位; 这是自选契约, 不是SDM对高半的强制规定. 8.1节先前"已清零"的表述已按实情更正.
 - O1(MOV SS): 可写数据段(含present可写expand-down)接受; present但不可写、DPL/RPL不匹配等报#GP(selector & ~3); 仅前置条件合法但不present时报#SS(selector & ~3); 失败时SS与隐藏cache不变.
