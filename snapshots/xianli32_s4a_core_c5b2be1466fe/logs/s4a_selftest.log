@@ -1,0 +1,15 @@
+  INFO cycle 638 auto-wake IRQ after 8 sleeping cycles
+  INFO cycle 639 ack #1 vec=0x20 saved_eip=0x0000106b state_before=10 sleeping=0
+  INFO cycle 1500 ack #2 vec=0x20 saved_eip=0x000010ff state_before=10 sleeping=0
+  INFO cycle 2342 ack #3 vec=0x20 saved_eip=0x0000117d state_before=10 sleeping=0
+  INFO cycle 3198 ack #4 vec=0x20 saved_eip=0x000011f8 state_before=10 sleeping=0
+  INFO cycle 4010 ack #5 vec=0x20 saved_eip=0x00001279 state_before=10 sleeping=0
+  INFO cycle 4492 auto-wake IRQ after 8 sleeping cycles
+  INFO cycle 4493 ack #6 vec=0x20 saved_eip=0x0000127a state_before=10 sleeping=0
+RESULT SUMMARY: cycles=5367 acks=6 auto_raises=2 sleep_seen=19 parked=32 ack_bad=0 sleep_halt_overlap=0 irq=1 vec_valid=1 halted=1 sleeping=0 traces=212
+  last trace: eip=0x0000130b instr=0x00000000
+RESULT PASS: S4a wakeable HLT shadow/sleep/wake/park directed test
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_s4a.sv:232: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 54us; walltime 0.018 s; speed 2.977 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

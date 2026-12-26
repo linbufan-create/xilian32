@@ -1,0 +1,27 @@
+assembled s4a_smoke.bin: 3028 bytes at 0x1000
+== building xianli32_core S4a wakeable-HLT selftest ==
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a__pch.h.fast -c Vtb_xianli32_s4a__main.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a__pch.h.fast -c Vtb_xianli32_s4a__Dpi.cpp
+g++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_xianli32_s4a__ALL.a    -pthread -lpthread -latomic   -o xianli32_s4a.exe
+rm Vtb_xianli32_s4a__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a/proj/build/obj_s4a_selftest'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.178 MB sources in 12 modules, into 6.994 MB in 12 C++ files needing 0.015 MB
+- Verilator: Walltime 8.444 s (elab=0.035, cvt=0.803, bld=7.476); cpu 0.875 s on 16 threads; allocated 86.488 MB
+== running xianli32_core S4a selftest ==
+  INFO cycle 638 auto-wake IRQ after 8 sleeping cycles
+  INFO cycle 639 ack #1 vec=0x20 saved_eip=0x0000106b state_before=10 sleeping=0
+  INFO cycle 1500 ack #2 vec=0x20 saved_eip=0x000010ff state_before=10 sleeping=0
+  INFO cycle 2342 ack #3 vec=0x20 saved_eip=0x0000117d state_before=10 sleeping=0
+  INFO cycle 3198 ack #4 vec=0x20 saved_eip=0x000011f8 state_before=10 sleeping=0
+  INFO cycle 4010 ack #5 vec=0x20 saved_eip=0x00001279 state_before=10 sleeping=0
+  INFO cycle 4492 auto-wake IRQ after 8 sleeping cycles
+  INFO cycle 4493 ack #6 vec=0x20 saved_eip=0x0000127a state_before=10 sleeping=0
+RESULT SUMMARY: cycles=5367 acks=6 auto_raises=2 sleep_seen=19 parked=32 ack_bad=0 sleep_halt_overlap=0 irq=1 vec_valid=1 halted=1 sleeping=0 traces=212
+  last trace: eip=0x0000130b instr=0x00000000
+RESULT PASS: S4a wakeable HLT shadow/sleep/wake/park directed test
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_s4a.sv:232: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 54us; walltime 0.018 s; speed 2.977 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+S4A SELFTEST PASS
