@@ -1,0 +1,147 @@
+{
+  "name": "xianli32_s4a_core_c5b2be1466fe",
+  "title": "xianli32 S4a core wakeable-HLT slice",
+  "status": "design self-test passed; frozen read-only candidate; pending official independent verification; NOT full S4a sign-off",
+  "generated_utc": "2026-12-19T01:01:08Z",
+  "baseline": {
+    "snapshot": "C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s3a1_draft_dc5aeadb",
+    "rtl_files": 16,
+    "changed_rtl_files": [
+      "xianli32_core.sv",
+      "xianli32_soc.sv"
+    ],
+    "unchanged_rtl_files": 14
+  },
+  "aggregate_sha256": "c5b2be1466fea0b6ce1b58a2bcf69152bd0f5f588e9ff3b995320bb336f2bcae",
+  "aggregate_definition": "SHA256 of UTF-8 bytes of sorted lowercase lines: <file sha256><two spaces><basename><LF> for the 16 rtl/*.sv files (same bytes as rtl/SHA256SUMS.txt)",
+  "rtl": {
+    "xianli32_alu.sv": {
+      "sha256": "77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611",
+      "size": 5617,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_boot_rom.sv": {
+      "sha256": "59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f",
+      "size": 6188,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_bringup_ram.sv": {
+      "sha256": "02d2c8dcbc7a38410ccf4d76238f81ac8663ab4f15b6415024e59c08358d4112",
+      "size": 6951,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_core.sv": {
+      "sha256": "20ae960e624146f2f7f6d897f1fab3a5ba650509a68135d868b199fd40639c4c",
+      "size": 205194,
+      "baseline": "changed_vs_baseline"
+    },
+    "xianli32_dec_pkg.sv": {
+      "sha256": "bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac",
+      "size": 3952,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_decoder.sv": {
+      "sha256": "847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c",
+      "size": 45015,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_mem.sv": {
+      "sha256": "406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135",
+      "size": 6808,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_mmu.sv": {
+      "sha256": "4fb3704ddb534c0ba95d203e7d77fe3e5428d6aaff7979e8b513662d8d07ef56",
+      "size": 29662,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_muldiv.sv": {
+      "sha256": "99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63",
+      "size": 8214,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_pic8259.sv": {
+      "sha256": "408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51",
+      "size": 18122,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_pit8254.sv": {
+      "sha256": "173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886",
+      "size": 17929,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_pkg.sv": {
+      "sha256": "1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c",
+      "size": 16632,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_regfile.sv": {
+      "sha256": "22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d",
+      "size": 1732,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_soc.sv": {
+      "sha256": "6241383d227444f89e0f02a0d1c5f09141d5efc323d142d8e7588b520b0511ec",
+      "size": 15577,
+      "baseline": "changed_vs_baseline"
+    },
+    "xianli32_tlb.sv": {
+      "sha256": "31c175769ba27f5cef584d434243533ac1cee27730e22b22d2678c6a09c632c5",
+      "size": 5373,
+      "baseline": "same_as_baseline"
+    },
+    "xianli32_uart16550.sv": {
+      "sha256": "09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1",
+      "size": 16702,
+      "baseline": "same_as_baseline"
+    }
+  },
+  "selftest": {
+    "script": "scripts/run_s4a_selftest.ps1",
+    "log": "logs/s4a_selftest.log",
+    "result": "PASS",
+    "cycles": 5367,
+    "acks": 6,
+    "auto_raises": 2,
+    "sleep_seen": 19,
+    "parked": 32,
+    "ack_bad": 0,
+    "sleep_halt_overlap": 0,
+    "traces": 212,
+    "key_ack_eips": [
+      "0x106b",
+      "0x10ff",
+      "0x117d",
+      "0x11f8",
+      "0x1279",
+      "0x127a"
+    ]
+  },
+  "regression": {
+    "full_script_pass_after_hotfix_fixture_restore": 35,
+    "total_scripts": 37,
+    "known_baseline_invalid_raw_tests": [
+      "run_s2v2_cpu_directed.ps1",
+      "run_batch4b_s2_selftest.ps1"
+    ],
+    "note": "both raw tests also fail in baseline snapshot full-regression log; superseded by run_s3a1_s2v2_cpu_compat.ps1 and run_s3a1_s2_tlb_adapt.ps1 which PASS here; run_hotfix1_test.ps1 PASS after restoring frozen fixture"
+  },
+  "scope": {
+    "covered": [
+      "core WAKEABLE_HLT=1 basic sleep/wake/IRETD return",
+      "IF=0 HLT parked negative control",
+      "ordinary boundary pending IRQ priority before HLT",
+      "STI(0->1), MOV SS, POP SS shadow then HLT executes before wake",
+      "legacy default WAKEABLE_HLT=0 regressions"
+    ],
+    "not_covered": [
+      "real SoC PIT0/PIC IRQ0 wakeable-HLT loop with EOI",
+      "ring3 HLT #GP and redirect #DF directed test",
+      "ring3 multi-tick PIT preemption",
+      "non-HLT IF=0 pending then STI delivery",
+      "call/push/REP/page-fault tick boundary tests",
+      "real-mode wakeable HLT (current implementation parks)",
+      "FPGA synthesis/board"
+    ]
+  }
+}

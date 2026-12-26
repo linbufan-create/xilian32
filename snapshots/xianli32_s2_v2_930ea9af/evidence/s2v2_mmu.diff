@@ -1,0 +1,86 @@
+diff --git a/old_rtl_ref/xianli32_mmu.sv b/rtl/xianli32_mmu.sv
+index d0597cc..2a6bb0d 100644
+--- a/old_rtl_ref/xianli32_mmu.sv
++++ b/rtl/xianli32_mmu.sv
+@@ -118,7 +118,6 @@ module xianli32_mmu
+   logic [31:0] la_q;         // current linear address being translated
+   logic        wr_q;
+   logic        pg_q;
+-  logic        byp_q;
+   logic        cpl3_q;
+   logic [1:0]  size_q;
+   logic [3:0]  be_q;
+@@ -435,9 +434,13 @@ module xianli32_mmu
+     end
+   endtask
+ 
+-  task automatic start_walk_f(input logic [31:0] wla);
++  // S2-v2: paging enable and bypass are explicit inputs. They used to be read
++  // from pg_q/byp_q, which M_IDLE updates with nonblocking assignments in the
++  // same cycle it calls this task, so the walk decision used stale state.
++  task automatic start_walk_f(input logic [31:0] wla, input logic pg_en,
++                              input logic bypass);
+     begin
+-      if (pg_q && !byp_q) begin
++      if (pg_en && !bypass) begin
+         pde_addr_q <= {cr3_i[31:12], wla[31:22], 2'b00};
+         state_q    <= M_PDE_REQ;
+       end else begin
+@@ -459,7 +462,6 @@ module xianli32_mmu
+       la_q           <= 32'd0;
+       wr_q           <= 1'b0;
+       pg_q           <= 1'b0;
+-      byp_q          <= 1'b0;
+       cpl3_q         <= 1'b0;
+       size_q         <= 2'd0;
+       be_q           <= 4'd0;
+@@ -534,7 +536,6 @@ module xianli32_mmu
+             op_la_q     <= {f_la_i[31:4], 4'b0000};
+             wr_q        <= 1'b0;
+             pg_q        <= cr0_pg_i;
+-            byp_q       <= 1'b0;
+             cpl3_q      <= (cpl_i == 2'd3);
+             size_q      <= 2'b11;
+             be_q        <= 4'b1111;
+@@ -542,7 +543,7 @@ module xianli32_mmu
+             whi_q       <= 32'd0;
+             nb_q        <= 3'd0;
+             prb_stage_q <= 1'b0;
+-            start_walk_f({f_la_i[31:4], 4'b0000});
++            start_walk_f({f_la_i[31:4], 4'b0000}, cr0_pg_i, 1'b0);
+           end else if (prb_req_i && !prb_seen_q) begin
+             prb_seen_q  <= 1'b1;
+             ctx_q       <= C_PRB;
+@@ -550,7 +551,6 @@ module xianli32_mmu
+             op_la_q     <= prb_la_i;
+             wr_q        <= prb_wr_i;
+             pg_q        <= cr0_pg_i;
+-            byp_q       <= 1'b0;
+             cpl3_q      <= (cpl_i == 2'd3);
+             size_q      <= 2'd0;
+             be_q        <= 4'b0001;
+@@ -558,14 +558,13 @@ module xianli32_mmu
+             whi_q       <= 32'd0;
+             nb_q        <= prb_nb_i;
+             prb_stage_q <= 1'b0;
+-            start_walk_f(prb_la_i);
++            start_walk_f(prb_la_i, cr0_pg_i, 1'b0);
+           end else if (ld_valid_i && ld_ready_o) begin
+             ctx_q       <= C_LD;
+             la_q        <= ld_addr_i;
+             op_la_q     <= ld_addr_i;
+             wr_q        <= ld_write_i;
+             pg_q        <= cr0_pg_i;
+-            byp_q       <= ld_bypass_i;
+             cpl3_q      <= (cpl_i == 2'd3);
+             size_q      <= ld_size_i;
+             be_q        <= ld_be_i;
+@@ -573,7 +572,7 @@ module xianli32_mmu
+             whi_q       <= ld_whi_i;
+             nb_q        <= 3'd0;
+             prb_stage_q <= 1'b0;
+-            start_walk_f(ld_addr_i);
++            start_walk_f(ld_addr_i, cr0_pg_i, ld_bypass_i);
+           end
+         end
+ 

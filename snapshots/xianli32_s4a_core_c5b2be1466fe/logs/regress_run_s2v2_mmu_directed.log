@@ -1,0 +1,149 @@
+=== build (new) rtl=rtl ===
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:76:16: Instance has missing pin: 'tlb_commit_i'
+   76 |   xianli32_mmu dut (
+      |                ^~~
+                     C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_mmu.sv:90:32: ... Location of port declaration
+   90 |   input  logic                 tlb_commit_i,       
+      |                                ^~~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.054
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:76:16: Instance has missing pin: 'tlb_flush_all_i'
+   76 |   xianli32_mmu dut (
+      |                ^~~
+                     C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_mmu.sv:91:32: ... Location of port declaration
+   91 |   input  logic                 tlb_flush_all_i,    
+      |                                ^~~~~~~~~~~~~~~
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:76:16: Instance has missing pin: 'tlb_invlpg_i'
+   76 |   xianli32_mmu dut (
+      |                ^~~
+                     C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_mmu.sv:92:32: ... Location of port declaration
+   92 |   input  logic                 tlb_invlpg_i,       
+      |                                ^~~~~~~~~~~~
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:76:16: Instance has missing pin: 'tlb_invlpg_vpn_i'
+   76 |   xianli32_mmu dut (
+      |                ^~~
+                     C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_mmu.sv:93:32: ... Location of port declaration
+   93 |   input  logic [19:0]          tlb_invlpg_vpn_i,
+      |                                ^~~~~~~~~~~~~~~~
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:76:16: Instance has missing pin: 'tlb_valid_o'
+   76 |   xianli32_mmu dut (
+      |                ^~~
+                     C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_mmu.sv:94:32: ... Location of port declaration
+   94 |   output logic [15:0]          tlb_valid_o,
+      |                                ^~~~~~~~~~~
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:76:16: Instance has missing pin: 'tlb_pend_valid_o'
+   76 |   xianli32_mmu dut (
+      |                ^~~
+                     C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_mmu.sv:95:32: ... Location of port declaration
+   95 |   output logic                 tlb_pend_valid_o,
+      |                                ^~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package xianli32_pkg;
+      |         ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:6:8: ... Location of module with timescale
+    6 | module tb_xianli32_mmu_s2v2;
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.054
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_mmu.sv:34:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   34 | module xianli32_mmu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:6:8: ... Location of module with timescale
+    6 | module tb_xianli32_mmu_s2v2;
+      |        ^~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\rtl\xianli32_tlb.sv:25:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   25 | module xianli32_tlb #(
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:6:8: ... Location of module with timescale
+    6 | module tb_xianli32_mmu_s2v2;
+      |        ^~~~~~~~~~~~~~~~~~~~
+make: Entering directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a/proj/build/obj_s2v2_mmu_new'
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_xianli32_mmu_s2v2__pch.h -o Vtb_xianli32_mmu_s2v2__pch.h.fast.gch
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_xianli32_mmu_s2v2__pch.h -o Vtb_xianli32_mmu_s2v2__pch.h.slow.gch
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:78: warning: "STDOUT_FILENO" redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      | 
+In file included from C:/Strawberry/c/x86_64-w64-mingw32/include/locale.h:12,
+                 from C:/Strawberry/c/include/c++/13.2.0/clocale:42,
+                 from C:/Strawberry/c/include/c++/13.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/Strawberry/c/include/c++/13.2.0/bits/localefwd.h:40,
+                 from C:/Strawberry/c/include/c++/13.2.0/string:45,
+                 from C:\msys64\ucrt64\share\verilator/include/verilatedos.h:697,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated.cpp:51:
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:71: note: this is the location of the previous definition
+   71 | #define STDOUT_FILENO   1
+      | 
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:79: warning: "STDERR_FILENO" redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      | 
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:72: note: this is the location of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_mmu_s2v2__pch.h.slow -c Vtb_xianli32_mmu_s2v2___024root__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_mmu_s2v2__pch.h.slow -c Vtb_xianli32_mmu_s2v2___024root__0__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_mmu_s2v2__pch.h.slow -c Vtb_xianli32_mmu_s2v2__Syms__Slow.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_mmu_s2v2__pch.h.fast -c Vtb_xianli32_mmu_s2v2.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_mmu_s2v2__pch.h.fast -c Vtb_xianli32_mmu_s2v2___024root__0.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_mmu_s2v2__pch.h.fast -c Vtb_xianli32_mmu_s2v2___024root__1.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_mmu_s2v2__pch.h.fast -c Vtb_xianli32_mmu_s2v2___024root__2.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_mmu_s2v2.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_mmu_s2v2__pch.h.fast -c Vtb_xianli32_mmu_s2v2__main.cpp
+g++    verilated.o verilated_timing.o verilated_threads.o Vtb_xianli32_mmu_s2v2__ALL.a    -pthread -lpthread -latomic   -o sim_mmu.exe
+rm Vtb_xianli32_mmu_s2v2__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a/proj/build/obj_s2v2_mmu_new'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.243 MB sources in 6 modules, into 1.683 MB in 8 C++ files needing 0.002 MB
+- Verilator: Walltime 6.749 s (elab=0.010, cvt=0.172, bld=6.523); cpu 0.125 s on 8 threads; allocated 283.922 MB
+=== run (new) ===
+=== G1 reset first-request non-identity (PG enabled at reset deassert) ===
+COVER PASS RESET_FIRST->FETCH
+COVER PASS RESET_FIRST->PRB
+COVER PASS RESET_FIRST->LD_RD
+COVER PASS RESET_FIRST->LD_WR
+=== G2 transition matrix prev->next (all non-identity, PG=1) ===
+COVER PASS PREV_FETCH->FETCH
+COVER PASS PREV_FETCH->PRB
+COVER PASS PREV_FETCH->LD_RD
+COVER PASS PREV_FETCH->LD_WR
+COVER PASS PREV_PRB->FETCH
+COVER PASS PREV_PRB->PRB
+COVER PASS PREV_PRB->LD_RD
+COVER PASS PREV_PRB->LD_WR
+COVER PASS PREV_LD_RD->FETCH
+COVER PASS PREV_LD_RD->PRB
+COVER PASS PREV_LD_RD->LD_RD
+COVER PASS PREV_LD_RD->LD_WR
+COVER PASS PREV_LD_WR->FETCH
+COVER PASS PREV_LD_WR->PRB
+COVER PASS PREV_LD_WR->LD_RD
+COVER PASS PREV_LD_WR->LD_WR
+COVER PASS PREV_XB_RD->FETCH
+COVER PASS PREV_XB_RD->PRB
+COVER PASS PREV_XB_RD->LD_RD
+COVER PASS PREV_XB_RD->LD_WR
+COVER PASS PREV_XB_WR->FETCH
+COVER PASS PREV_XB_WR->PRB
+COVER PASS PREV_XB_WR->LD_RD
+COVER PASS PREV_XB_WR->LD_WR
+=== G3 normal-then-bypass must bypass ===
+COVER PASS POST_FETCH->XB_RD
+COVER PASS POST_FETCH->XB_WR
+COVER PASS POST_PRB->XB_RD
+COVER PASS POST_PRB->XB_WR
+COVER PASS POST_LD_RD->XB_RD
+COVER PASS POST_LD_RD->XB_WR
+COVER PASS POST_LD_WR->XB_RD
+COVER PASS POST_LD_WR->XB_WR
+=== G4 non-identity permission + page-fault behavior ===
+=== G5 probe channel non-identity / crossing / permission ===
+=== G6 alternating chain non-identity PG=1 ===
+COVER PASS CHAIN_XB_F_P_XB_L_XBW_P_L_XB
+DIRECTED_MMU_SUMMARY checks_passed=223 checks_failed=0 reset_first_pass=4 reset_first_fail=0 matrix_pass=24 matrix_fail=0 bypass_pass=9 bypass_fail=0 perm_pass=16 perm_fail=0 prb_pass=9 prb_fail=0 mmu_pf_events=14
+DIRECTED_MMU_RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\sim\tb_xianli32_mmu_s2v2.sv:906: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 10us; walltime 0.004 s; speed 2.965 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 12 MB
+=== end (new) sim_rc=0 log=C:\Tools\x86_cpu_from_scratch\build\c190_s4a\proj\build\s2v2_mmu_new.log ===
