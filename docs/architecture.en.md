@@ -1,3 +1,5 @@
+# Xilian-32 Architecture Blueprint
+
 **[English](architecture.en.md) | [中文](architecture.zh.md)**
 
 ## Xilian-32 Architecture Blueprint (English)
