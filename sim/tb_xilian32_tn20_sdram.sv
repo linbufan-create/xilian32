@@ -2,8 +2,10 @@
 // Check BL1/CL2 commands, refresh spacing, byte lanes and actual write addresses.
 // scripts/run_tn20_sdram.ps1 expects TN20 SDRAM SIM PASS.
 module tb_xilian32_tn20_sdram;
+`ifndef XILIAN32_SD_TEST
   logic [7:0] patch_image [0:51];
   logic [7:0] flat_image [0:145];
+`endif
   logic clk, reset, tx, rx, led_n, inject;
   logic sclk, cke, cs_n, ras_n, cas_n, we_n;
   logic [10:0] addr;
@@ -31,7 +33,17 @@ module tb_xilian32_tn20_sdram;
   localparam bit LOADER = 1'b0;
 `endif
   localparam int BIT_CLOCKS = LOADER ? 48 : 704;
+`ifdef XILIAN32_SD_TEST
+  logic sd_clock, sd_cs_n, sd_mosi, sd_miso;
+  localparam int UART_WAIT = 30000000;
+  `include "sd_model.svh"
+`else
+  localparam int UART_WAIT = 500000;
+`endif
   xilian32_tn20_sdram #(.UNIFIED(LOADER)) dut (
+`ifdef XILIAN32_SD_TEST
+    .sd_clk_o(sd_clock), .sd_cs_no(sd_cs_n), .sd_mosi_o(sd_mosi), .sd_miso_i(sd_miso),
+`endif
     .clk_i(clk), .rst_i(reset), .uart_rxd_i(rx), .uart_txd_o(tx), .led_no(led_n),
     .O_sdram_clk(sclk), .O_sdram_cke(cke), .O_sdram_cs_n(cs_n),
     .O_sdram_ras_n(ras_n), .O_sdram_cas_n(cas_n), .O_sdram_wen_n(we_n),
@@ -121,11 +133,11 @@ module tb_xilian32_tn20_sdram;
     int wait_clocks;
     for (int i = 0; i < expected.len(); i++) begin
       wait_clocks = 0;
-      while (tx && wait_clocks < 500000) begin
+      while (tx && wait_clocks < UART_WAIT) begin
         @(negedge clk);
         wait_clocks++;
       end
-      if (wait_clocks >= 500000)
+      if (wait_clocks >= UART_WAIT)
         $fatal(1, "FAIL timeout ip=%h fault=%b", dut.u_system.ip, dut.u_system.fault);
       repeat (BIT_CLOCKS/2) @(negedge clk);
       if (tx) $fatal(1, "FAIL UART start bit");
@@ -174,7 +186,7 @@ module tb_xilian32_tn20_sdram;
   endtask
 
   // Derive the wire CRC bit by bit, independent of the ROM lookup table.
-  task automatic check_c(input string path, expected);
+  task automatic check_c(input string path, expected, input string result = "DONE");
     logic [7:0] image [0:4095];
     logic [15:0] crc;
     int fd, count;
@@ -194,7 +206,7 @@ module tb_xilian32_tn20_sdram;
     send_byte(crc[15:8]);
     check_line("XL32 SEND\r\n");
     for (int i = 0; i < count; i++) send_byte(image[i]);
-    check_line({"XL32 RUN\r\n", expected, "\r\nXL32 DONE\r\nXL32 READY\r\n"});
+    check_line({"XL32 RUN\r\n", expected, "\r\nXL32 ", result, "\r\nXL32 READY\r\n"});
   endtask
 
   initial begin
@@ -208,6 +220,14 @@ module tb_xilian32_tn20_sdram;
       check_line("XL32 READY\r\n");
       send_byte("?");
       check_line("XL32 READY\r\n");
+`ifdef XILIAN32_SD_TEST
+      check_c("sd.bin", {"SD PROBE\r\nSDHC/XC MiB=0x008000\r\n",
+                         "LBA0 CRC OK\r\nLBA1 CRC OK\r\nSD READ PASS"});
+      if (errors != 0 || sd_complete != 1 || !sd_cs_n) $fatal(1, "FAIL SD guest");
+      check_c("sd.bin", "SD PROBE\r\nSDHC/XC MiB=0x008000\r\nSD FAIL A", "FAULT");
+      if (errors != 0 || sd_complete != 2 || !sd_cs_n) $fatal(1, "FAIL SD CRC rejection");
+      $display("TN20 SD READ SIM PASS including CRC fault detection");
+`else
       header(1, 0);
       send_byte(8'hF4);
       check_line("XL32 CRC\r\nXL32 READY\r\n");
@@ -248,6 +268,7 @@ module tb_xilian32_tn20_sdram;
       check_c("hello.bin", "Xilian C sum=0xE8");
       if (errors != 0) $fatal(1, "FAIL C guest, 32-bit loader or legacy recovery");
       $display("TN20 LOADER SIM PASS");
+`endif
       $finish;
     end
     check_line("SHORT\r\nW0\r\nR0\r\nW1\r\nR1\r\nDQM OK\r\n");

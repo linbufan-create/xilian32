@@ -2,7 +2,13 @@
 `ifndef XILIAN32_TN20_LOADER_SV
 `define XILIAN32_TN20_LOADER_SV
 module xilian32_tn20_loader (
-  input  logic        clk_i,
+`ifdef XILIAN32_SD
+  input  logic sd_miso_i,
+  output logic sd_cs_no,
+  output logic sd_mosi_o,
+  output logic sd_clk_o,
+`endif
+  input  logic clk_i,
   input  logic        rst_i,
   input  logic        uart_rxd_i,
   output logic        uart_txd_o,
