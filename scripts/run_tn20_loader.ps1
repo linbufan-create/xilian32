@@ -22,6 +22,10 @@ foreach ($case in 0..7) {
   & nasm -f bin "-DCASE=$case" "$root/examples/tn20/int80.asm" -o "$out/int80_$case.bin"
   if ($LASTEXITCODE) { throw "INT 80h assembly failed for case $case" }
 }
+foreach ($case in 0..9) {
+  & nasm -f bin "-DCASE=$case" "$root/examples/tn20/idt.asm" -o "$out/idt_$case.bin"
+  if ($LASTEXITCODE) { throw "IDT assembly failed for case $case" }
+}
 $rtl = @('-DXILIAN32_LOADER_TEST') + $rtl
 Invoke-Tn20Simulation -Root $root -OutputDir $out -Top 'tb_xilian32_tn20_sdram' -Sources $rtl
 exit 0

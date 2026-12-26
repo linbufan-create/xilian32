@@ -185,6 +185,23 @@ module tb_xilian32_tn20_sdram;
     for (int i = 0; i < 4; i++) send_byte(size[i*8 +: 8]);
   endtask
 
+  // Invalid IDT ranges must fault before issuing a data access. A bad read
+  // that happens to find an invalid descriptor must not pass this test.
+  int idt_case;
+  always @(posedge clk) begin
+    if ((idt_case >= 1) && (idt_case <= 5) && dut.u_system.u_cpu.mem_req_o &&
+        !dut.u_system.u_cpu.ram_fetch_c) begin
+      if (!dut.u_system.u_cpu.mem_we_o &&
+          ((dut.u_system.u_cpu.mem_addr_o >= 23'h7F_FFF9) ||
+           (dut.u_system.u_cpu.mem_addr_o < 23'd8) ||
+           (dut.u_system.u_cpu.mem_addr_o == 23'h01_2B3D)))
+        $fatal(1, "FAIL out-of-range IDT read case %0d", idt_case);
+      if ((idt_case == 5) && dut.u_system.u_cpu.mem_we_o &&
+          (dut.u_system.u_cpu.mem_addr_o == 23'h7F_FFFB))
+        $fatal(1, "FAIL out-of-range SIDT store");
+    end
+  end
+
   // Derive the wire CRC bit by bit, independent of the ROM lookup table.
   task automatic check_c(input string path, expected, input string result = "DONE");
     logic [7:0] image [0:4095];
@@ -211,6 +228,7 @@ module tb_xilian32_tn20_sdram;
 
   initial begin
     errors = 0;
+    idt_case = 0;
     inject = 0;
     reset = 1;
     rx = 1;
@@ -274,6 +292,16 @@ module tb_xilian32_tn20_sdram;
           $fatal(1, "FAIL INT 80h partial stack write case %0d", i);
       end
       if (errors != 0) $fatal(1, "FAIL INT 80h or IRETD");
+      check_c("idt_0.bin", "D");
+      for (int i = 1; i <= 9; ++i) begin
+        idt_case = i;
+        check_c($sformatf("idt_%0d.bin", i), "N", "FAULT");
+        idt_case = 0;
+        if (memory[2097151] !== 32'hCAFE_5678)
+          $fatal(1, "FAIL IDT partial write case %0d", i);
+      end
+      check_c("int80_0.bin", "I");
+      if (errors != 0) $fatal(1, "FAIL programmable IDT or guest recovery");
       $display("TN20 LOADER SIM PASS");
 `endif
       $finish;

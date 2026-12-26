@@ -68,7 +68,8 @@ module xilian32_tn20_system #(
     .ready_i(ready), .valid_i(valid), .line_i(line_data), .err_i(err),
     .io_cs_o(io_cs), .io_we_o(io_we), .io_port_o(io_port), .io_data_o(io_out),
     // Capability byte for software that also runs on legacy bitstreams.
-    .io_data_i((UNIFIED && EXTERNAL_RAM && (io_port == 16'h0099)) ? 8'h80 : io_in),
+    .io_data_i((UNIFIED && EXTERNAL_RAM && (io_port == 16'h0099)) ? 8'h80 :
+               (UNIFIED && EXTERNAL_RAM && (io_port == 16'h009A)) ? 8'h01 : io_in),
     .halted_o(halted), .fault_o(fault), .ip_o(ip), .eax_o(eax)
   );
   if (BASE_ROM) begin : g_base

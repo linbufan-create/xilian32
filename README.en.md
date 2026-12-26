@@ -6,26 +6,39 @@
 
 | Goal | Implementation | Evidence |
 | --- | --- | --- |
-| Enter a 32-bit software interrupt | Compact XL33 INT 80h and IRETD | [Frame and fault checks](examples/tn20/int80.asm) |
+| Enter a 32-bit software interrupt | Compact XL33 LIDT, SIDT, INT and IRETD | [Vector and limit checks](examples/tn20/idt.asm) |
 | Run a bare-metal C program | Tang Nano 20K compact core, unified SDRAM and serial loader | [Board tests and setup](docs/tn20_loader.md) |
 | Read microSD sectors | Optional Tang Nano 20K SPI controller and SDHC/SDXC C driver with CRC16 | [Read-only demo](docs/tn20_sd.md) |
 | Bring up the board | ROM with 8 KiB scratch RAM or a separate 8 MiB SDRAM sweep | [Board guide](docs/tang_nano_20k.md) · [Memory test](docs/tn20_sdram.md) |
 | Study interrupts and address translation | Simulation SoC with PIC, PIT, UART, MMU and TLB | [Pipeline](docs/pipeline.md) · [Verification ledger](docs/verification.md) |
 
-## Software interrupt on the compact core
+## Software interrupts on the compact core
 
-The unified 32-bit SDRAM build reports 0x80 at byte port 0x99. In this profile
-`CD 80` reads the 8-byte interrupt gate at 0x400 (fixed IDT base zero).
-Its low word is the low half of the handler address, followed by selector 8,
-attributes 0x8E00 and the high half of the address. Reserve that entry and
-at least 12 writable stack bytes. At handler entry [ESP], [ESP+4] and [ESP+8]
-contain the next EIP, CS and EFLAGS in 32-bit slots. `CF` (IRETD) restores
-the return address, ESP and CF, PF, AF, ZF, SF and OF. External IRQs stay
-disabled. This same-level gate provides no isolation or general IDT support.
+The unified XL33 SDRAM profile reports 0x80 at byte port 0x99 and programmable
+IDT version 1 at 0x9A. Each guest starts with base zero and limit 0x407.
+Before the first LIDT only [INT 80h](examples/tn20/int80.asm) at 0x400 is enabled.
 
-Use unprefixed encodings. Unsupported vectors, malformed gates, out-of-range
-frames and invalid return targets fault to the serial monitor. Run
-`pwsh -NoProfile -File scripts/run_tn20_loader.ps1` for the pin-level checks.
+Use 32-bit `LIDT m16:32` and `SIDT m16:32` to load and read back the
+six-byte little-endian descriptor (inclusive limit, then linear base).
+`INT imm8` selects any of 256 entries at `base + 8 * vector`. `INT3` uses
+vector 3 and `INTO` takes vector 4 only on overflow. Each gate contains
+four 16-bit fields in order: offset low, selector 8, attributes 0x8E00
+or 0x8F00, offset high. All eight bytes must fit the limit and SDRAM.
+
+At handler entry [ESP], [ESP+4] and [ESP+8] contain the next EIP, CS and
+EFLAGS. `IRETD` restores EIP, ESP and CF, PF, AF, ZF, SF and OF. Use
+unprefixed INT and IRETD. Both gate types operate at the same privilege
+level with external IRQs disabled. Invalid gates, frames and targets
+return to the ROM monitor. There is no automatic exception dispatch.
+
+Run `pwsh -NoProfile -File scripts/run_tn20_loader.ps1` to simulate
+[all vectors, nested entry, relocation and faults](examples/tn20/idt.asm).
+At XL32 READY, use the following to run the positive test on a board.
+A line containing `D` followed by `XL32 DONE` indicates success.
+
+```powershell
+pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -Mode32 -File examples/tn20/idt.asm -WaitForHalt
+```
 
 ## Architecture
 
