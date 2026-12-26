@@ -1,4 +1,4 @@
-**[English](#xianli-32-instruction-pipeline-and-parallel-regression-english) | [中文](#星璃核指令流水线与并行回归-中文)**
+**[English](pipeline.zh.md) | [中文](pipeline.en.md)**
 
 ## 星璃核指令流水线与并行回归 (中文)
 

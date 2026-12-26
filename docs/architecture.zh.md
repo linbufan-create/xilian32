@@ -1,4 +1,4 @@
-**[English](#xilian-32-architecture-blueprint-english) | [中文](#星璃核-xilian-32-架构蓝图-中文)**
+**[English](architecture.zh.md) | [中文](architecture.en.md)**
 
 ## 星璃核 Xilian-32 架构蓝图 (中文)
 

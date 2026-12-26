@@ -1,4 +1,4 @@
-**[English](#xianli-32-milestones-and-acceptance-english) | [中文](#星璃核-xianli-32-里程碑与验收-中文)**
+**[English](milestones.zh.md) | [中文](milestones.en.md)**
 
 ## 星璃核 Xianli-32 里程碑与验收 (中文)
 
