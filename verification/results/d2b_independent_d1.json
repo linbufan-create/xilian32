@@ -1,0 +1,241 @@
+{
+ "summary": {
+  "pass": 30,
+  "fail": 0,
+  "total": 30
+ },
+ "runs": [
+  {
+   "run": 1,
+   "rc": 0,
+   "bytes": 413,
+   "ascii_sha256": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178",
+   "idx_contiguous": true,
+   "rx_cycles_increasing": true,
+   "gap_min": 1920,
+   "gap_max": 1920,
+   "gaps_all_1920": true,
+   "first_rx_cycle": 750374,
+   "last_rx_cycle": 1541414,
+   "frame_error_lines": 0,
+   "retired_trace_lines": 87710,
+   "final": {
+    "complete": "1",
+    "cyc": "1541708",
+    "rx_count": "413",
+    "expected": "413",
+    "frame_err": "0",
+    "halted": "1",
+    "sleeping": "0",
+    "wakeable": "1",
+    "traces": "87710",
+    "kernel": "87694",
+    "resetmode": "16",
+    "other": "0",
+    "exc": "0",
+    "hlt": "1",
+    "iret": "0"
+   },
+   "pin_text_equals_frozen_expected": true,
+   "text_lines": 23,
+   "contains_terminal_banner": true,
+   "contains_checksum_text": true,
+   "log_bytes": 19764274
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "bytes": 413,
+   "ascii_sha256": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178",
+   "idx_contiguous": true,
+   "rx_cycles_increasing": true,
+   "gap_min": 1920,
+   "gap_max": 1920,
+   "gaps_all_1920": true,
+   "first_rx_cycle": 750374,
+   "last_rx_cycle": 1541414,
+   "frame_error_lines": 0,
+   "retired_trace_lines": 87710,
+   "final": {
+    "complete": "1",
+    "cyc": "1541708",
+    "rx_count": "413",
+    "expected": "413",
+    "frame_err": "0",
+    "halted": "1",
+    "sleeping": "0",
+    "wakeable": "1",
+    "traces": "87710",
+    "kernel": "87694",
+    "resetmode": "16",
+    "other": "0",
+    "exc": "0",
+    "hlt": "1",
+    "iret": "0"
+   },
+   "pin_text_equals_frozen_expected": true,
+   "text_lines": 23,
+   "contains_terminal_banner": true,
+   "contains_checksum_text": true,
+   "log_bytes": 19764274
+  }
+ ],
+ "failures": [],
+ "checks": [
+  {
+   "name": "fresh_verilator_build_ok_and_tb_hash",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_pkg.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_dec_pkg.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_alu.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_decoder.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_regfile.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_mem.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_muldiv.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_mmu.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_tlb.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_core.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_bringup_ram.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_uart16550.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_boot_rom.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_pic8259.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_pit8254.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated_rtl_equals_candidate_payload:xianli32_soc.sv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "independent_rebuild_flat_bin_matches_frozen_3140_ac405a9c",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "ELF_alloc_sections_and_names_equal",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "ELF_only_differences_are_three_debug_sections",
+   "pass": true,
+   "detail": "['.debug_info', '.debug_line', '.debug_str']"
+  },
+  {
+   "name": "expected_frozen_413_bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pin_run_1_equals_expected_and_clean_final",
+   "pass": true,
+   "detail": "{'run': 1, 'rc': 0, 'bytes': 413, 'ascii_sha256': '80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178', 'idx_contiguous': True, 'rx_cycles_increasing': True, 'gap_min': 1920, 'gap_max': 1920, 'gaps_all_1920': True, 'first_rx_cycle': 750374, 'last_rx_cycle': 1541414, 'frame_error_lines': 0, 'retired_trace_lines': 87710, 'final': {'complete': '1', 'cyc': '1541708', 'rx_count': '413', 'expected': '413', 'frame_err': '0', 'halted': '1', 'sleeping': '0', 'wakeable': '1', 'traces': '87710', 'kernel': '87694', 'resetmode': '16', 'other': '0', 'exc': '0', 'hlt': '1', 'iret': '0'}, 'pin_text_equals_frozen_expected': True, 'text_lines': 23, 'contains_terminal_banner': True, 'contains_checksum_text': True, 'log_bytes': 19764274}"
+  },
+  {
+   "name": "pin_run_1_23_lines_checksum_banner",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pin_run_1_receiver_stop_sample_gaps_1920",
+   "pass": true,
+   "detail": "(1920, 1920)"
+  },
+  {
+   "name": "pin_run_1_public_retired_trace_present",
+   "pass": true,
+   "detail": "87710"
+  },
+  {
+   "name": "pin_run_2_equals_expected_and_clean_final",
+   "pass": true,
+   "detail": "{'run': 2, 'rc': 0, 'bytes': 413, 'ascii_sha256': '80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178', 'idx_contiguous': True, 'rx_cycles_increasing': True, 'gap_min': 1920, 'gap_max': 1920, 'gaps_all_1920': True, 'first_rx_cycle': 750374, 'last_rx_cycle': 1541414, 'frame_error_lines': 0, 'retired_trace_lines': 87710, 'final': {'complete': '1', 'cyc': '1541708', 'rx_count': '413', 'expected': '413', 'frame_err': '0', 'halted': '1', 'sleeping': '0', 'wakeable': '1', 'traces': '87710', 'kernel': '87694', 'resetmode': '16', 'other': '0', 'exc': '0', 'hlt': '1', 'iret': '0'}, 'pin_text_equals_frozen_expected': True, 'text_lines': 23, 'contains_terminal_banner': True, 'contains_checksum_text': True, 'log_bytes': 19764274}"
+  },
+  {
+   "name": "pin_run_2_23_lines_checksum_banner",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pin_run_2_receiver_stop_sample_gaps_1920",
+   "pass": true,
+   "detail": "(1920, 1920)"
+  },
+  {
+   "name": "pin_run_2_public_retired_trace_present",
+   "pass": true,
+   "detail": "87710"
+  },
+  {
+   "name": "two_pin_runs_identical_canonical_events",
+   "pass": true,
+   "detail": "d641dafa9cc17f592a970f145f72b822a4882a0f92795e748747a6c215791ed9"
+  }
+ ],
+ "notes": [
+  "ELF hashes differ because verifier rebuilt in a distinct temporary path; only three non-allocated DWARF sections differ. The reproducible identity is the 3140-byte flat bin plus allocated ELF sections, not whole-ELF hash.",
+  "Both simulations use only the 16 candidate RTL sources copied into verifier isolated/rtl and the verifier's prior top-level TB; no candidate script or candidate bench was executed.",
+  "RX timestamps are independent receiver stop-sample cycles on the top-level uart_txd_o pin, not a claim about every raw TX edge; see v3.16 timing audit for first-frame boundary."
+ ]
+}

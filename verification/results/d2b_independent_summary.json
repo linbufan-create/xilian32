@@ -1,0 +1,1500 @@
+{
+ "kind": "verifier-produced-d2b-independent-review",
+ "verdict": "PASS for isolated candidate static integrity plus fresh D1 rebuild/pin verification and reuse of prior signed S4a5 on byte-identical RTL; not root acceptance or promotion",
+ "static": {
+  "candidate_file_count": 332,
+  "candidate_dir_count": 32,
+  "symlinks": [],
+  "readwrite_mode_entries": [
+   "D2B_CANDIDATE_REPORT.md",
+   "D2B_VALIDATION/authoring/audit_payload.py",
+   "D2B_VALIDATION/authoring/compare_elf.py",
+   "D2B_VALIDATION/authoring/finalize_candidate.py",
+   "D2B_VALIDATION/authoring/inventory.py",
+   "D2B_VALIDATION/authoring/invoke_logged.py",
+   "D2B_VALIDATION/authoring/prepare_candidate.py",
+   "D2B_VALIDATION/authoring/runtime_deps.py",
+   "D2B_VALIDATION/authoring/snapshot_audit.py",
+   "D2B_VALIDATION/authoring/stage_d1_example.py",
+   "D2B_VALIDATION/authoring/summarize_validation.py",
+   "D2B_VALIDATION/inventory/canonical_copy_manifest.json",
+   "D2B_VALIDATION/inventory/d1_frozen_copy_manifest.json",
+   "D2B_VALIDATION/inventory/inventory_console.txt",
+   "D2B_VALIDATION/inventory/main_inventory.json",
+   "D2B_VALIDATION/inventory/portability_patches.json",
+   "D2B_VALIDATION/inventory/runtime_deps.txt",
+   "D2B_VALIDATION/inventory/snapshot_audit.txt",
+   "D2B_VALIDATION/inventory/snapshot_inventory.json",
+   "D2B_VALIDATION/logs/candidate_lint.stdout.log",
+   "D2B_VALIDATION/logs/candidate_s4a5_directed.stdout.log",
+   "D2B_VALIDATION/logs/candidate_script_logs/s4a3_ring3_run.log",
+   "D2B_VALIDATION/logs/candidate_script_logs/s4a4_if0_directed.log",
+   "D2B_VALIDATION/logs/candidate_script_logs/s4a5_callret_directed.log",
+   "D2B_VALIDATION/logs/cleanup_record.json",
+   "D2B_VALIDATION/logs/elf_compare/demo.elf.readelf_sections.txt",
+   "D2B_VALIDATION/logs/elf_compare/elf_compare.json",
+   "D2B_VALIDATION/logs/full_regression.stdout.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/lint.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_batch1_selftest.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_core_smoke.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_ext_irq_test.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_far_flags_test.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_m2_selftest.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_moffs_selftest.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_muldiv_test.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_protected_smoke.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_smoke.log",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/run_uart_test.log",
+   "D2B_VALIDATION/logs/regression/regress_lint.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch1_regression.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch1_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch2_lint.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch2_neg.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch2_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch3_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch4a_neg_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch4a_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch4b_s1_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_batch4b_s2_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_bringup_ram_atomic_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_cmp8_atomic_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_core_smoke.log",
+   "D2B_VALIDATION/logs/regression/regress_run_ext_irq_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_far_flags_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_hotfix1_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_m2_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_moffs_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_muldiv_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_pic8259_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_pit8254_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_protected_smoke.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s2v2_cpu_directed.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s2v2_mmu_directed.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s3a1_cpu_directed.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s3a1_mmu_directed.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s3a1_s2_tlb_adapt.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s3a1_s2v2_cpu_compat.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s3a1_tlb_unit.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s4a3_ring3_preempt.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s4a4_if0_enable.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s4a5_callret.log",
+   "D2B_VALIDATION/logs/regression/regress_run_s4a_selftest.log",
+   "D2B_VALIDATION/logs/regression/regress_run_smoke.log",
+   "D2B_VALIDATION/logs/regression/regress_run_soc_irq_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_soc_smoke.log",
+   "D2B_VALIDATION/logs/regression/regress_run_soc_uart_bootrom_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_soc_uart_test.log",
+   "D2B_VALIDATION/logs/regression/regress_run_uart_test.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s1/basic.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s1/enter.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s1/faults.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s2/build_s2.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s2/s2_main.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/build_s2_tlb_adapt.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/s2_tlb_adapt_run.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/s3a1_cpu_directed_s3a1.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/s3a1_cpu_verilator_build.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/s3a1_mmu_build.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/s3a1_mmu_directed.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/s3a1_s2v2_cpu_compat_s3a1.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/s3a1_s2v2_cpu_compat_verilator_build.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/tlb_unit.log",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1/tlb_unit_build.log",
+   "D2B_VALIDATION/logs/regression_manifest.json",
+   "D2B_VALIDATION/path_portability_audit.json",
+   "D2B_VALIDATION/regression_summary.json",
+   "D2B_VALIDATION/release_payload.json",
+   "D2B_VALIDATION/release_payload.sha256",
+   "D2B_VALIDATION/rtl_integrity.json",
+   "D2B_VALIDATION/runs/d1_c_demo/guest/demo.bin",
+   "D2B_VALIDATION/runs/d1_c_demo/guest/demo.elf",
+   "D2B_VALIDATION/runs/d1_c_demo/guest/demo.image.hex",
+   "D2B_VALIDATION/runs/d1_c_demo/guest/obj/boot.o",
+   "D2B_VALIDATION/runs/d1_c_demo/guest/obj/demo.o",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/build_guest.json",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/build_sim.json",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/compile_boot.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/compile_c.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/link.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/objcopy.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/run_demo.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/run_demo_summary.json",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/sim_run1.stdout.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/sim_run2.stdout.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/summary_run1.txt",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/summary_run2.txt",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/trace_run1.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/trace_run2.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/uart_run1.bin",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/uart_run1.txt",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/uart_run2.bin",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/uart_run2.txt",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/verify_run1.json",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/verify_run2.json",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/verilator_build.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/zig_cc_version.log",
+   "D2B_VALIDATION/runs/d1_c_demo/logs/zig_version.log",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/verilated.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/verilated.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/verilated_dpi.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/verilated_dpi.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/verilated_threads.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/verilated_threads.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/verilated_timing.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/verilated_timing.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo.h",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo.mk",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root.h",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__0.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__0.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__0.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__0__Slow.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__0__Slow.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__0__Slow.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__1.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__1.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__1.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__2.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__2.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__2.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__Slow.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__Slow.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo___024root__Slow.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__ALL.a",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__ConstPool__0__Slow.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__ConstPool__0__Slow.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__ConstPool__0__Slow.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__Dpi.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__Dpi.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__Dpi.h",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__Dpi.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__main.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__main.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__main.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__pch.h",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__pch.h.fast.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__pch.h.fast.gch",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__pch.h.slow.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__pch.h.slow.gch",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__Syms.h",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__Syms__Slow.cpp",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__Syms__Slow.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__Syms__Slow.o",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__ver.d",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo__verFiles.dat",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/Vtb_xianli32_d1_c_demo_classes.mk",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1/xianli32_d1_c_demo.exe",
+   "D2B_VALIDATION/static_audit_summary.json",
+   "examples/d1_c_demo/bin/demo.bin",
+   "examples/d1_c_demo/bin/demo.elf",
+   "examples/d1_c_demo/expected/demo_uart.expected.txt",
+   "examples/d1_c_demo/README.md",
+   "examples/d1_c_demo/scripts/_common.py",
+   "examples/d1_c_demo/scripts/build_guest.py",
+   "examples/d1_c_demo/scripts/build_sim.py",
+   "examples/d1_c_demo/scripts/run_demo.py",
+   "examples/d1_c_demo/scripts/run_sim.py",
+   "examples/d1_c_demo/scripts/verify_uart.py",
+   "examples/d1_c_demo/sim/tb_xianli32_d1_c_demo.sv",
+   "examples/d1_c_demo/src/boot.S",
+   "examples/d1_c_demo/src/demo.c",
+   "examples/d1_c_demo/src/link.ld",
+   "hotfix1_snapshot/hotfix_width_selftest.asm",
+   "hotfix1_snapshot/tb_xianli32_hotfix.sv",
+   "rtl/SHA256SUMS.txt",
+   "rtl/xianli32_alu.sv",
+   "rtl/xianli32_boot_rom.sv",
+   "rtl/xianli32_bringup_ram.sv",
+   "rtl/xianli32_core.sv",
+   "rtl/xianli32_dec_pkg.sv",
+   "rtl/xianli32_decoder.sv",
+   "rtl/xianli32_mem.sv",
+   "rtl/xianli32_mmu.sv",
+   "rtl/xianli32_muldiv.sv",
+   "rtl/xianli32_pic8259.sv",
+   "rtl/xianli32_pit8254.sv",
+   "rtl/xianli32_pkg.sv",
+   "rtl/xianli32_regfile.sv",
+   "rtl/xianli32_soc.sv",
+   "rtl/xianli32_tlb.sv",
+   "rtl/xianli32_uart16550.sv",
+   "scripts/_env_tools.ps1",
+   "scripts/lint.ps1",
+   "scripts/run_batch1_regression.ps1",
+   "scripts/run_batch1_selftest.ps1",
+   "scripts/run_batch2_lint.ps1",
+   "scripts/run_batch2_neg.ps1",
+   "scripts/run_batch2_selftest.ps1",
+   "scripts/run_batch3_selftest.ps1",
+   "scripts/run_batch4a_neg_selftest.ps1",
+   "scripts/run_batch4a_selftest.ps1",
+   "scripts/run_batch4b_s1_selftest.ps1",
+   "scripts/run_batch4b_s2_selftest.ps1",
+   "scripts/run_bringup_ram_atomic_test.ps1",
+   "scripts/run_cmp8_atomic_test.ps1",
+   "scripts/run_core_smoke.ps1",
+   "scripts/run_ext_irq_test.ps1",
+   "scripts/run_far_flags_test.ps1",
+   "scripts/run_hotfix1_test.ps1",
+   "scripts/run_m2_selftest.ps1",
+   "scripts/run_moffs_selftest.ps1",
+   "scripts/run_muldiv_test.ps1",
+   "scripts/run_pic8259_test.ps1",
+   "scripts/run_pit8254_test.ps1",
+   "scripts/run_protected_smoke.ps1",
+   "scripts/run_regression.ps1",
+   "scripts/run_s2v2_cpu_directed.ps1",
+   "scripts/run_s2v2_mmu_directed.ps1",
+   "scripts/run_s3a1_cpu_directed.ps1",
+   "scripts/run_s3a1_mmu_directed.ps1",
+   "scripts/run_s3a1_s2_tlb_adapt.ps1",
+   "scripts/run_s3a1_s2v2_cpu_compat.ps1",
+   "scripts/run_s3a1_tlb_unit.ps1",
+   "scripts/run_s4a3_ring3_preempt.ps1",
+   "scripts/run_s4a4_if0_enable.ps1",
+   "scripts/run_s4a5_callret.ps1",
+   "scripts/run_s4a_selftest.ps1",
+   "scripts/run_smoke.ps1",
+   "scripts/run_soc_irq_test.ps1",
+   "scripts/run_soc_smoke.ps1",
+   "scripts/run_soc_uart_bootrom_test.ps1",
+   "scripts/run_soc_uart_test.ps1",
+   "scripts/run_uart_test.ps1",
+   "sim/s4a4_symbols.svh",
+   "sim/s4a5_symbols.svh",
+   "sim/tb_xianli32_batch1.sv",
+   "sim/tb_xianli32_batch2_neg.sv",
+   "sim/tb_xianli32_batch2_selftest.sv",
+   "sim/tb_xianli32_batch3.sv",
+   "sim/tb_xianli32_batch4a.sv",
+   "sim/tb_xianli32_batch4a_neg.sv",
+   "sim/tb_xianli32_batch4b_s1.sv",
+   "sim/tb_xianli32_batch4b_s2.sv",
+   "sim/tb_xianli32_bringup_ram_atomic.sv",
+   "sim/tb_xianli32_cmp8_atomic.sv",
+   "sim/tb_xianli32_core.sv",
+   "sim/tb_xianli32_ext_irq.sv",
+   "sim/tb_xianli32_far_flags.sv",
+   "sim/tb_xianli32_m2_selftest.sv",
+   "sim/tb_xianli32_mmu_s2v2.sv",
+   "sim/tb_xianli32_moffs.sv",
+   "sim/tb_xianli32_muldiv.sv",
+   "sim/tb_xianli32_pic8259.sv",
+   "sim/tb_xianli32_pit8254.sv",
+   "sim/tb_xianli32_protected.sv",
+   "sim/tb_xianli32_s2v2_cpu.sv",
+   "sim/tb_xianli32_s3a1_cpu.sv",
+   "sim/tb_xianli32_s3a1_mmu.sv",
+   "sim/tb_xianli32_s3a1_s2_tlb_adapt.sv",
+   "sim/tb_xianli32_s3a1_s2v2_cpu_compat.sv",
+   "sim/tb_xianli32_s4a.sv",
+   "sim/tb_xianli32_s4a2_priv.sv",
+   "sim/tb_xianli32_s4a2_wake.sv",
+   "sim/tb_xianli32_s4a3_ring3_preempt.sv",
+   "sim/tb_xianli32_s4a4_if0_enable.sv",
+   "sim/tb_xianli32_s4a5_callret.sv",
+   "sim/tb_xianli32_smoke.sv",
+   "sim/tb_xianli32_soc_bootrom.sv",
+   "sim/tb_xianli32_soc_irq.sv",
+   "sim/tb_xianli32_soc_smoke.sv",
+   "sim/tb_xianli32_soc_uart.sv",
+   "sim/tb_xianli32_tlb.sv",
+   "sim/tb_xianli32_uart16550.sv",
+   "sim/tests/batch1_selftest.asm",
+   "sim/tests/batch2_neg.asm",
+   "sim/tests/batch2_selftest.asm",
+   "sim/tests/batch3_rm.asm",
+   "sim/tests/batch3_selftest.asm",
+   "sim/tests/batch4a_neg_gate.asm",
+   "sim/tests/batch4a_neg_iret_outer.asm",
+   "sim/tests/batch4a_neg_tss.asm",
+   "sim/tests/batch4a_ring3.asm",
+   "sim/tests/batch4a_tss.asm",
+   "sim/tests/batch4b_s1_basic.asm",
+   "sim/tests/batch4b_s1_common.inc",
+   "sim/tests/batch4b_s1_enter.asm",
+   "sim/tests/batch4b_s1_faults.asm",
+   "sim/tests/batch4b_s2_common.inc",
+   "sim/tests/batch4b_s2_main.asm",
+   "sim/tests/batch4b_s2_main_tlb.asm",
+   "sim/tests/cmp8_atomic.asm",
+   "sim/tests/ext_irq_smoke.asm",
+   "sim/tests/far_flags_smoke.asm",
+   "sim/tests/m2_selftest.asm",
+   "sim/tests/moffs_selftest.asm",
+   "sim/tests/protected_smoke.asm",
+   "sim/tests/s2v2_cpu_main.asm",
+   "sim/tests/s3a1_cpu_main.asm",
+   "sim/tests/s4a2_priv.asm",
+   "sim/tests/s4a2_wake_soc.asm",
+   "sim/tests/s4a3_ring3_preempt.asm",
+   "sim/tests/s4a4_if0_enable.asm",
+   "sim/tests/s4a5_callret.asm",
+   "sim/tests/s4a_smoke.asm",
+   "sim/tests/soc_irq_selftest.asm",
+   "sim/tests/soc_uart_hello.asm",
+   "tools_s4a4/build_image.py",
+   "tools_s4a5/build_image.py",
+   "D2B_VALIDATION",
+   "D2B_VALIDATION/authoring",
+   "D2B_VALIDATION/inventory",
+   "D2B_VALIDATION/logs",
+   "D2B_VALIDATION/logs/candidate_script_logs",
+   "D2B_VALIDATION/logs/elf_compare",
+   "D2B_VALIDATION/logs/regression",
+   "D2B_VALIDATION/logs/regression/nested_batch1_verify_logs",
+   "D2B_VALIDATION/logs/regression/root_generated_logs",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s1",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s2",
+   "D2B_VALIDATION/logs/regression/root_generated_logs/logs_s3a1",
+   "D2B_VALIDATION/runs",
+   "D2B_VALIDATION/runs/d1_c_demo",
+   "D2B_VALIDATION/runs/d1_c_demo/guest",
+   "D2B_VALIDATION/runs/d1_c_demo/guest/obj",
+   "D2B_VALIDATION/runs/d1_c_demo/logs",
+   "D2B_VALIDATION/runs/d1_c_demo/obj_d1",
+   "examples",
+   "examples/d1_c_demo",
+   "examples/d1_c_demo/bin",
+   "examples/d1_c_demo/expected",
+   "examples/d1_c_demo/scripts",
+   "examples/d1_c_demo/sim",
+   "examples/d1_c_demo/src",
+   "hotfix1_snapshot",
+   "rtl",
+   "scripts",
+   "sim",
+   "sim/tests",
+   "tools_s4a4",
+   "tools_s4a5"
+  ],
+  "manifest_sha256": "368ccf4069f270d7197c76ea075ac5892202a0f2f7d3784df4e9008354e49966",
+  "manifest_lines": 151,
+  "payload_count": 151,
+  "payload_bytes": 2064144,
+  "payload_all_hashes_match": true,
+  "canonical_count": 136,
+  "canonical_same": 133,
+  "canonical_changed": [
+   "scripts/run_s4a3_ring3_preempt.ps1",
+   "scripts/run_s4a4_if0_enable.ps1",
+   "scripts/run_s4a5_callret.ps1"
+  ],
+  "snapshot_file_count": 254,
+  "snapshot_not_in_payload_count": 118,
+  "payload_text_scanned": 149,
+  "binary_payload": [
+   "examples/d1_c_demo/bin/demo.bin",
+   "examples/d1_c_demo/bin/demo.elf"
+  ],
+  "payload_suspicious_names": [],
+  "extras_total": 181,
+  "extras_outside_validation": [],
+  "readonly_note": "NTFS mode bits report write bits; candidate was treated as a read-only policy snapshot and verifier wrote nothing there."
+ },
+ "drive_path_hits": [
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 3,
+   "hit": "C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced",
+   "text": "候选根: `C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 4,
+   "hit": "C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s4a5_callret_4a977ced3acb",
+   "text": "唯一 canonical 基线: `C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s4a5_callret_4a977ced3acb`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 201,
+   "hit": "C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced\\scripts\\run_regression.ps1",
+   "text": "pwsh -NoProfile -File C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced\\scripts\\run_regression.ps1"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 258,
+   "hit": "C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced",
+   "text": "$cand = 'C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced'"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 259,
+   "hit": "C:\\Users\\linbufan\\AppData\\Local\\Programs\\zig\\zig-x86_64-windows-0.17.1\\zig.exe",
+   "text": "$zig  = 'C:\\Users\\linbufan\\AppData\\Local\\Programs\\zig\\zig-x86_64-windows-0.17.1\\zig.exe'"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 260,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$ver  = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 261,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$vroot = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 49,
+   "hit": "C:\\Users\\linbufan\\AppData\\Local\\Programs\\zig\\zig-x86_64-windows-0.17.1\\zig.exe",
+   "text": "`--zig C:\\Users\\linbufan\\AppData\\Local\\Programs\\zig\\zig-x86_64-windows-0.17.1\\zig.exe`,"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 50,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "`--verilator C:\\msys64\\ucrt64\\bin\\verilator_bin.exe`, and"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 51,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "`--verilator-root C:\\msys64\\ucrt64\\share\\verilator` are the host tool locations"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 87,
+   "hit": "C:\\path\\to\\zig.exe",
+   "text": "--zig C:\\path\\to\\zig.exe `"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 88,
+   "hit": "C:\\path\\to\\verilator_bin.exe",
+   "text": "--verilator C:\\path\\to\\verilator_bin.exe `"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 89,
+   "hit": "C:\\path\\to\\verilator\\share\\verilator",
+   "text": "--verilator-root C:\\path\\to\\verilator\\share\\verilator"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 95,
+   "hit": "C:\\path\\to\\zig.exe",
+   "text": "python scripts\\build_guest.py --work build_validation --zig C:\\path\\to\\zig.exe"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 96,
+   "hit": "C:\\path\\to\\verilator_bin.exe",
+   "text": "python scripts\\build_sim.py --work build_validation --jobs 2 --verilator C:\\path\\to\\verilator_bin.exe --verilator-root C:\\path\\to\\verilator\\share\\verilator"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 96,
+   "hit": "C:\\path\\to\\verilator\\share\\verilator",
+   "text": "python scripts\\build_sim.py --work build_validation --jobs 2 --verilator C:\\path\\to\\verilator_bin.exe --verilator-root C:\\path\\to\\verilator\\share\\verilator"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 13,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe',"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 14,
+   "hit": "C:\\msys64\\mingw64\\bin\\verilator_bin.exe",
+   "text": "'C:\\msys64\\mingw64\\bin\\verilator_bin.exe',"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 15,
+   "hit": "C:\\msys64\\usr\\bin\\verilator_bin.exe",
+   "text": "'C:\\msys64\\usr\\bin\\verilator_bin.exe',"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 27,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "foreach ($p in @('C:\\msys64\\ucrt64\\share\\verilator', 'C:\\msys64\\mingw64\\share\\verilator')) {"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 27,
+   "hit": "C:\\msys64\\mingw64\\share\\verilator",
+   "text": "foreach ($p in @('C:\\msys64\\ucrt64\\share\\verilator', 'C:\\msys64\\mingw64\\share\\verilator')) {"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 38,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "'C:\\Strawberry\\c\\bin\\nasm.exe',"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 39,
+   "hit": "C:\\msys64\\ucrt64\\bin\\nasm.exe",
+   "text": "'C:\\msys64\\ucrt64\\bin\\nasm.exe',"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 40,
+   "hit": "C:\\msys64\\mingw64\\bin\\nasm.exe",
+   "text": "'C:\\msys64\\mingw64\\bin\\nasm.exe',"
+  },
+  {
+   "path": "scripts/_env_tools.ps1",
+   "line": 41,
+   "hit": "C:\\Program",
+   "text": "'C:\\Program Files\\NASM\\nasm.exe')) {"
+  },
+  {
+   "path": "scripts/lint.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/lint.ps1",
+   "line": 7,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch1_selftest.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch1_selftest.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch1_selftest.ps1",
+   "line": 12,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_batch2_lint.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch2_lint.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch2_neg.ps1",
+   "line": 8,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch2_neg.ps1",
+   "line": 9,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch2_neg.ps1",
+   "line": 16,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_batch2_selftest.ps1",
+   "line": 7,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch2_selftest.ps1",
+   "line": 8,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch2_selftest.ps1",
+   "line": 15,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_batch3_selftest.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch3_selftest.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch3_selftest.ps1",
+   "line": 12,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_batch4a_neg_selftest.ps1",
+   "line": 19,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch4a_neg_selftest.ps1",
+   "line": 20,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch4a_neg_selftest.ps1",
+   "line": 26,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_batch4a_selftest.ps1",
+   "line": 11,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch4a_selftest.ps1",
+   "line": 12,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch4a_selftest.ps1",
+   "line": 18,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_batch4b_s1_selftest.ps1",
+   "line": 12,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch4b_s1_selftest.ps1",
+   "line": 13,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch4b_s1_selftest.ps1",
+   "line": 21,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_batch4b_s2_selftest.ps1",
+   "line": 11,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_batch4b_s2_selftest.ps1",
+   "line": 12,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_batch4b_s2_selftest.ps1",
+   "line": 20,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_bringup_ram_atomic_test.ps1",
+   "line": 7,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_bringup_ram_atomic_test.ps1",
+   "line": 8,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_cmp8_atomic_test.ps1",
+   "line": 9,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_cmp8_atomic_test.ps1",
+   "line": 10,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_cmp8_atomic_test.ps1",
+   "line": 16,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_core_smoke.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_core_smoke.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_ext_irq_test.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_ext_irq_test.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_ext_irq_test.ps1",
+   "line": 13,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_far_flags_test.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_far_flags_test.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_far_flags_test.ps1",
+   "line": 13,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_hotfix1_test.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_hotfix1_test.ps1",
+   "line": 7,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_hotfix1_test.ps1",
+   "line": 15,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_m2_selftest.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_m2_selftest.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_m2_selftest.ps1",
+   "line": 12,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_moffs_selftest.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_moffs_selftest.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_moffs_selftest.ps1",
+   "line": 12,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_muldiv_test.ps1",
+   "line": 7,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_muldiv_test.ps1",
+   "line": 8,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_muldiv_test.ps1",
+   "line": 19,
+   "hit": "C:\\msys64\\ucrt64\\bin\\python3.exe",
+   "text": "Copy-Item 'C:\\msys64\\ucrt64\\bin\\python3.exe' (Join-Path $shim 'python3.exe') -Force"
+  },
+  {
+   "path": "scripts/run_pic8259_test.ps1",
+   "line": 8,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_pic8259_test.ps1",
+   "line": 9,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_pic8259_test.ps1",
+   "line": 19,
+   "hit": "C:\\msys64\\ucrt64\\bin\\python3.exe",
+   "text": "Copy-Item 'C:\\msys64\\ucrt64\\bin\\python3.exe' (Join-Path $shim 'python3.exe') -Force"
+  },
+  {
+   "path": "scripts/run_pit8254_test.ps1",
+   "line": 8,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_pit8254_test.ps1",
+   "line": 9,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_pit8254_test.ps1",
+   "line": 20,
+   "hit": "C:\\msys64\\ucrt64\\bin\\python3.exe",
+   "text": "Copy-Item 'C:\\msys64\\ucrt64\\bin\\python3.exe' (Join-Path $shim 'python3.exe') -Force"
+  },
+  {
+   "path": "scripts/run_protected_smoke.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_protected_smoke.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_protected_smoke.ps1",
+   "line": 12,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_s2v2_cpu_directed.ps1",
+   "line": 11,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_s2v2_cpu_directed.ps1",
+   "line": 12,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_s2v2_cpu_directed.ps1",
+   "line": 13,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "$nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe'"
+  },
+  {
+   "path": "scripts/run_s3a1_cpu_directed.ps1",
+   "line": 12,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "$nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe'"
+  },
+  {
+   "path": "scripts/run_s3a1_s2_tlb_adapt.ps1",
+   "line": 16,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_s3a1_s2_tlb_adapt.ps1",
+   "line": 17,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_s3a1_s2_tlb_adapt.ps1",
+   "line": 24,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_s3a1_s2v2_cpu_compat.ps1",
+   "line": 12,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "$nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe'"
+  },
+  {
+   "path": "scripts/run_s4a3_ring3_preempt.ps1",
+   "line": 11,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_s4a3_ring3_preempt.ps1",
+   "line": 12,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_s4a3_ring3_preempt.ps1",
+   "line": 20,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "$nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe'"
+  },
+  {
+   "path": "scripts/run_s4a4_if0_enable.ps1",
+   "line": 9,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_s4a4_if0_enable.ps1",
+   "line": 10,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_s4a5_callret.ps1",
+   "line": 10,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_s4a5_callret.ps1",
+   "line": 11,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_s4a_selftest.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_s4a_selftest.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_s4a_selftest.ps1",
+   "line": 13,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_smoke.ps1",
+   "line": 4,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_smoke.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;",
+   "text": "$env:PATH = 'C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;' + $env:PATH"
+  },
+  {
+   "path": "scripts/run_smoke.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_soc_irq_test.ps1",
+   "line": 11,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_soc_irq_test.ps1",
+   "line": 12,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_soc_irq_test.ps1",
+   "line": 21,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_soc_smoke.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_soc_smoke.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_soc_uart_bootrom_test.ps1",
+   "line": 15,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_soc_uart_bootrom_test.ps1",
+   "line": 16,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_soc_uart_bootrom_test.ps1",
+   "line": 24,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_soc_uart_test.ps1",
+   "line": 10,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_soc_uart_test.ps1",
+   "line": 11,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "scripts/run_soc_uart_test.ps1",
+   "line": 20,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "if (-not $nasm) { $nasm = 'C:\\Strawberry\\c\\bin\\nasm.exe' }"
+  },
+  {
+   "path": "scripts/run_uart_test.ps1",
+   "line": 5,
+   "hit": "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+   "text": "$verilator = 'C:\\msys64\\ucrt64\\bin\\verilator_bin.exe'"
+  },
+  {
+   "path": "scripts/run_uart_test.ps1",
+   "line": 6,
+   "hit": "C:\\msys64\\ucrt64\\share\\verilator",
+   "text": "$env:VERILATOR_ROOT = 'C:\\msys64\\ucrt64\\share\\verilator'"
+  },
+  {
+   "path": "tools_s4a4/build_image.py",
+   "line": 15,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "NASM = r\"C:\\Strawberry\\c\\bin\\nasm.exe\""
+  },
+  {
+   "path": "tools_s4a5/build_image.py",
+   "line": 15,
+   "hit": "C:\\Strawberry\\c\\bin\\nasm.exe",
+   "text": "NASM = r\"C:\\Strawberry\\c\\bin\\nasm.exe\""
+  }
+ ],
+ "old_marker_hits": [
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 3,
+   "text": "候选根: `C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 4,
+   "text": "唯一 canonical 基线: `C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s4a5_callret_4a977ced3acb`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 11,
+   "text": "以下为加入本报告前的发布载荷（排除 `D2B_VALIDATION/` 证据区和一切生成物）："
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 25,
+   "text": "`D2B_VALIDATION/`，不属于发布载荷。最终逐文件 SHA-256 清单位于："
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 27,
+   "text": "- `D2B_VALIDATION/release_payload.sha256`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 28,
+   "text": "- `D2B_VALIDATION/release_payload.json`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 29,
+   "text": "- `D2B_VALIDATION/static_audit_summary.json`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 30,
+   "text": "- `D2B_VALIDATION/rtl_integrity.json`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 31,
+   "text": "- `D2B_VALIDATION/path_portability_audit.json`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 32,
+   "text": "- `D2B_VALIDATION/inventory/canonical_copy_manifest.json`（每个 canonical 文件的快照哈希）"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 33,
+   "text": "- `D2B_VALIDATION/inventory/d1_frozen_copy_manifest.json`（每个冻结 D1 文件的原证据路径/哈希）"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 38,
+   "text": "为目录可搬移性做了非语义修改（完整 unified diff 在 `D2B_VALIDATION/inventory/portability_patches.json`）："
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 57,
+   "text": "- 全部 17 条见 `D2B_VALIDATION/rtl_integrity.json`；完整载荷哈希见 `release_payload.sha256`。"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 72,
+   "text": "原始回归日志先保存到 `D2B_VALIDATION/logs/regression/`。清理记录 `D2B_VALIDATION/logs/cleanup_record.json`。"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 115,
+   "text": "- Zig 用 `--zig PATH` 或 `ZIG`/`D1_ZIG`/PATH；Verilator 用 `--verilator`/`VERILATOR_BIN`，安装根用 `--verilator-root`/`VERILATOR_ROOT`；不写死工作区路径，不依赖旧 `build/c190_demo_c_smoke_cloud`。"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 124,
+   "text": "全部验证只写候选根的 `D2B_VALIDATION/` 或候选内随后清理的生成目录；没有写主树或只读快照。"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 128,
+   "text": "`D2B_VALIDATION/authoring/audit_payload.py` 在 S4a5、回归前后多次运行：候选 17 文件全等快照，"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 135,
+   "text": "原始输出 `D2B_VALIDATION/logs/candidate_lint.stdout.log`（3500 B，sha256"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 140,
+   "text": "`D2B_VALIDATION/logs/candidate_s4a5_directed.stdout.log`（82833 B，sha256"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 142,
+   "text": "候选脚本自写的原始定向日志保存在 `D2B_VALIDATION/logs/candidate_script_logs/s4a5_callret_directed.log`。"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 148,
+   "text": "在候选根外置工作区 `D2B_VALIDATION/runs/d1_c_demo`，使用候选 `examples/d1_c_demo` 脚本、候选"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 150,
+   "text": "原始日志摘要：`D2B_VALIDATION/runs/d1_c_demo/logs/run_demo_summary.json`、`run_demo.log`、"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 160,
+   "text": "`f4c76179...887173` 不同。`D2B_VALIDATION/logs/elf_compare/elf_compare.json` 与"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 183,
+   "text": "原始引脚字节：`D2B_VALIDATION/runs/d1_c_demo/logs/uart_run1.bin`、`uart_run2.bin`（均 413 B）；"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 201,
+   "text": "pwsh -NoProfile -File C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced\\scripts\\run_regression.ps1"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 205,
+   "text": "外层 exit 1 是已知两红的预期结果。机器可读逐项结果：`D2B_VALIDATION/regression_summary.json`；"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 206,
+   "text": "原始 stdout：`D2B_VALIDATION/logs/full_regression.stdout.log`（24364 B，sha256"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 208,
+   "text": "40 份原始 `build/regress_<name>.log` 已逐字节保存到 `D2B_VALIDATION/logs/regression/`，清单/哈希见"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 209,
+   "text": "`D2B_VALIDATION/logs/regression_manifest.json`。`run_batch1_regression.ps1` 另产出的 11 份嵌套日志保存在"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 210,
+   "text": "`D2B_VALIDATION/logs/regression/nested_batch1_verify_logs/`（其摘要 `REGRESSION_SUMMARY failed=0 total=11`、"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 212,
+   "text": "`D2B_VALIDATION/logs/regression/root_generated_logs/`。"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 230,
+   "text": "`D2B_VALIDATION/logs/regression/regress_run_batch4b_s2_selftest.log`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 234,
+   "text": "`D2B_VALIDATION/logs/regression/regress_run_s2v2_cpu_directed.log`"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 258,
+   "text": "$cand = 'C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced'"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 259,
+   "text": "$zig  = 'C:\\Users\\linbufan\\AppData\\Local\\Programs\\zig\\zig-x86_64-windows-0.17.1\\zig.exe'"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 263,
+   "text": "# 可选: 重新核验候选哈希/路径审计（只写 D2B_VALIDATION 证据）"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 264,
+   "text": "python -B \"$cand\\D2B_VALIDATION\\authoring\\audit_payload.py\""
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 271,
+   "text": "python -B \"$cand\\examples\\d1_c_demo\\scripts\\run_demo.py\" --work \"$cand\\D2B_VALIDATION\\runs\\d1_c_demo_repro\" --runs 2 --jobs 2 --zig $zig --verilator $ver --verilator-root $vroot"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 272,
+   "text": "# 或直接复用已保留证据: 从 D2B_VALIDATION/runs/d1_c_demo/logs 读取 verify_run1.json / verify_run2.json"
+  },
+  {
+   "path": "D2B_CANDIDATE_REPORT.md",
+   "line": 289,
+   "text": "- **回归日志体量**：候选只保留必要源码/fixture 与脚本；完整实跑日志、D1 轨迹留在 `D2B_VALIDATION/`（约 0.3 GB 量级），不属于发布载荷。"
+  },
+  {
+   "path": "examples/d1_c_demo/README.md",
+   "line": 49,
+   "text": "`--zig C:\\Users\\linbufan\\AppData\\Local\\Programs\\zig\\zig-x86_64-windows-0.17.1\\zig.exe`,"
+  }
+ ],
+ "fresh_d1": {
+  "checker": {
+   "pass": 30,
+   "fail": 0,
+   "total": 30
+  },
+  "runs": [
+   {
+    "run": 1,
+    "rc": 0,
+    "bytes": 413,
+    "ascii_sha256": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178",
+    "idx_contiguous": true,
+    "rx_cycles_increasing": true,
+    "gap_min": 1920,
+    "gap_max": 1920,
+    "gaps_all_1920": true,
+    "first_rx_cycle": 750374,
+    "last_rx_cycle": 1541414,
+    "frame_error_lines": 0,
+    "retired_trace_lines": 87710,
+    "final": {
+     "complete": "1",
+     "cyc": "1541708",
+     "rx_count": "413",
+     "expected": "413",
+     "frame_err": "0",
+     "halted": "1",
+     "sleeping": "0",
+     "wakeable": "1",
+     "traces": "87710",
+     "kernel": "87694",
+     "resetmode": "16",
+     "other": "0",
+     "exc": "0",
+     "hlt": "1",
+     "iret": "0"
+    },
+    "pin_text_equals_frozen_expected": true,
+    "text_lines": 23,
+    "contains_terminal_banner": true,
+    "contains_checksum_text": true,
+    "log_bytes": 19764274
+   },
+   {
+    "run": 2,
+    "rc": 0,
+    "bytes": 413,
+    "ascii_sha256": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178",
+    "idx_contiguous": true,
+    "rx_cycles_increasing": true,
+    "gap_min": 1920,
+    "gap_max": 1920,
+    "gaps_all_1920": true,
+    "first_rx_cycle": 750374,
+    "last_rx_cycle": 1541414,
+    "frame_error_lines": 0,
+    "retired_trace_lines": 87710,
+    "final": {
+     "complete": "1",
+     "cyc": "1541708",
+     "rx_count": "413",
+     "expected": "413",
+     "frame_err": "0",
+     "halted": "1",
+     "sleeping": "0",
+     "wakeable": "1",
+     "traces": "87710",
+     "kernel": "87694",
+     "resetmode": "16",
+     "other": "0",
+     "exc": "0",
+     "hlt": "1",
+     "iret": "0"
+    },
+    "pin_text_equals_frozen_expected": true,
+    "text_lines": 23,
+    "contains_terminal_banner": true,
+    "contains_checksum_text": true,
+    "log_bytes": 19764274
+   }
+  ],
+  "failures": [],
+  "artifacts": {
+   "build_meta.json": {
+    "bytes": 10830,
+    "sha256": "d9161cd36efdf49a7a9a41a56ea28c598ca6a620b8ecf3e966c7e5d5fa1123e8"
+   },
+   "runs/uart_run1.log": {
+    "bytes": 19764274,
+    "sha256": "490ab62ddeecb348203fe3752ec5adcd9b33b748e50b02c913d7da1a266f52f2"
+   },
+   "runs/uart_run2.log": {
+    "bytes": 19764274,
+    "sha256": "672ef9e6373e6898eba99e95c2c65846bf4e04b76ac15de6bbe8e58ef980465b"
+   }
+  },
+  "form_result_files": {
+   "d2b_independent_d1.json": {
+    "bytes": 7471,
+    "sha256": "5d95daa9abb26ca19b1efcd2a5fc9d9bc9bb1c5e52dd679d5ca60473712bef60"
+   },
+   "d2b_independent_d1.log": {
+    "bytes": 598,
+    "sha256": "9bb03211b866f8fcd4f2f396b6aef706531082b648f3cb2cb3b94deda20ff20e"
+   }
+  }
+ },
+ "prior_s4a5_reuse": {
+  "independent_not_rerun_this_round": true,
+  "independent_checker_summary": "SUMMARY s4a5_independent pass=605 fail=0",
+  "manifest": {
+   "bytes": 4867,
+   "sha256": "f55aabe3980e8bd496084e2140359f5f2bf495d54cc04a3ae82f224283d47135"
+  },
+  "evidence_entries_checked": 18,
+  "all_logs_match": true,
+  "independent_source_entries_checked": 6,
+  "all_sources_match": true,
+  "why_reuse_is_valid": "Candidate payload 16 RTL hashes equal the previously signed S4a5 snapshot and isolated RTL; fresh D1 rebuild in this round uses the candidate RTL. Not a new independent rerun of the 605 checks."
+ },
+ "design_claims": {
+  "qualifier": "design-side reported evidence only; not independent checker counts",
+  "s4a5_stdout": "C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced\\D2B_VALIDATION\\logs\\candidate_s4a5_directed.stdout.log",
+  "s4a5_stdout_sha256": "15cc28fee1075265ddc9f744aa7dcf563eb364cb975b106a3ea8930533caf050",
+  "s4a5_stdout_markers": [
+   "PHASE1_BASE_CHECKS_DONE pass=697 fail=0",
+   "S4A5_CHECKS_DONE pass=697 fail=0 rx_bytes=845",
+   "RESULT PASS",
+   "S4A5 CALL/RET TEST PASS"
+  ],
+  "regression_summary": "C:\\Tools\\x86_cpu_from_scratch\\build\\d2_release_candidate_4a977ced\\D2B_VALIDATION\\regression_summary.json",
+  "regression_summary_sha256": "d5a8d099220899e67a2e5d7a382fd606d128c8d21a7cdc22c0a1e229f503cca9",
+  "regression_raw_stdout_sha_matches": true,
+  "regression_total": 40,
+  "regression_pass": 38,
+  "regression_fail": 2,
+  "regression_outer_exit": 1,
+  "regression_expected_known_reds": [
+   "run_batch4b_s2_selftest.ps1",
+   "run_s2v2_cpu_directed.ps1"
+  ],
+  "regression_actual_failures": [
+   "run_batch4b_s2_selftest.ps1",
+   "run_s2v2_cpu_directed.ps1"
+  ],
+  "regression_all_results_match_expected": true
+ },
+ "limitations": [
+  "No candidate script, validator, authoring script or executable was executed by verifier.",
+  "Did not rerun the old 40-script regression; 38 PASS + 2 known red are design self-reports checked only for raw log SHA and summary consistency.",
+  "D2B_VALIDATION has 181 non-payload evidence files including generated objects/logs; do not publish entire working directory as payload.",
+  "Payload executables still default to local installed toolchain absolute paths; docs contain author/machine-specific absolute path examples. Portability across another machine not established by execution.",
+  "Candidate examples README and D2B report overgeneralize UART later-frame 1920 clocks beyond v3.16 two-frame/fixed-flow evidence; independent functional passes do not bless that wording."
+ ]
+}

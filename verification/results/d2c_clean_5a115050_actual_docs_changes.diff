@@ -1,0 +1,322 @@
+--- d2b/D2B_CANDIDATE_REPORT.md
++++ d2c/D2B_CANDIDATE_REPORT.md
+@@ -1,10 +1,12 @@
+-# D2b 发布候选整理与候选内验收报告
+-
+-候选根: `C:\Tools\x86_cpu_from_scratch\build\d2_release_candidate_4a977ced`  
+-唯一 canonical 基线: `C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_s4a5_callret_4a977ced3acb`  
+-结论: **候选整理完成，候选隔离环境内验收通过；未 commit、未 push、未创建 tag、未改主树、未启动本地 Qwen。**
+-
+-本报告只描述这个隔离候选树。它不是正式发布 tag，也不是完整 boot/Linux 验收。没有发现新的 RTL bug。
++# D2b 发布候选整理与候选内验收报告（历史报告，D2c 脱敏修订）
++
++> **D2c 干净重发说明（2026-12-19）**：本文是 D2b 阶段的历史整理与验收报告，随 D2c 干净候选保留作工程审计，**不是可移植运行手册，也不是跨机可移植或 UART 长期稳态保证**。干净候选位于 `<WORK_ROOT>/release_candidates/d2c_clean`，由原 D2b 发布载荷白名单逐字节复制 151 件，仅修订本报告与 `examples/d1_c_demo/README.md` 两份说明文档；其余 149 件与原载荷逐字节一致。文中 `D2B_VALIDATION/...`、原候选、canonical 快照与历史日志均指 `<WORK_ROOT>/build/d2_release_candidate_4a977ced` 的只读原归档（canonical 快照为 `<WORK_ROOT>/snapshots/xianli32_s4a5_callret_4a977ced3acb`），**不在本干净载荷内**。下文命令已脱敏为占位符和说明性示例，不表示本干净归档包含历史证据或由 D2c 重新执行；D2c 仅做发布整理和文档修订，未重跑 RTL/回归。干净载荷自身的清单、扫描与整改记录在候选目录之外，由 D2c 整改报告列明。
++
++原 D2b 候选根（历史归档）: `<WORK_ROOT>/build/d2_release_candidate_4a977ced`  
++原 D2b 唯一 canonical 基线（历史归档）: `<WORK_ROOT>/snapshots/xianli32_s4a5_callret_4a977ced3acb`  
++原 D2b 结论: **当时候选整理完成，原候选隔离环境内验收通过；未 commit、未 push、未创建 tag、未改主树、未启动本地 Qwen。**
++
++以下第 1 至 5 节记录 D2b 原候选的整理与隔离验收，属于历史事实，不是对 D2c 干净载荷重新测试的声明。它不是正式发布 tag，也不是完整 boot/Linux 验收。D2b 当轮没有发现新的 RTL bug。
+ 
+ ## 1. 最终发布候选布局
+ 
+@@ -21,8 +23,8 @@
+ | `examples/d1_c_demo/` | 14 | 93865 | 7 个冻结 D1 文件 + 1 个 README + 6 个便携脚本 |
+ | 合计 | 150 | 2044310 | 本报告 `D2B_CANDIDATE_REPORT.md` 另计入最终哈希清单 |
+ 
+-生成物、旧日志、旧的 `tools/`、S3a1 一次性整理脚本均在候选根之外或已清除。证据与临时执行文件只放
+-`D2B_VALIDATION/`，不属于发布载荷。最终逐文件 SHA-256 清单位于：
++生成物、旧日志、旧的 `tools/`、S3a1 一次性整理脚本均在候选根之外或已清除。原 D2b 证据与临时执行文件只放原归档的
++`D2B_VALIDATION/`，不属于发布载荷；D2c 干净载荷目录中不包含该证据区。以下均为原 D2b 归档标签，列出只为溯源，不表示随 D2c 发布：
+ 
+ - `D2B_VALIDATION/release_payload.sha256`
+ - `D2B_VALIDATION/release_payload.json`
+@@ -111,10 +113,10 @@
+ ### 2.2 新增便携脚本与说明
+ 
+ - 仅新增 `examples/d1_c_demo/README.md` 和 6 个脚本，没有修改 7 个冻结源/镜像/期望/TB 文件。
+-- 脚本全部通过 `__file__` 定位示例和候选根 `rtl/`；默认输出 `<example>/build`，支持 `--work DIR` 放临时/证据目录。
+-- Zig 用 `--zig PATH` 或 `ZIG`/`D1_ZIG`/PATH；Verilator 用 `--verilator`/`VERILATOR_BIN`，安装根用 `--verilator-root`/`VERILATOR_ROOT`；不写死工作区路径，不依赖旧 `build/c190_demo_c_smoke_cloud`。
++- 这 6 个示例脚本通过 `__file__` 定位示例和候选根 `rtl/`；默认输出 `<example>/build`，支持 `--work DIR` 放临时/证据目录。
++- 这 6 个示例脚本的 Zig 用 `--zig PATH` 或 `ZIG`/`D1_ZIG`/PATH；Verilator 用 `--verilator`/`VERILATOR_BIN`，安装根用 `--verilator-root`/`VERILATOR_ROOT`；不写死个人目录或旧缓存路径。候选根 `scripts/` 下的 canonical 历史回归脚本不是这些参数化示例脚本：它们保留宿主工具安装默认位置或环境覆盖，实际依赖见第 3.5 节。
+ - `--jobs` 仅接受 1/2，缺省 2。`build_guest.py` 固定 Zig `0.17.1`、相同 flags/链接脚本并比较重建 flat bin 哈希；允许重建 ELF 的整体哈希因 DWARF 路径不同而变。
+-- README 写明仿真预载豁免、D1 窄化、平坦 ring0/IF=0、无 boot/Linux 声明、UART 首相位边界。
++- README 写明仿真预载豁免、D1 窄化、平坦 ring0/IF=0、无 boot/Linux 声明；UART 边界按官方 v3.16 修订为仅限已测两帧、配置与固定流量切片，明确不外推第三帧、任意流量、长期稳态或板级保证。
+ - 工具链版本：Zig `0.17.1`，zig cc Clang `22.1.8`；GNU binutils `2.47.20260726`；Verilator `5.054`；Python `3.15.2`。
+ - Flags：`-target x86-freestanding-none -march=i386 -O2 -ffreestanding -fno-builtin -fno-pic -fno-pie -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -mno-red-zone -mno-sse -mno-mmx -mno-80387 -msoft-float -Wall -Wextra`；
+   链接外加 `-nostdlib -static -Wl,-T,<link.ld> -Wl,--build-id=none`。
+@@ -176,7 +178,7 @@
+ | ASCII SHA-256 | `80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178` | 同左 |
+ | 上报校验 / 独立重算 | `CHECKSUM=095C788E` / `095C788E` | 同左 |
+ | 结束行 | `XIANLI32 C DEMO PASS` | 同左 |
+-| 首 start gap / 后续 | 1920 clocks / 411×1920 | 同左 |
++| D1 固定基线实测 start gap（仅该流量与已测相位切片） | 412 个间隔全为 1920 clocks（首 gap 1920 + 后续 411×1920） | 同左 |
+ | 首 RX start / 最后 RX stop | 748549 / 1541413 | 同左 |
+ | halt rise cycle / final | 1541707 / 1561708 | 同左 |
+ 
+@@ -186,19 +188,23 @@
+ `rx_count=413`、`frame_err=0`、`rx_overflow=0`；trace 各 87710 事件；BSS 由 boot 自清 100 B、
+ `.data` 初始化正确。该示例基于已验收 D1 基线；本次候选验证跑基线两次，未重跑早期 host mutant 负例。
+ 
+-**UART 首相位边界**
+-
+-RTL 16× baud tick 从复位自由运行，不在 TX 开始重启。若复位后到下一 tick 为 δ=1..12 clocks，
+-首帧 start-to-start 为 `1909+δ`，即 **1910..1921 clocks** 属正常；后续每帧严格 1920。
+-接受的标准基线正好落在窗口上沿 1920。`verify_uart.py` 仅放宽首个 gap 到该区间，后 411 个 gap
+-必须全为 1920，帧内 mid-stop-to-next-start 等也按 1920 协议校验；没有放宽字节、行数、校验和或静默要求。
++**UART 起始相位边界（D2c 按官方 v3.16 修订；仅已测两帧、配置与固定流量，严禁外推）**
++
++D2c 撤销 D2b 报告中把 D1 固定观察推广为任意后续帧恒定、把该窗口当作一般首帧保证等超出证据的表述。官方独立时序审查 v3.16 实跑 6760 条 0 异常，范围仅限 8-N-1、本组 DLL/DLM 配置、FIFO 预填两字节连续发送，且只观察两帧；设有效分频为 `D`（`D=0` 时有效值 65536）、标称位格 `T=16D` clocks、`r` 为实测的首帧起始基础相位（`0..D-1`）：
++
++- 首帧 start 低宽为 `T-r` clocks；`r` 实测覆盖 `0..D-1`（`D=1..96` 每相位穷尽，大分频另测端点），相对 `T` 最坏缩短 `D-1` clocks，小于 `1/16` 位宽。`D=12` 时首帧 start 为 `181..192` clocks，最坏短 11 clocks（不是“至多 12 clocks”）；`D=65535` 为 `983026..1048560`。
++- 两帧内的 16 个数据位宽均精确为 `T`；首帧 stop 高到第二帧 start 为 `T+1` clocks；排队第二帧 start 低宽在 `D>=2` 时为 `T-1`，`D=1` 时为 `T`；首 start 到第二 start 为 `10T-r+1`（`D>=2` 时为 `159D+2..160D+1`）。
++- 理想同频名义中心参考采样逐位通过，首帧最坏最近翻转裕量 `7D+1` clocks（`D=12` 为 `85/192=44.27%`），第二帧 `8D-1` clocks（`D>=2`）。这仅是真实位格偏差与接收裕量评估，不保证任意接收机、频偏、电气层、第三帧、任意流量、长期稳态或板级无误，也不签严格恒定 bit/byte 周期实时保证。
++- D1 固定基线流量在 `D=12` 的观察保留：两次运行均为 413 字节，实际记录的 412 个连续字节起始间隔全部为 1920 clocks（首 gap 1920，后续 411 个各 1920）；早期 mutant 首 gap 1912，其后 411 个各 1920。这些数字只属 D1 固定基线/mutant 的流量与已测相位切片，不作为其他连续字节或其他后续帧的恒定间隔规则。
++
++`examples/d1_c_demo/scripts/verify_uart.py` 是冻结的 D1 固定基线窄检查器（57 项，首 gap 区间与后续 411 个 gap 的检查只服务于该固定流量），没有修改；它不是通用 UART 时序合格证。字节数、行数、校验和与静默要求未放宽。
+ 
+ ### 3.4 从候选脚本跑全量旧套件 — 38 PASS + 2 known red
+ 
+-命令（后台单实例、脚本内部逐个新 pwsh 串行；总耗时 758.26 s）：
++原 D2b 执行记录（后台单实例、脚本内部逐个新 pwsh 串行；总耗时 758.26 s）。下例是脱敏后的历史重放示意，占位符须由重放者替换；当前干净归档为只读，重放应在可写副本中准备宿主工具后进行，不是跨机可移植承诺：
+ 
+ ```powershell
+-pwsh -NoProfile -File C:\Tools\x86_cpu_from_scratch\build\d2_release_candidate_4a977ced\scripts\run_regression.ps1
++pwsh -NoProfile -File '<CANDIDATE_ROOT>/scripts/run_regression.ps1'
+ ```
+ 
+ `run_regression.ps1` 先跑 `lint.ps1`，再跑全部 39 个 `run_*.ps1`（不含自身），共 **40** 项。
+@@ -239,53 +245,46 @@
+ 两项失败与此前已记录的红一致，未出现额外红项；没有改期望掩盖。回归结束后最终哈希审计通过，
+ 发布脚本/RTL/测试均未被运行改写。本轮生成 scratch 约 10.57 GB 已清理，仅保留证据日志与 D1 输出。
+ 
+-### 3.5 路径/可搬移性审计 — PASS
+-
+-最终发布载荷中全部可执行 `.ps1/.py` 脚本（50 个）逐行扫描：
+-
+-- 非白名单绝对路径命中 **0**；旧工作区/旧 agent/旧 D1 路径标记命中 **0**。
+-- 允许的绝对路径仅是工具安装默认/fixture 工具路径：canonical `_env_tools.ps1` 与本机 Verilator/MSYS 路径，
+-  `tools_s4a4/a5/build_image.py` 的 NASM 默认位置；D1 示例脚本自身无任何硬编码盘符路径，全部参数化/相对定位。
+-- 10 个 canonical 历史脚本仍有**相对输出目录名** `c190_*`（如 `build\c190_verify_run_*`），只是候选内生成目录名，
+-  不是外部绝对依赖；运行时全部落在候选根/证据 work 下，并已清理。名单在 `path_portability_audit.json`。
+-- 仅有前述 3 个运行脚本做了路径修补；其余 133 canonical 文件逐字节未改。
+-
+-## 4. 重跑命令
+-
+-在任意 PowerShell 7 中（工具路径按本机实际情况，示例为验收时实际使用的位置）：
++### 3.5 路径与可移植性边界（D2c 脱敏修订；不宣称全树零绝对路径或跨机可移植）
++
++D2c 对干净载荷 151 件重新扫描并修订文档。结论必须按下列口径理解，不能把历史 D2b 的“全树无问题”说法当成现状：
++
++- **说明文档零个人路径标记**：`D2B_CANDIDATE_REPORT.md` 与 `examples/d1_c_demo/README.md` 已删除用户名、个人 Zig 安装路径、旧 D1 缓存目录名、本机绝对根路径与具体验收机盘符；统一改用 `<WORK_ROOT>`、`<CANDIDATE_ROOT>`、`<ZIG>`、`<VERILATOR>`、`<VERILATOR_ROOT>` 等占位符。示例命令必须由调用者替换占位符；未知实际路径时不能直接运行。
++- **执行代码不全是参数化脚本**：canonical 历史 `.ps1`/Python 工具中的一部分仍保留宿主工具安装默认路径。实际存在的是 MSYS2 路径（Verilator、NASM、Python 的 `msys64` 安装前缀）、Strawberry Perl 附带 NASM 路径（含 `tools_s4a4/build_image.py`、`tools_s4a5/build_image.py` 等）以及 Windows 的 NASM 默认安装候选。`_env_tools.ps1` 的发现函数支持 `VERILATOR_BIN`、`VERILATOR_ROOT`、`NASM_BIN` 或 PATH；其他历史脚本有的直接写定默认值。它们不是跨机可移植的免配置工具。D2c 保留这些执行代码字节不动，以保持已验证脚本身份。
++- **D1 示例六个脚本**由 `__file__` 与命令行参数定位工具和工作目录，不含硬编码盘符路径；它们仍需调用者提供 Zig 0.17.1、Verilator 5.054、可用的宿主 C++ 编译工具链和 Python。具体版本与运行边界见 `examples/d1_c_demo/README.md`。
++- **历史验证证据中的绝对路径是存档数据**：原归档日志、清单、命令回显里的本机路径只是当时证据记录，不是本干净载荷的运行依赖，也不随 D2c 发布。原归档的 3 个输出根路径适配脚本是 D2b 为隔离运行做的非语义改法；这不等于全树可搬移。
++- **本报告是历史文档**：正文中形如 `D2B_VALIDATION/...`、canonical 快照名、旧日志与校验值的引用是归档标签与历史观察，不是本包附加文件，也不构成对任意流量或平台的承诺。D2c 的机器可读扫描摘要、原始清单与整改清单在候选目录之外的交付证据区。
++
++## 4. 历史重跑命令示意（不是本归档的现成便携运行手册）
++
++下列命令由原 D2b 验收命令脱敏而来，仅作历史重放提示。占位符 `<CANDIDATE_ROOT>`、`<WORK_ROOT>`、`<ZIG>`、`<VERILATOR>`、`<VERILATOR_ROOT>` 必须替换成实际可写副本与宿主工具安装位置。当前 D2c 干净归档按只读交付，不应在归档内生成 `build/` 或日志；如需重放，请复制到可写工作区。canonical 脚本仍依赖宿主 MSYS2/Verilator、Strawberry 或自备 NASM、Python 等（见 3.5），D2c 未重新执行这些命令，也未验证其他主机。
+ 
+ ```powershell
+-$cand = 'C:\Tools\x86_cpu_from_scratch\build\d2_release_candidate_4a977ced'
+-$zig  = 'C:\Users\linbufan\AppData\Local\Programs\zig\zig-x86_64-windows-0.17.1\zig.exe'
+-$ver  = 'C:\msys64\ucrt64\bin\verilator_bin.exe'
+-$vroot = 'C:\msys64\ucrt64\share\verilator'
+-
+-# 可选: 重新核验候选哈希/路径审计（只写 D2B_VALIDATION 证据）
+-python -B "$cand\D2B_VALIDATION\authoring\audit_payload.py"
+-
+-# b) lint 与 S4a5 定向
++$cand = '<CANDIDATE_ROOT>'   # 可写重放副本的根目录
++$work = '<WORK_ROOT>'
++$zig  = '<ZIG>'
++$ver  = '<VERILATOR>'
++$vroot = '<VERILATOR_ROOT>'
++
++# b) lint 与 S4a5 定向（历史命令；工具默认依赖见 3.5）
+ pwsh -NoProfile -File "$cand\scripts\lint.ps1"
+ pwsh -NoProfile -File "$cand\scripts\run_s4a5_callret.ps1"
+ 
+-# c) D1 干净重建 + 两次顶层引脚 RTL 验证（生成物写证据区/work，不污染载荷）
+-python -B "$cand\examples\d1_c_demo\scripts\run_demo.py" --work "$cand\D2B_VALIDATION\runs\d1_c_demo_repro" --runs 2 --jobs 2 --zig $zig --verilator $ver --verilator-root $vroot
+-# 或直接复用已保留证据: 从 D2B_VALIDATION/runs/d1_c_demo/logs 读取 verify_run1.json / verify_run2.json
+-
+-# d) 全量旧套件（预计 exit 1; 38 PASS + 2 known red OBS_SIG/PT0）
++# c) D1 干净重建 + 两次顶层引脚 RTL 验证（生成物写可写工作目录，不写只读归档）
++python -B "$cand\examples\d1_c_demo\scripts\run_demo.py" --work "$work\d1_c_demo_repro" --runs 2 --jobs 2 --zig $zig --verilator $ver --verilator-root $vroot
++
++# d) 全量旧套件（历史预期 exit 1; 38 PASS + 2 known red OBS_SIG/PT0）
+ pwsh -NoProfile -File "$cand\scripts\run_regression.ps1"
+ ```
+ 
+-重跑回归会在候选根重新生成 `build/`、`logs/`、`logs_s1/`、`logs_s2/`、`logs_s3a1/`；这些生成物不属于载荷，
+-交付前需移出发布清单。D1 默认 `--work` 是示例内 `build/`，同样不入载荷。
++这些历史脚本若在可写副本重跑，可能在副本根生成 `build/`、`logs/`、`logs_s1/`、`logs_s2/`、`logs_s3a1/` 等生成物；它们不属于载荷，D2c 干净归档交付时没有这些目录。D1 默认 `--work` 是示例内 `build/`，重放时建议显式指定归档外的可写目录。原 D2b 的证据归档与日志不在本包，D2c 未重新生成它们。
+ 
+ ## 5. 未决项与边界（如实披露）
+ 
+-- **候选待 root 最终复核/发布**：本工作不做 commit/push/tag，不宣称已发布。主树没有由本任务改动。
+-- **旧套件两红仍存在**：`OBS_SIG` 与 `PT0` 是基线已知未解决项，本轮按门槛记录，不修、不掩盖；其余 38 项通过。
+-- **D1 是窄切片**：仿真专用复位期预载镜像 + 16 B 复位 trampoline 豁免完整 boot gate；guest 为平坦 32 位 ring0、IF=0、无 IDT；
+-  没有 Linux/用户态/分页保护/中断服务路径/串口 FIFO/电气层证据，不声明完整 x86 覆盖。
+-- **工具链绑定**：重建 D1 固定 Zig 0.17.1；旧 canonical 脚本仍默认其本机 Verilator/MSYS/NASM 安装位置，属于工具链可移植性限制，
+-  不是旧工作区路径依赖。本轮未进行网络安装、未改旧脚本内部工具发现逻辑（除 3 处输出根路径）。
+-- **回归日志体量**：候选只保留必要源码/fixture 与脚本；完整实跑日志、D1 轨迹留在 `D2B_VALIDATION/`（约 0.3 GB 量级），不属于发布载荷。
+-- **哈希清单时序**：最终一次 `audit_payload.py` 在本报告写入后运行，本报告自身的 SHA-256 也在 `release_payload.sha256` 中；
+-  报告正文不可能自含自身最终哈希，以清单为准。证据区脚本/日志不进发布载荷，可单独按路径审计。
++- **历史报告与发布状态**：D2b 候选当时待 root 最终复核/发布，未 commit/push/tag，未宣称已发布，主树没有由 D2b 整理任务改动。D2c 只做发布整理与文档脱敏，未提交、未推送、未打 tag、未修改主树。原 D2b 归档只读保留，D2c 新干净候选须经增量独立复核与 root 裁定后才可能提升。
++- **旧套件两红仍存在**：`OBS_SIG` 与 `PT0` 是基线已知未解决项，D2b 按门槛记录，不修、不掩盖；其余 38 项通过。该结果是 D2b 历史实跑，D2c 未重新执行，不把历史通过写成新跑结论。
++- **D1 是窄切片**：仿真专用复位期预载镜像 + 16 B 复位 trampoline 豁免完整 boot gate；guest 为平坦 32 位 ring0、IF=0、无 IDT；没有 Linux/用户态/分页保护/中断服务路径/串口 FIFO/电气层证据，不声明完整 x86 覆盖。
++- **工具链绑定**：重建 D1 固定 Zig 0.17.1；canonical 历史脚本仍含 Verilator/MSYS2、Strawberry/NASM、Python 等宿主工具安装默认路径或环境覆盖差异，属于工具链可移植性限制，不是所有主机拿来即用。D2b 未进行网络安装；除原归档记录的输出根路径适配外未改历史脚本内部发现逻辑；D2c 对执行代码零改动。
++- **UART 证据边界**：官方 v3.16 仅两帧连续发送且限配置/流量/理想同频中心参考采样；D1 固定基线与 mutant 的 1920/1912 观察只属该切片，不外推第三帧、任意流量、长期稳态、电气层或板级。见 `examples/d1_c_demo/README.md` 与第 3.3 节修订。
++- **历史日志体量**：原 D2b 完整实跑日志、D1 轨迹留在原归档的 `D2B_VALIDATION/`（约 0.3 GB 量级），不属于本干净载荷，也不随 D2c 复制。
++- **哈希清单归属**：D2b 的 `release_payload.sha256` 与报告自哈希属原归档清单，本报告脱敏修改后不能沿用旧哈希。D2c 干净载荷的逐文件相对路径/大小/新 SHA-256 及清单摘要位于候选目录之外的 D2c 交付证据区，本报告正文不自称最终哈希。
+--- d2b/examples/d1_c_demo/README.md
++++ d2c/examples/d1_c_demo/README.md
+@@ -28,10 +28,14 @@
+ 
+ Generated `build/`, logs and temporary simulator objects are **not** part of the
+ published payload. Use `--work DIR` to put generated files in a validation or
+-temporary directory. The scripts locate the candidate's shared `rtl/` through
+-their own path; there is no dependency on the original D1 workspace or on any
+-absolute build directory. The Zig executable and Verilator install are
+-parameters, not baked-in paths.
++temporary directory. The example scripts locate the clean candidate's shared
++`rtl/` through their own file paths. The Zig executable and Verilator install are
++caller-supplied parameters, not fixed locations in these example scripts. The
++separate historical regression scripts under the candidate root `scripts/` still
++depend on host-installed Verilator/MSYS2, NASM (Strawberry or another install)
++and Python; see `D2B_CANDIDATE_REPORT.md` section 3.5. Neither the examples nor
++that historical report promises that the whole tree is free of absolute paths or
++portable to another machine without preparing those host tools.
+ 
+ ## Prerequisites and accepted toolchain
+ 
+@@ -45,11 +49,10 @@
+ silently producing a different toolchain result. Supply the executable with
+ `--zig PATH`, `ZIG` or `D1_ZIG` (or put `zig` on PATH). Supply Verilator with
+ `--verilator PATH` or `VERILATOR_BIN`; supply its installation root with
+-`--verilator-root PATH` or `VERILATOR_ROOT`. On this machine, for example,
+-`--zig C:\Users\linbufan\AppData\Local\Programs\zig\zig-x86_64-windows-0.17.1\zig.exe`,
+-`--verilator C:\msys64\ucrt64\bin\verilator_bin.exe`, and
+-`--verilator-root C:\msys64\ucrt64\share\verilator` are the host tool locations
+-(these are caller-supplied tool install locations, not workspace paths).
++`--verilator-root PATH` or `VERILATOR_ROOT`. In the command examples below,
++`<ZIG>`, `<VERILATOR>` and `<VERILATOR_ROOT>` are placeholders for the caller's
++own host tool locations; no personal install path is assumed by the example
++scripts.
+ 
+ Compiler flags:
+ 
+@@ -72,32 +75,33 @@
+ x87/SSE/MMX/AVX instructions. Its loadable flat image is 3140 bytes covering
+ VMA `0x0..0xC44` (`.text` `0x0..0xA46`, `.rodata` `0xA50..0xBB7`, `.data`
+ `0xBC0..0xC44`, `.bss` follows). The frozen ELF contains debug info. A clean
+-rebuild from a different workspace path produces the **same flat binary**
++rebuild from a different build directory produces the **same flat binary**
+ (same bytes and sha256); the rebuilt ELF can have a different whole-file sha256
+ because DWARF records the compilation directory. The rebuild script compares
+ the binary, not the path-dependent debug string.
+ 
+ ## Run
+ 
+-From this `examples/d1_c_demo` directory (replace placeholders with the caller's
+-tool paths; choose any work directory outside the published payload):
++From this `examples/d1_c_demo` directory, replace the `<...>` placeholders with
++the caller's tool and work locations (choose any work directory outside the
++published payload), then run:
+ 
+ ```powershell
+-python scripts\run_demo.py --work build_validation --runs 2 --jobs 2 `
+-  --zig C:\path\to\zig.exe `
+-  --verilator C:\path\to\verilator_bin.exe `
+-  --verilator-root C:\path\to\verilator\share\verilator
++python scripts\run_demo.py --work '<WORK_ROOT>/d1_validation' --runs 2 --jobs 2 `
++  --zig '<ZIG>' `
++  --verilator '<VERILATOR>' `
++  --verilator-root '<VERILATOR_ROOT>'
+ ```
+ 
+ Equivalent individual steps, useful for inspecting each artifact:
+ 
+ ```powershell
+-python scripts\build_guest.py --work build_validation --zig C:\path\to\zig.exe
+-python scripts\build_sim.py --work build_validation --jobs 2 --verilator C:\path\to\verilator_bin.exe --verilator-root C:\path\to\verilator\share\verilator
+-python scripts\run_sim.py --work build_validation --label run1
+-python scripts\verify_uart.py --work build_validation --label run1
+-python scripts\run_sim.py --work build_validation --label run2
+-python scripts\verify_uart.py --work build_validation --label run2
++python scripts\build_guest.py --work '<WORK_ROOT>/d1_validation' --zig '<ZIG>'
++python scripts\build_sim.py --work '<WORK_ROOT>/d1_validation' --jobs 2 --verilator '<VERILATOR>' --verilator-root '<VERILATOR_ROOT>'
++python scripts\run_sim.py --work '<WORK_ROOT>/d1_validation' --label run1
++python scripts\verify_uart.py --work '<WORK_ROOT>/d1_validation' --label run1
++python scripts\run_sim.py --work '<WORK_ROOT>/d1_validation' --label run2
++python scripts\verify_uart.py --work '<WORK_ROOT>/d1_validation' --label run2
+ ```
+ 
+ The work directory receives `guest/` (objects, rebuilt ELF/bin/hex),
+@@ -151,19 +155,50 @@
+ after polling LSR `0x3FD`; it is programmed for divisor 12 and 8-N-1. The TB
+ decoder samples **only the top-level `uart_txd_o` pin**: detect the falling
+ start edge, sample the middle of each data bit LSB-first, check the stop bit,
+-record the byte. Each bit is 16 x divisor 12 = **192 clocks**; one 8-N-1 frame
+-from start-edge sample to mid-stop sample is 9.5 bits = 1824 clocks.
+-
+-First-frame phase boundary: RTL's 16x baud tick generator is free-running from
+-reset and is not restarted at TX start. With delta = 1..12 clocks until the
+-next tick, the first start-to-start distance is 1909 + delta, i.e. **1910..1921
+-clocks** (one bit-time of phase uncertainty). Every later frame is steady
+-1920 clocks start-to-start. The accepted D1 baseline happened to land at the
+-1920-clock edge of that window; its steady-state span is exactly 411 x 1920.
+-The checker allows only that first-gap interval; it does not loosen later
+-frames. `frame_err=0` and `rx_overflow=0` are required. After the last declared
+-byte, the harness waits a silent window (default 20000 cycles after HLT) and
+-requires no extra pin activity/bytes.
++record the byte. Each nominal bit cell is 16 x divisor 12 = **192 clocks**; in
++the decoder's nominal sampling grid, one 8-N-1 frame from start-edge sample to
++mid-stop sample is 9.5 cells = 1824 clocks. The measured transmit start phase
++can differ from this nominal grid; see the bounded timing section below.
++
++### UART start-phase boundary (bounded by the tested slice)
++
++The RTL's 16x baud tick generator is free-running from reset and is not
++restarted at TX start. Let `D` be the effective divisor (`12` for the frozen D1
++baseline), `T = 16D` clocks the nominal bit cell, and `r` in `0..D-1` clocks the
++base-clock phase measured at the first TX start. The official independent
++timing audit (verification v3.16) covered 8-N-1 only, this set of divisor
++configurations, and FIFO-prefilled two-byte consecutive transmission; it
++measured 6760 cases with 0 anomalies. **In that slice only:**
++
++- First-frame start low width is `T-r` clocks. The base-clock phase `r` covered
++  `0..D-1` (every phase for `D=1..96`, plus large-divisor endpoints), so the
++  first start is as short as `T-(D-1)` clocks, less than `1/16` bit-cell short.
++  For `D=12` it was `181..192` clocks, at most 11 clocks short; `D=65535` gave
++  `983026..1048560`.
++- All 16 data bits across the two frames were exactly `T` clocks wide.
++- The first stop-high-to-second-start gap was `T+1` clocks.
++- The queued second frame's start low width was `T-1` clocks for `D>=2` and
++  `T` clocks for `D=1`.
++- First-start to second-start was `10T-r+1` clocks (`159D+2..160D+1` for
++  `D>=2`).
++
++These statements are limited to the first two frames of that measured
++configuration. They do not guarantee a third frame, arbitrary traffic,
++long-term constant frame spacing, other formats or divisors, electrical
++timing, or board-level receivers. This example does not sign a strict
++constant-cycle transmitter guarantee.
++
++D1 fixed-baseline observation: in the frozen D1 baseline traffic at `D=12`,
++each recorded run had 412 byte start-to-start intervals and all were 1920
++clocks (first gap 1920, plus 411 later gaps of 1920). The independent mutant
++observed a first gap of 1912 and 411 later gaps of 1920. Those are observations
++for the fixed D1 traffic and measured phase slice; they are not a rule for
++arbitrary continuous bytes or later frames.
++`verify_uart.py` is the preserved D1 fixed-baseline checker with its original
++narrow timing checks; it is not a general UART timing conformance checker.
++For the baseline, `frame_err=0` and `rx_overflow=0` are required. After the last
++declared byte, the harness waits a silent window (default 20000 cycles after
++HLT) and requires no extra pin activity or bytes.
+ 
+ This is an 8-N-1 logic-level pin decode at the specified baud. Electrical
+ thresholds, clock drift, break detection and modem pins are outside D1.

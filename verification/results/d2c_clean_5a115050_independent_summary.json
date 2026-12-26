@@ -1,0 +1,329 @@
+{
+  "schema": "xianli32-independent-d2c-incremental-static-docs-review-v1",
+  "date_local": "2026-12-19",
+  "reviewer": "cpu-verify-planner",
+  "object": {
+    "clean_candidate": "release_candidates/d2c_clean",
+    "old_archive": "build/d2_release_candidate_4a977ced",
+    "manifest": "build/d2c_remediation/D2C_CLEAN_MANIFEST.json",
+    "manifest_sha256": "5a11505033585127150ab611675dfda1634d6259c9ec7024aa4d7da4593d2da2",
+    "prior_independent_s4a5_rtl_aggregate": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c"
+  },
+  "verdict": {
+    "incremental_static_and_docs": "PASS_WITH_DISCLOSED_RESIDUALS",
+    "scope": "read-only tree/readonly attributes/hash/delta/document wording/path hygiene; no RTL simulation or design script execution in D2c",
+    "rtl_red_findings": 0,
+    "d1_30_of_0_reused_from_prior_independent_run": true,
+    "s4a5_605_of_0_reused_from_prior_independent_run": true,
+    "reran_rtl_in_d2c": false,
+    "root_acceptance_or_release_promotion": "not issued by verifier; root decides",
+    "recommendation": "Core static integrity, only-two-doc delta, revised documentation wording and doc desensitization pass. Two non-RTL residuals must be disclosed and accepted/waived by root before any 'fully clean' release claim: a stale broad UART comment in frozen verify_uart.py and historical build-path strings in non-allocated DWARF of frozen demo.elf. They do not change executable behavior, hash identity, RTL, expected outputs or loaded bytes."
+  },
+  "tree": {
+    "ordinary_files": 151,
+    "directories": 14,
+    "total_bytes": 2072225,
+    "special_entries": [],
+    "file_attributes": {
+      "ALL_READONLY_FLAG": true,
+      "distinct_file_attrs_hex": [
+        "0x21"
+      ],
+      "missing_readonly_flag": [],
+      "writable_mode_files": [],
+      "distinct_dir_attrs_hex": [
+        "0x10"
+      ]
+    },
+    "extra_deliverables_vs_manifest": [],
+    "manifest_missing": [],
+    "D2B_VALIDATION_logs_caches_in_clean_candidate": 0
+  },
+  "manifest_reproduction": {
+    "sha256_matches_given": true,
+    "rows": 151,
+    "unique_names": 151,
+    "bad_rows": [],
+    "duplicates": [],
+    "all_actual_sizes_and_hashes_match": true,
+    "json_reserialization_byte_identical": [
+      {
+        "indent": 2,
+        "ensure_ascii": true,
+        "newline": "\\n",
+        "suffix": true
+      },
+      {
+        "indent": 2,
+        "ensure_ascii": false,
+        "newline": "\\n",
+        "suffix": true
+      }
+    ],
+    "plain_checksum_list_reserialization": [
+      {
+        "file": "D2C_CLEAN_FILES.sha256",
+        "matches_sha256sum_sorted": true
+      }
+    ],
+    "note": "Verifier re-serialized the parsed object; no candidate generator or validator was run."
+  },
+  "old_archive_integrity_and_delta": {
+    "old_payload_files_rehashed": 151,
+    "old_rehash_diff_vs_prior_verifier_baseline": [],
+    "old_release_payload_sha256_txt": "368ccf4069f270d7197c76ea075ac5892202a0f2f7d3784df4e9008354e49966",
+    "prior_verifier_baseline_txt": "368ccf4069f270d7197c76ea075ac5892202a0f2f7d3784df4e9008354e49966",
+    "old_release_payload_json_sha256": "f6457e8ec63d1dc491c61873cc04ab678092552533566c8f91b4ed9aee25e421",
+    "source_manifest_sha_declared_in_new_json_matches_old_actual": true,
+    "byte_identical_files": 149,
+    "byte_identical_bytes": 2033718,
+    "actual_changed_files": [
+      "D2B_CANDIDATE_REPORT.md",
+      "examples/d1_c_demo/README.md"
+    ],
+    "changed_details": {
+      "D2B_CANDIDATE_REPORT.md": {
+        "old_sha256": "5d7855e92ce4a55a90aa03f872a6b61e25643f1e4f449092fdd249b8c30bbdb3",
+        "old_bytes": 19834,
+        "new_sha256": "95cae72d6a0caf310e955aca34b4095fc6892bad7fe865238d44cb8646f63fb4",
+        "new_bytes": 25891,
+        "manifest_sha256": "95cae72d6a0caf310e955aca34b4095fc6892bad7fe865238d44cb8646f63fb4"
+      },
+      "examples/d1_c_demo/README.md": {
+        "old_sha256": "3834e30a400ee1d3cd312c309339b7dec8030038e7b67e34793ba37d43c8009d",
+        "old_bytes": 10592,
+        "new_sha256": "987b0b25ef355bb9ac70ce68ecfb6d948268e8bfd48d7105bea20f856836f61f",
+        "new_bytes": 12616,
+        "manifest_sha256": "987b0b25ef355bb9ac70ce68ecfb6d948268e8bfd48d7105bea20f856836f61f"
+      }
+    },
+    "actual_delta_bytes": 8081,
+    "groups": {
+      "(root)": {
+        "count": 1,
+        "bytes": 25891
+      },
+      "examples": {
+        "count": 14,
+        "bytes": 95889
+      },
+      "hotfix1_snapshot": {
+        "count": 2,
+        "bytes": 16954
+      },
+      "rtl": {
+        "count": 17,
+        "bytes": 411482
+      },
+      "scripts": {
+        "count": 42,
+        "bytes": 119401
+      },
+      "sim": {
+        "count": 73,
+        "bytes": 1395916
+      },
+      "tools_s4a4": {
+        "count": 1,
+        "bytes": 3174
+      },
+      "tools_s4a5": {
+        "count": 1,
+        "bytes": 3518
+      }
+    },
+    "conclusion": "Exactly the two declared Markdown documents changed; remaining 149 files are byte-identical. RTL/TB/executables/expected data unchanged."
+  },
+  "documents_uart_wording": {
+    "changed_docs_reviewed_line_by_line_via_verifier_diff": true,
+    "report_sha256": "95cae72d6a0caf310e955aca34b4095fc6892bad7fe865238d44cb8646f63fb4",
+    "readme_sha256": "987b0b25ef355bb9ac70ce68ecfb6d948268e8bfd48d7105bea20f856836f61f",
+    "result_for_two_changed_docs": "No affirmative overbroad UART guarantee remains in the two changed Markdown documents. Statements are bounded to v3.16 tested two-frame/config/flow slice; D1 1920/1912 is labelled fixed-flow observation; third frame/arbitrary traffic/long-term/board guarantees are disclaimed.",
+    "adjudicated_true_overbroad_hits_in_changed_docs": [],
+    "legitimate_limited_statement": "examples/d1_c_demo/README.md:178 'All 16 data bits across the two frames were exactly T clocks wide.' It is inside the explicit 'In that slice only' list; not generalised.",
+    "not_an_overclaim": "sim/tb_xianli32_uart16550.sv:189 describes the testbench's own RX bit-bang stimulus (drives rxd), not DUT TX hardware latency.",
+    "residual_in_unchanged_frozen_executable": {
+      "path": "examples/d1_c_demo/scripts/verify_uart.py",
+      "line": 101,
+      "quote": "# 1909+delta in 1910..1921 clocks; all subsequent frames are 1920.",
+      "classification": "Stale unqualified broad wording remains in a comment of the byte-identical frozen D1 checker.",
+      "mitigation": "Executable code lines 97-105 checks only len(rx)==413 recorded fixed baseline; revised README lines 191-198 and report lines 193-200 explicitly bind it to fixed traffic and deny general conformance. Comment itself still should not be quoted as a general law.",
+      "rtl_red": false,
+      "blocking_or_waivable": "Root policy decision: nonblocking if frozen executable is grandfathered and docs' narrow scope governs; otherwise a release that requires zero overbroad sentences anywhere is not literally met."
+    }
+  },
+  "document_and_payload_path_hygiene": {
+    "raw_personal_path_markers_all_151_files_including_binaries": [],
+    "changed_docs_placeholders_and_archive_labels": "Both changed docs contain no personal path/drive tokens. <WORK_ROOT>, <CANDIDATE_ROOT>, <ZIG>, <VERILATOR>, <VERILATOR_ROOT> are placeholders; D2B_VALIDATION/... and old candidate/snapshot names in historical report are declared archive labels outside the clean package.",
+    "text_scan": {
+      "text_files": 147,
+      "binary_files": [
+        "examples/d1_c_demo/bin/demo.bin",
+        "examples/d1_c_demo/bin/demo.elf",
+        "sim/tests/batch4b_s1_common.inc",
+        "sim/tests/batch4b_s2_common.inc"
+      ],
+      "drive_regex_hits": 107,
+      "files_with_drive_hits": 39,
+      "classification": "Only canonical historical scripts/tools: MSYS2 Verilator/NASM/Python/PATH and Strawberry NASM plus Windows Program Files NASM fallback. No drive hits in the two changed docs or six D1 example scripts. Not zero-absolute-path tree and not cross-host portable."
+    },
+    "unique_drive_literals_in_scripts": [
+      "C:\\Program",
+      "C:\\Strawberry\\c\\bin\\nasm.exe",
+      "C:\\msys64\\mingw64\\bin\\nasm.exe",
+      "C:\\msys64\\mingw64\\bin\\verilator_bin.exe",
+      "C:\\msys64\\mingw64\\share\\verilator",
+      "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;",
+      "C:\\msys64\\ucrt64\\bin\\nasm.exe",
+      "C:\\msys64\\ucrt64\\bin\\python3.exe",
+      "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+      "C:\\msys64\\ucrt64\\share\\verilator",
+      "C:\\msys64\\usr\\bin\\verilator_bin.exe"
+    ],
+    "binary_debug_residue": {
+      "path": "examples/d1_c_demo/bin/demo.elf",
+      "sha256": "f4c76179e2bad2362a1ef35875fc0767a6a89c5f6e6ad54807eb5c25dc887173",
+      "bytes": 20968,
+      "classification": "Frozen ELF32 contains historical build/cache absolute path strings only in non-allocated DWARF sections; no linbufan/AppData/Users personal markers found in any candidate raw bytes.",
+      "sections": [
+        {
+          "name": ".debug_info",
+          "offset_hex": "0x1c44",
+          "size": 3642,
+          "flags_hex": "0x0",
+          "alloc": false,
+          "hits": [
+            "x86_cpu_from_scratch",
+            "c190_demo_c_smoke_cloud",
+            "C:/Tools"
+          ]
+        },
+        {
+          "name": ".debug_line",
+          "offset_hex": "0x2d41",
+          "size": 2061,
+          "flags_hex": "0x0",
+          "alloc": false,
+          "hits": [
+            "x86_cpu_from_scratch",
+            "c190_demo_c_smoke_cloud",
+            "C:\\Tools",
+            "demo.c"
+          ]
+        },
+        {
+          "name": ".debug_str",
+          "offset_hex": "0x4618",
+          "size": 669,
+          "flags_hex": "0x30",
+          "alloc": false,
+          "hits": [
+            "x86_cpu_from_scratch",
+            "c190_demo_c_smoke_cloud",
+            "C:/Tools",
+            "C:\\Tools",
+            "demo.c"
+          ]
+        }
+      ],
+      "runtime_effect": "No change to loaded SHF_ALLOC bytes/behavior; raw flattened bin has no such path and retains accepted SHA256 ac405a9cb1ed907600441d82ef83da1ce38849bde0735850e99185ff5f9439c5. Report/README accurately scope desensitization to explanatory docs and note frozen ELF contains DWARF compile paths.",
+      "rtl_red": false,
+      "blocking_or_waivable": "Root policy decision: does not violate docs-only zero-personal-path claim, but whole payload is not literally free of historical absolute path residue in debug metadata."
+    },
+    "personal_markers_found": 0,
+    "historical_buildpath_in_binary": 1,
+    "overbroad_comment_in_frozen_script": 1
+  },
+  "prior_independent_evidence_reused_not_rerun": {
+    "d1": {
+      "d2b_independent_d1.json": {
+        "bytes": 7471,
+        "sha256": "5d95daa9abb26ca19b1efcd2a5fc9d9bc9bb1c5e52dd679d5ca60473712bef60"
+      },
+      "d2b_independent_d1.log": {
+        "bytes": 598,
+        "sha256": "9bb03211b866f8fcd4f2f396b6aef706531082b648f3cb2cb3b94deda20ff20e"
+      },
+      "d2b_independent_summary.json": {
+        "bytes": 58113,
+        "sha256": "25b770a981a8ed218099e8a497acba7ac1b7df490fff49eca9e8c5a2250a0b03"
+      }
+    },
+    "s4a5": {
+      "s4a5_4a977ced_independent_cases.json": {
+        "bytes": 26808,
+        "sha256": "3e001e4d8d48a7350f487373a211a975dcfd75c167cf33e0a516d4b062c0ccef"
+      },
+      "s4a5_4a977ced_independent_check.log": {
+        "bytes": 69618,
+        "sha256": "bb086638b3567a1962f600bfd876de6d3d1cbfa465c4d87998ba334b43a6388f"
+      },
+      "s4a5_4a977ced_independent_evidence_manifest.json": {
+        "bytes": 4867,
+        "sha256": "f55aabe3980e8bd496084e2140359f5f2bf495d54cc04a3ae82f224283d47135"
+      }
+    },
+    "basis": "D1: prior independent fresh Zig rebuild + independent Verilator TB/two pin-decoded runs, 30 PASS/0 FAIL; candidate D1 example files are byte-identical to prior accepted payload. S4a5: prior independent 605 PASS/0 FAIL on exact RTL aggregate; candidate RTL all16+SHA256SUMS byte-identical. D2c itself reran neither and did not execute candidate scripts.",
+    "design_self_tests_not_independent": "Design's own S4a5 697/0 and 38 PASS+2 known historical red belong to design evidence, not independent pass counts."
+  },
+  "review_artifacts": {
+    "d2c_clean_5a115050_incremental_audit.json": {
+      "bytes": 201498,
+      "sha256": "f4a237b9e30e35567b2a5b313df8b0ed8747536b53e7176c00ec62821989ea05",
+      "source": "verification/prep/d2c_review/incremental_audit.json"
+    },
+    "d2c_clean_5a115050_incremental_audit.log": {
+      "bytes": 147491,
+      "sha256": "ac5b6b465bf43938f356b20ae024ce8617953a76653628e0acdfc1b766b708af",
+      "source": "verification/prep/d2c_review/incremental_audit.log"
+    },
+    "d2c_clean_5a115050_clean_tree_sha256.txt": {
+      "bytes": 15558,
+      "sha256": "ce7a11811c5f55b8bd076e20b19ae74de66fa50ada491a6c72bdcc5b85fe16a6",
+      "source": "verification/prep/d2c_review/clean_tree_sha256.txt"
+    },
+    "d2c_clean_5a115050_evidence_inventory.json": {
+      "bytes": 6231,
+      "sha256": "096c1b31384b58a3f995a167c33828ddbc41aa5eabf51b46040049820cf4c32f",
+      "source": "verification/prep/d2c_review/evidence_inventory.json"
+    },
+    "d2c_clean_5a115050_evidence_inventory.log": {
+      "bytes": 4618,
+      "sha256": "deafa8da2a34877323d5de9236e30897df1c41ca2ef118dacac6782a3744e186",
+      "source": "verification/prep/d2c_review/evidence_inventory.log"
+    },
+    "d2c_clean_5a115050_elf_metadata.json": {
+      "bytes": 2862,
+      "sha256": "d7f89bf7952450bee2f2174927a86a73d5b5c5fb021c7326cbb4a148701f2c14",
+      "source": "verification/prep/d2c_review/elf_metadata.json"
+    },
+    "d2c_clean_5a115050_elf_metadata.log": {
+      "bytes": 2862,
+      "sha256": "d7f89bf7952450bee2f2174927a86a73d5b5c5fb021c7326cbb4a148701f2c14",
+      "source": "verification/prep/d2c_review/elf_metadata.log"
+    },
+    "d2c_clean_5a115050_actual_docs_changes.diff": {
+      "bytes": 28391,
+      "sha256": "743bf9ec3b1ca9cd8f533b6ab4d2c54449f91cc4ad8b0e0f9975285f116e3e29",
+      "source": "verification/prep/d2c_review/actual_docs_changes.diff"
+    }
+  },
+  "review_scripts": {
+    "audit_d2c.py": {
+      "bytes": 17214,
+      "sha256": "7be07e7a9a3304c0927a86487cf6f02228c28a060a23e2d8bc4636469db8a5ac"
+    },
+    "evidence_inventory.py": {
+      "bytes": 2317,
+      "sha256": "039d08eed8363091b319a6b2b6ca532f9c52d350c705ebf8f1c76254c8d42f5e"
+    },
+    "elf_metadata.py": {
+      "bytes": 2602,
+      "sha256": "b88b1c9ea064418a9310c19035abfe157d613f8b5ad7431cc88da85ae223f022"
+    },
+    "finalize_d2c.py": {
+      "bytes": 14747,
+      "sha256": "7c69c25cef5031a8b6820250af398f1d76e807ffdfe069234aeb181c75c9b3de"
+    }
+  }
+}

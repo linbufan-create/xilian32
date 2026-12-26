@@ -1,0 +1,173 @@
+{
+ "prior_compact_evidence": {
+  "d1_c_smoke_ac405a9c_independent_check.json": {
+   "bytes": 67551,
+   "sha256": "264474468c71a540fb0b7886a7d35da609911d0afc9eae30f5d77c8af1496978"
+  },
+  "d1_c_smoke_ac405a9c_independent_check.log": {
+   "bytes": 17308,
+   "sha256": "c9e406b4df89d9b67080283886ae4265965f880c96af06cbab43115100cd67dc"
+  },
+  "d1_c_smoke_ac405a9c_independent_evidence_manifest.json": {
+   "bytes": 9246,
+   "sha256": "3887d661f0c320914ceb33f76b2916662950097acd31c44b5c830cb27f62450a"
+  },
+  "d2b_independent_d1.json": {
+   "bytes": 7471,
+   "sha256": "5d95daa9abb26ca19b1efcd2a5fc9d9bc9bb1c5e52dd679d5ca60473712bef60"
+  },
+  "d2b_independent_d1.log": {
+   "bytes": 598,
+   "sha256": "9bb03211b866f8fcd4f2f396b6aef706531082b648f3cb2cb3b94deda20ff20e"
+  },
+  "d2b_independent_evidence_manifest.json": {
+   "bytes": 2449,
+   "sha256": "af8a221beb8021ad8e3542775e2d4957a68f582a26526825c48cd6d5415600da"
+  },
+  "d2b_independent_summary.json": {
+   "bytes": 58113,
+   "sha256": "25b770a981a8ed218099e8a497acba7ac1b7df490fff49eca9e8c5a2250a0b03"
+  },
+  "s4a5_4a977ced_independent_9A_BOUNDARY_CPL0.log": {
+   "bytes": 727043,
+   "sha256": "840d4a241a53e1fa0cf933e3a25bc97877278b9b7fb6824840f9ba8d0dea5518"
+  },
+  "s4a5_4a977ced_independent_9A_INTERNAL_CPL0.log": {
+   "bytes": 727042,
+   "sha256": "e541806eb63204c6ac37878db5bdf60665ca983537494008eba16f2f4364aacd"
+  },
+  "s4a5_4a977ced_independent_build.log": {
+   "bytes": 51320,
+   "sha256": "02a2738e722885520980a02db287466bcc93e0aa976b3d8e159e442a77dd566b"
+  },
+  "s4a5_4a977ced_independent_bundle_audit.log": {
+   "bytes": 895,
+   "sha256": "3f6a51740db5d8ec328da5134fa6d6f067753519f9873dac93571be2cc1e914c"
+  },
+  "s4a5_4a977ced_independent_C2_LARGE_INTERNAL_CPL3.log": {
+   "bytes": 730062,
+   "sha256": "e02eb6596da1c99fa7cc281f34b0af8adebb8cc650185cbe7a9368713b469284"
+  },
+  "s4a5_4a977ced_independent_C2_SMALL_INTERNAL_CPL3.log": {
+   "bytes": 730062,
+   "sha256": "088df86c567995b568ca919339ad93a9e518a4b2c6a21d360f687808c698f572"
+  },
+  "s4a5_4a977ced_independent_C3_INTERNAL_CPL3.log": {
+   "bytes": 730062,
+   "sha256": "696ab15b5d3fb41cc70bf29823f2a58eb9d29f3b31a7ac8df8d08d296091a252"
+  },
+  "s4a5_4a977ced_independent_CA_LARGE_INTERNAL_CPL0.log": {
+   "bytes": 726662,
+   "sha256": "71096b8ebb1acbb1c6c83ef123391256ca6f197c227f6081cf9e7bf3d5d695d4"
+  },
+  "s4a5_4a977ced_independent_CA_SMALL_INTERNAL_CPL0.log": {
+   "bytes": 726662,
+   "sha256": "0a9d9340548a8f1faf359f35c2f94134660fa9d3f6685cdf8e40845f6401f389"
+  },
+  "s4a5_4a977ced_independent_cases.json": {
+   "bytes": 26808,
+   "sha256": "3e001e4d8d48a7350f487373a211a975dcfd75c167cf33e0a516d4b062c0ccef"
+  },
+  "s4a5_4a977ced_independent_CB_INTERNAL_CPL0.log": {
+   "bytes": 726662,
+   "sha256": "5381aebf4be79ba3bc1b6439493d4776ef3bfdaf4d8cb8e643c1118d9568bda1"
+  },
+  "s4a5_4a977ced_independent_check.log": {
+   "bytes": 69618,
+   "sha256": "bb086638b3567a1962f600bfd876de6d3d1cbfa465c4d87998ba334b43a6388f"
+  },
+  "s4a5_4a977ced_independent_E8_INTERNAL_CPL3.log": {
+   "bytes": 730468,
+   "sha256": "329f73664ce03e1d303fca7b7ad7bf7b4cbf89f41f26f1f9e5f55e7f41849656"
+  },
+  "s4a5_4a977ced_independent_evidence_manifest.json": {
+   "bytes": 4867,
+   "sha256": "f55aabe3980e8bd496084e2140359f5f2bf495d54cc04a3ae82f224283d47135"
+  },
+  "s4a5_4a977ced_independent_FF2_MEM32_BOUNDARY_CPL3.log": {
+   "bytes": 730468,
+   "sha256": "89683aa4d88f3de4b695fc21a5ed185d208c21bd0dfe1652f8852e680ab1cc27"
+  },
+  "s4a5_4a977ced_independent_FF2_MEM32_INTERNAL_CPL3.log": {
+   "bytes": 730468,
+   "sha256": "1d77b4ab52d97a58648f0efc650f85f4b01d098cb54f9f80ab962b3f41fe7ed0"
+  },
+  "s4a5_4a977ced_independent_FF2_REG_INTERNAL_CPL3.log": {
+   "bytes": 730468,
+   "sha256": "8fe0c0f26c1e031f2fcddd8394e7e1c4ba9f6a3fe749e2766b1e0ccf65ccd685"
+  },
+  "s4a5_4a977ced_independent_NEG_NO_PIT_CPL3.log": {
+   "bytes": 406966,
+   "sha256": "7691425a47ac2cad837afe7edef9cc9008f2d93a6172391fe34a7eb1226e2781"
+  },
+  "s4a5_4a977ced_independent_NEG_PENDING_IF0_CPL0.log": {
+   "bytes": 405614,
+   "sha256": "d4c26b84d7c50a1e739d96b01d571fc524b2837c42a0c8736012ac048ceeadc1"
+  },
+  "uart_timing_d1_independent_analysis.json": {
+   "bytes": 137124,
+   "sha256": "089be511877101ae3c89808e539b1bed1b514b6944462c82e2a9cae65c8d21db"
+  },
+  "uart_timing_d1_independent_analysis.log": {
+   "bytes": 8194,
+   "sha256": "da2659a5a6fff17f5dbc3496c9ce4e34e0d0e64de74ac9cb2bbaf97345369d16"
+  },
+  "uart_timing_d1_independent_manifest.json": {
+   "bytes": 1711,
+   "sha256": "e79494c115bc2afeb5274732d70b00c3619e6efcb7e49b9ecae20fcac4870452"
+  },
+  "uart_timing_d1_independent_raw_dense96.log": {
+   "bytes": 3020854,
+   "sha256": "b387830f6364f8b1256dd661a17272a9aebcd63a2b862e5de902d77f0dca8e81"
+  },
+  "uart_timing_d1_independent_raw_large.log": {
+   "bytes": 14326,
+   "sha256": "40652afaf05c75074698047159322fc2bdbfb5e76df172a36e45aa06a69c9f77"
+  },
+  "uart_timing_d1_independent_raw_small.log": {
+   "bytes": 1317430,
+   "sha256": "d14aa9b2024d3d5c6391505d95af4a896dda30ccf75875f5ec861f137f60a394"
+  }
+ },
+ "raw_token_hits": {
+  "x86_cpu_from_scratch": [
+   "examples/d1_c_demo/bin/demo.elf"
+  ],
+  "C:\\Tools": [
+   "examples/d1_c_demo/bin/demo.elf"
+  ],
+  "C:/Tools": [
+   "examples/d1_c_demo/bin/demo.elf"
+  ],
+  "linbufan": [],
+  "AppData": [],
+  "C:\\Users": [],
+  "C:/Users": [],
+  "deepseek-harness": [],
+  "Documents": [
+   "rtl/xianli32_muldiv.sv"
+  ],
+  "d2_release_candidate_4a977ced": [
+   "D2B_CANDIDATE_REPORT.md"
+  ],
+  "D2B_VALIDATION": [
+   "D2B_CANDIDATE_REPORT.md"
+  ],
+  "c190_demo_c_smoke_cloud": [
+   "examples/d1_c_demo/bin/demo.elf"
+  ]
+ },
+ "unique_drive_literals_in_scripts": [
+  "C:\\Program",
+  "C:\\Strawberry\\c\\bin\\nasm.exe",
+  "C:\\msys64\\mingw64\\bin\\nasm.exe",
+  "C:\\msys64\\mingw64\\bin\\verilator_bin.exe",
+  "C:\\msys64\\mingw64\\share\\verilator",
+  "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;",
+  "C:\\msys64\\ucrt64\\bin\\nasm.exe",
+  "C:\\msys64\\ucrt64\\bin\\python3.exe",
+  "C:\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+  "C:\\msys64\\ucrt64\\share\\verilator",
+  "C:\\msys64\\usr\\bin\\verilator_bin.exe"
+ ]
+}

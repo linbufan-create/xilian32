@@ -1,0 +1,732 @@
+PASS artifact_present:original_inventory.json
+PASS artifact_present:initial_audit.json
+PASS artifact_present:independent_guest_build.json
+PASS artifact_present:independent_model_golden.json
+PASS artifact_present:static_audit.json
+PASS artifact_present:independent_sim_build.json
+PASS original_inventory_rtl16_equal_accepted
+PASS isolated_rtl_exactly16_sv
+PASS verilator_build_used_only_16_isolated_jobs2
+PASS simulated_rtl_hash:xianli32_pkg.sv
+PASS simulated_rtl_hash:xianli32_dec_pkg.sv
+PASS simulated_rtl_hash:xianli32_alu.sv
+PASS simulated_rtl_hash:xianli32_decoder.sv
+PASS simulated_rtl_hash:xianli32_regfile.sv
+PASS simulated_rtl_hash:xianli32_mem.sv
+PASS simulated_rtl_hash:xianli32_muldiv.sv
+PASS simulated_rtl_hash:xianli32_mmu.sv
+PASS simulated_rtl_hash:xianli32_tlb.sv
+PASS simulated_rtl_hash:xianli32_core.sv
+PASS simulated_rtl_hash:xianli32_bringup_ram.sv
+PASS simulated_rtl_hash:xianli32_uart16550.sv
+PASS simulated_rtl_hash:xianli32_boot_rom.sv
+PASS simulated_rtl_hash:xianli32_pic8259.sv
+PASS simulated_rtl_hash:xianli32_pit8254.sv
+PASS simulated_rtl_hash:xianli32_soc.sv
+PASS simulated_tb_hash
+PASS independent_rebuild_baseline_sha_and_len
+PASS rebuilt_bin_bytes_equal_candidate
+PASS rebuild_mutant_exactly_one_data_byte
+PASS rebuilt_vs_candidate_allocated_identical_debug_metadata_only
+PASS rebuilt_elf_byte_identity_not_claimed
+PASS flat_allocated_image_equals_bin_and_candidate
+PASS no_undefined_symbols_no_relocations
+PASS no_int_iret_sysenter_ud2_in_static_kernel_code
+PASS direct_calls_only_to_defined_freestanding_functions
+PASS indirect_call_only_g_ops_dispatch
+PASS seed_data_offset_is_0xbc8_not_executable
+PASS independent_model_baseline_golden
+PASS independent_model_mutant_golden
+PASS mutant_host_counterexample_distinguished
+PASS baseline_run1:tb_final_protocol
+PASS baseline_run1:final_halted_one_committed_hlt_no_exception
+PASS baseline_run1:observed_sleeping0_wakeable1_only
+PASS baseline_run1:16_resetmode_and_all_remaining_cs8_no_user
+PASS baseline_run1:retire_sequence_contiguous_all_traces
+PASS baseline_run1:retire_cycles_strictly_increasing
+PASS baseline_run1:no_exception_or_framing_or_unexpected_cs
+PASS baseline_run1:rx_413_archived_indices
+PASS baseline_run1:top_txd_decoded_bytes_equal_independent_model_baseline
+PASS baseline_run1:uart_receiver_reports_wellformed_back_to_back_frames
+PASS baseline_run1:all_uart_received_before_final_hlt
+PASS baseline_run1:baseline_accepts_only_baseline_golden
+PASS baseline_run1:every_retire_bytes_match_rebuilt_map_and_valid_static_instruction_boundary
+PASS baseline_run1:trace_classification_includes_one_cs8_reported_rm_to_pm_jump
+PASS baseline_run1:only_and_final_committed_hlt_at_hang_0x53
+PASS baseline_run1:all_14_kernel_function_entries_executed_including_5_ops
+PASS baseline_run1:reset_real16_to_protected_entry_cmain_hang_landmarks
+PASS baseline_run1:rep_stos_bss_clear_and_call_cmain_present
+PASS baseline_run1:real_in_out_commits_observed_at_uart_poll_sites
+PASS baseline_run2:tb_final_protocol
+PASS baseline_run2:final_halted_one_committed_hlt_no_exception
+PASS baseline_run2:observed_sleeping0_wakeable1_only
+PASS baseline_run2:16_resetmode_and_all_remaining_cs8_no_user
+PASS baseline_run2:retire_sequence_contiguous_all_traces
+PASS baseline_run2:retire_cycles_strictly_increasing
+PASS baseline_run2:no_exception_or_framing_or_unexpected_cs
+PASS baseline_run2:rx_413_archived_indices
+PASS baseline_run2:top_txd_decoded_bytes_equal_independent_model_baseline
+PASS baseline_run2:uart_receiver_reports_wellformed_back_to_back_frames
+PASS baseline_run2:all_uart_received_before_final_hlt
+PASS baseline_run2:baseline_accepts_only_baseline_golden
+PASS baseline_run2:every_retire_bytes_match_rebuilt_map_and_valid_static_instruction_boundary
+PASS baseline_run2:trace_classification_includes_one_cs8_reported_rm_to_pm_jump
+PASS baseline_run2:only_and_final_committed_hlt_at_hang_0x53
+PASS baseline_run2:all_14_kernel_function_entries_executed_including_5_ops
+PASS baseline_run2:reset_real16_to_protected_entry_cmain_hang_landmarks
+PASS baseline_run2:rep_stos_bss_clear_and_call_cmain_present
+PASS baseline_run2:real_in_out_commits_observed_at_uart_poll_sites
+PASS mutant_run1:tb_final_protocol
+PASS mutant_run1:final_halted_one_committed_hlt_no_exception
+PASS mutant_run1:observed_sleeping0_wakeable1_only
+PASS mutant_run1:16_resetmode_and_all_remaining_cs8_no_user
+PASS mutant_run1:retire_sequence_contiguous_all_traces
+PASS mutant_run1:retire_cycles_strictly_increasing
+PASS mutant_run1:no_exception_or_framing_or_unexpected_cs
+PASS mutant_run1:rx_413_archived_indices
+PASS mutant_run1:top_txd_decoded_bytes_equal_independent_model_mutant
+PASS mutant_run1:uart_receiver_reports_wellformed_back_to_back_frames
+PASS mutant_run1:all_uart_received_before_final_hlt
+PASS mutant_run1:baseline_accepts_only_baseline_golden
+PASS mutant_run1:baseline_golden_rejects_mutant_output
+PASS mutant_run1:every_retire_bytes_match_rebuilt_map_and_valid_static_instruction_boundary
+PASS mutant_run1:trace_classification_includes_one_cs8_reported_rm_to_pm_jump
+PASS mutant_run1:only_and_final_committed_hlt_at_hang_0x53
+PASS mutant_run1:all_14_kernel_function_entries_executed_including_5_ops
+PASS mutant_run1:reset_real16_to_protected_entry_cmain_hang_landmarks
+PASS mutant_run1:rep_stos_bss_clear_and_call_cmain_present
+PASS mutant_run1:real_in_out_commits_observed_at_uart_poll_sites
+PASS mutant_run2:tb_final_protocol
+PASS mutant_run2:final_halted_one_committed_hlt_no_exception
+PASS mutant_run2:observed_sleeping0_wakeable1_only
+PASS mutant_run2:16_resetmode_and_all_remaining_cs8_no_user
+PASS mutant_run2:retire_sequence_contiguous_all_traces
+PASS mutant_run2:retire_cycles_strictly_increasing
+PASS mutant_run2:no_exception_or_framing_or_unexpected_cs
+PASS mutant_run2:rx_413_archived_indices
+PASS mutant_run2:top_txd_decoded_bytes_equal_independent_model_mutant
+PASS mutant_run2:uart_receiver_reports_wellformed_back_to_back_frames
+PASS mutant_run2:all_uart_received_before_final_hlt
+PASS mutant_run2:baseline_accepts_only_baseline_golden
+PASS mutant_run2:baseline_golden_rejects_mutant_output
+PASS mutant_run2:every_retire_bytes_match_rebuilt_map_and_valid_static_instruction_boundary
+PASS mutant_run2:trace_classification_includes_one_cs8_reported_rm_to_pm_jump
+PASS mutant_run2:only_and_final_committed_hlt_at_hang_0x53
+PASS mutant_run2:all_14_kernel_function_entries_executed_including_5_ops
+PASS mutant_run2:reset_real16_to_protected_entry_cmain_hang_landmarks
+PASS mutant_run2:rep_stos_bss_clear_and_call_cmain_present
+PASS mutant_run2:real_in_out_commits_observed_at_uart_poll_sites
+PASS repeat_baseline_two_runs_identical_rx_trace_final
+PASS repeat_mutant_two_runs_identical_rx_trace_final_canonical
+PASS mutant_run_differs_from_baseline
+PASS protocol_negative_expect_mismatch_is_not_complete
+PASS protocol_negative_actual_observations_unchanged
+{
+  "SUMMARY": {
+    "pass": 123,
+    "fail": 0,
+    "total": 123
+  },
+  "baseline": {
+    "variant": "baseline",
+    "bytes": 413,
+    "uart_text_sha256": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178",
+    "checksum": "0x095C788E",
+    "rx_count": 413,
+    "rx_first_cycle": 750374,
+    "rx_last_cycle": 1541414,
+    "uart_delta_histogram": {
+      "1920": 412
+    },
+    "uart_delta_min": 1920,
+    "uart_delta_max": 1920,
+    "commits_total": 87710,
+    "commits_cs8_reported": 87694,
+    "commits_kernel_genuine": 87693,
+    "reset_stub_commits_cs_reported_f000_or_0": 16,
+    "transition_rm_to_pm_reported_cs8": 1,
+    "first_commit_cycle": 15,
+    "last_commit_cycle": 1541708,
+    "final_hlt_cycle": 1541708,
+    "final_hlt_eip": "0x53",
+    "halted": 1,
+    "sleeping": 0,
+    "wakeable": 1,
+    "exceptions": 0,
+    "special_iret": 0,
+    "elapsed_sim_cycles": 1541708,
+    "unique_kernel_static_eips_executed": 954,
+    "static_instructions": 965,
+    "instruction_count_coverage": 98.86,
+    "static_bytes": 2481,
+    "executed_static_bytes": 2461,
+    "byte_coverage": 99.194,
+    "static_unexecuted_eips": [
+      84,
+      86,
+      87,
+      1799,
+      2251,
+      2252,
+      2253,
+      2254,
+      2255,
+      2531,
+      2536
+    ],
+    "function_entries_hit": {
+      "workload": true,
+      "uart_hex": true,
+      "fib": true,
+      "sieve": true,
+      "fill_and_sort": true,
+      "switch_mix": true,
+      "fp_dispatch": true,
+      "struct_score": true,
+      "op_add": true,
+      "op_xor": true,
+      "op_sub": true,
+      "op_mul": true,
+      "op_rot": true,
+      "c_main": true
+    },
+    "uint8_io_instruction_commits": 12308,
+    "unique_io_eips": [
+      "0x00c4",
+      "0x00cf",
+      "0x00e4",
+      "0x00ef",
+      "0x0104",
+      "0x010f",
+      "0x0120",
+      "0x012b",
+      "0x0130",
+      "0x013b",
+      "0x0140",
+      "0x014b",
+      "0x0150",
+      "0x015b",
+      "0x0160",
+      "0x016b",
+      "0x0170",
+      "0x017b",
+      "0x0180",
+      "0x018b",
+      "0x0190",
+      "0x019b",
+      "0x01a0",
+      "0x01ab",
+      "0x01c0",
+      "0x01cb",
+      "0x01d4",
+      "0x01df",
+      "0x0200",
+      "0x04d0",
+      "0x04ec",
+      "0x0500",
+      "0x051c",
+      "0x0530",
+      "0x054c",
+      "0x0560",
+      "0x057c",
+      "0x0590",
+      "0x05ac",
+      "0x05c0",
+      "0x05dc",
+      "0x05f0",
+      "0x060c",
+      "0x0620",
+      "0x063b"
+    ],
+    "dynamic_top_mnemonics": [
+      [
+        "mov",
+        13009
+      ],
+      [
+        "je",
+        12132
+      ],
+      [
+        "test",
+        12084
+      ],
+      [
+        "in",
+        11895
+      ],
+      [
+        "add",
+        6158
+      ],
+      [
+        "push",
+        5163
+      ],
+      [
+        "pop",
+        5132
+      ],
+      [
+        "cmp",
+        4466
+      ],
+      [
+        "nop",
+        3032
+      ],
+      [
+        "xor",
+        2837
+      ],
+      [
+        "jb",
+        1876
+      ],
+      [
+        "call",
+        1746
+      ],
+      [
+        "ret",
+        1746
+      ],
+      [
+        "lea",
+        1740
+      ],
+      [
+        "ja",
+        1730
+      ],
+      [
+        "jne",
+        551
+      ]
+    ],
+    "static_conditional_branches": 59,
+    "conditional_branches_observed": 59,
+    "conditional_branch_both_directions": 50,
+    "jcc_details": {
+      "0x00b3": [
+        "je",
+        [
+          "not_taken"
+        ]
+      ],
+      "0x00c7": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x00d7": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x00e7": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0107": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0114": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0123": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0133": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0143": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0153": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0163": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0173": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0183": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0193": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x01a3": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x01c3": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x01d7": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x01eb": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0203": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0427": [
+        "je",
+        [
+          "not_taken"
+        ]
+      ],
+      "0x0446": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x049a": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x04d3": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x04e0": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0503": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0510": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0533": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0540": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0563": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0570": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0593": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x05a0": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x05c3": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x05d0": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x05f3": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0600": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0623": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x062b": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x064c": [
+        "jb",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0660": [
+        "ja",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0696": [
+        "jb",
+        [
+          "not_taken"
+        ]
+      ],
+      "0x06bb": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x06bf": [
+        "je",
+        [
+          "not_taken"
+        ]
+      ],
+      "0x06d5": [
+        "jne",
+        [
+          "not_taken"
+        ]
+      ],
+      "0x06e6": [
+        "jae",
+        [
+          "taken"
+        ]
+      ],
+      "0x0705": [
+        "jae",
+        [
+          "taken"
+        ]
+      ],
+      "0x0738": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0742": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0753": [
+        "ja",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0769": [
+        "jbe",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x08e6": [
+        "jle",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x08ec": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x08f9": [
+        "je",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0906": [
+        "jle",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x090c": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0926": [
+        "jae",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0962": [
+        "je",
+        [
+          "not_taken"
+        ]
+      ],
+      "0x09dc": [
+        "jne",
+        [
+          "not_taken",
+          "taken"
+        ]
+      ],
+      "0x0a40": [
+        "je",
+        [
+          "not_taken"
+        ]
+      ]
+    },
+    "direct_call_edges_static": 12,
+    "indirect_call_site": [
+      "0x947"
+    ],
+    "log_sha256": "d29aadaacb77307f60c1e256f9c5e4d68dfc0cbce3929c34bcc5fd22299d4802",
+    "canonical_sha256": "ffb6213240cd44d3932ceb41a7aa7b5d6bb903dbdc8b3fb3698f6c9c86eb5367"
+  },
+  "mutant_checksum": "0xFF364494",
+  "negative_protocol": {
+    "expected": 412,
+    "rx_count": 413,
+    "complete": 0,
+    "hlt": 1,
+    "canonical_sha256": "2e407ede2d4198b6f89d0bcef315c6ded72de62b57d137e2562ee3b25b4be5a3"
+  }
+}
+SUMMARY d1_independent pass=123 fail=0 total=123

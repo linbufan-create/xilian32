@@ -1,0 +1,62 @@
+{
+ "kind": "verifier-produced-d2b-independent-evidence-files",
+ "generated_note": "Finalize manifest excludes itself from its entries.",
+ "files": {
+  "verification/results/d2b_candidate_static_audit.log": {
+   "bytes": 31561,
+   "sha256": "cb0f4c9ee54c18140c2f631c1cb3664a8cea4e0705ae503330d486aae15a344c"
+  },
+  "verification/results/d2b_independent_summary.json": {
+   "bytes": 58113,
+   "sha256": "25b770a981a8ed218099e8a497acba7ac1b7df490fff49eca9e8c5a2250a0b03"
+  },
+  "verification/results/d2b_independent_d1.json": {
+   "bytes": 7471,
+   "sha256": "5d95daa9abb26ca19b1efcd2a5fc9d9bc9bb1c5e52dd679d5ca60473712bef60"
+  },
+  "verification/results/d2b_independent_d1.log": {
+   "bytes": 598,
+   "sha256": "9bb03211b866f8fcd4f2f396b6aef706531082b648f3cb2cb3b94deda20ff20e"
+  },
+  "verification/prep/d2b_review/audit_d2b.py": {
+   "bytes": 8307,
+   "sha256": "658cb8feed62fca0b190fe2c8b2f249df2ed7fe95b9bdb91c489be2de973a1f1"
+  },
+  "verification/prep/d2b_review/run_d2b_d1.py": {
+   "bytes": 9939,
+   "sha256": "69533cbb6c15dc4b548a3fac88bbd046b2dc5842c40ba53e03428245cc2904ec"
+  },
+  "verification/prep/d2b_review/check_d2b_d1.py": {
+   "bytes": 6350,
+   "sha256": "ef8ccf16d32902fa9217749fc5505bec6c8ffc3fe15efba16950ed69b7b4c56f"
+  },
+  "verification/prep/d2b_review/finalize_d2b.py": {
+   "bytes": 7944,
+   "sha256": "bee90f4f31c566d81c4710546e3e8aec023dcb3848bae2c68e3c2618855c81ef"
+  },
+  "verification/prep/d2b_review/static_audit.json": {
+   "bytes": 90701,
+   "sha256": "3626536b875a0dba25c32b37e6ead3770d2fad261cdb480de9d34c50c4240f6e"
+  },
+  "verification/prep/d2b_review/candidate_tree_sha256.txt": {
+   "bytes": 40074,
+   "sha256": "06e7886adf7678d6bfe48882548bf2dfff9c17d55e56d9a99218ac52ce485986"
+  },
+  "verification/prep/d2b_review/d1_probe_run.log": {
+   "bytes": 1707,
+   "sha256": "7eb8f091ff5bd7692986d002f356d8ddb256e56c2025130785b650782858e894"
+  },
+  "verification/prep/d2b_review/d1_probe/build_meta.json": {
+   "bytes": 10830,
+   "sha256": "d9161cd36efdf49a7a9a41a56ea28c598ca6a620b8ecf3e966c7e5d5fa1123e8"
+  },
+  "verification/prep/d2b_review/d1_probe/runs/uart_run1.log": {
+   "bytes": 19764274,
+   "sha256": "490ab62ddeecb348203fe3752ec5adcd9b33b748e50b02c913d7da1a266f52f2"
+  },
+  "verification/prep/d2b_review/d1_probe/runs/uart_run2.log": {
+   "bytes": 19764274,
+   "sha256": "672ef9e6373e6898eba99e95c2c65846bf4e04b76ac15de6bbe8e58ef980465b"
+  }
+ }
+}

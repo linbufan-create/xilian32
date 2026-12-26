@@ -1,0 +1,135 @@
+{
+ "elf": {
+  "sha256": "f4c76179e2bad2362a1ef35875fc0767a6a89c5f6e6ad54807eb5c25dc887173",
+  "bytes": 20968,
+  "class_bits": 8,
+  "little_endian": true
+ },
+ "bin": {
+  "demo.bin": {
+   "sha256": "ac405a9cb1ed907600441d82ef83da1ce38849bde0735850e99185ff5f9439c5",
+   "bytes": 3140
+  },
+  "demo.elf": {
+   "sha256": "f4c76179e2bad2362a1ef35875fc0767a6a89c5f6e6ad54807eb5c25dc887173",
+   "bytes": 20968
+  }
+ },
+ "sections_with_hits_or_debug": [
+  {
+   "name": ".debug_info",
+   "offset_hex": "0x1c44",
+   "size": 3642,
+   "flags_hex": "0x0",
+   "alloc": false,
+   "hits": [
+    "x86_cpu_from_scratch",
+    "c190_demo_c_smoke_cloud",
+    "C:/Tools"
+   ]
+  },
+  {
+   "name": ".debug_abbrev",
+   "offset_hex": "0x2a7e",
+   "size": 675,
+   "flags_hex": "0x0",
+   "alloc": false,
+   "hits": []
+  },
+  {
+   "name": ".debug_aranges",
+   "offset_hex": "0x2d21",
+   "size": 32,
+   "flags_hex": "0x0",
+   "alloc": false,
+   "hits": []
+  },
+  {
+   "name": ".debug_line",
+   "offset_hex": "0x2d41",
+   "size": 2061,
+   "flags_hex": "0x0",
+   "alloc": false,
+   "hits": [
+    "x86_cpu_from_scratch",
+    "c190_demo_c_smoke_cloud",
+    "C:\\Tools",
+    "demo.c"
+   ]
+  },
+  {
+   "name": ".debug_loc",
+   "offset_hex": "0x354e",
+   "size": 3834,
+   "flags_hex": "0x0",
+   "alloc": false,
+   "hits": []
+  },
+  {
+   "name": ".debug_ranges",
+   "offset_hex": "0x4448",
+   "size": 464,
+   "flags_hex": "0x0",
+   "alloc": false,
+   "hits": []
+  },
+  {
+   "name": ".debug_str",
+   "offset_hex": "0x4618",
+   "size": 669,
+   "flags_hex": "0x30",
+   "alloc": false,
+   "hits": [
+    "x86_cpu_from_scratch",
+    "c190_demo_c_smoke_cloud",
+    "C:/Tools",
+    "C:\\Tools",
+    "demo.c"
+   ]
+  },
+  {
+   "name": ".debug_frame",
+   "offset_hex": "0x48b8",
+   "size": 488,
+   "flags_hex": "0x0",
+   "alloc": false,
+   "hits": []
+  },
+  {
+   "name": ".strtab",
+   "offset_hex": "0x4e0a",
+   "size": 347,
+   "flags_hex": "0x0",
+   "alloc": false,
+   "hits": [
+    "demo.c"
+   ]
+  }
+ ],
+ "matching_printable_strings": [
+  {
+   "offset_hex": "0x1c5c",
+   "string": "C:\\\\Tools\\\\x86_cpu_from_scratch\\\\build\\\\c190_demo_c_smoke_cloud\\\\src/boot.S"
+  },
+  {
+   "offset_hex": "0x1ca8",
+   "string": "C:/Tools/x86_cpu_from_scratch/build/c190_demo_c_smoke_cloud"
+  },
+  {
+   "offset_hex": "0x2d5d",
+   "string": "C:\\\\Tools\\\\x86_cpu_from_scratch\\\\build\\\\c190_demo_c_smoke_cloud\\\\src"
+  },
+  {
+   "offset_hex": "0x2df3",
+   "string": "C:\\Tools\\x86_cpu_from_scratch\\build\\c190_demo_c_smoke_cloud\\src"
+  },
+  {
+   "offset_hex": "0x4785",
+   "string": "C:/Tools/x86_cpu_from_scratch/build/c190_demo_c_smoke_cloud"
+  },
+  {
+   "offset_hex": "0x47f0",
+   "string": "C:\\Tools\\x86_cpu_from_scratch\\build\\c190_demo_c_smoke_cloud\\src/demo.c"
+  }
+ ]
+}

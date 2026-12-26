@@ -1,0 +1,13 @@
+XIANLI32 D2c CLEAN CANDIDATE INDEPENDENT INCREMENTAL STATIC/DOCS REVIEW
+PASS: tree ordinary_files=151 dirs=14 bytes=2072225 special=0 readonly_files=151
+PASS: no D2B_VALIDATION/logs/caches/extra deliverables in clean candidate
+PASS: new manifest sha256=5a11505033585127150ab611675dfda1634d6259c9ec7024aa4d7da4593d2da2 rows=151 unique=151 bad=0 missing=0 extra=0 all_sizes_hashes_match
+PASS: old archive rehashed=151 vs prior independent baseline mismatches=0
+PASS: source payload json sha256=f6457e8ec63d1dc491c61873cc04ab678092552533566c8f91b4ed9aee25e421 matches declared
+PASS: actual delta exactly two docs, unchanged=149 bytes=2033718 delta_bytes=+8081; RTL/TB/executables/expected byte-identical
+PASS: changed docs UART wording bounded to v3.16; personal/doc drive-path tokens=0
+PASS: independent manifest reserialization and sorted sha256 list both byte-identical
+RESIDUE-1-NON-RTL: frozen examples/d1_c_demo/scripts/verify_uart.py:101 still has an unqualified later-frames-1920 comment; code checks fixed D1 traffic and revised docs scope it narrowly
+RESIDUE-2-NON-RTL: frozen examples/d1_c_demo/bin/demo.elf non-alloc DWARF contains old workspace/cache path strings; no personal username/AppData token, loaded bytes and demo.bin SHA ac405a9c...f9439c5 unaffected
+SCOPE: D2c static/document increment only; D1 prior independent 30/0 and S4a5 prior independent 605/0 reused, not rerun; design self-tests not independent
+VERDICT: PASS_WITH_DISCLOSED_RESIDUALS; root decides whether residuals are acceptable for D2b release/promotion. No unconditional zero-residue certificate.

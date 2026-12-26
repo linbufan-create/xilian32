@@ -1,0 +1,3019 @@
+{
+  "summary": {
+    "pass": 123,
+    "fail": 0,
+    "total": 123
+  },
+  "failures": [],
+  "notes": [
+    "Rebuilt ELF differs from candidate ELF only in non-allocated debug metadata (.debug_info/.debug_line/.debug_str), expected from build paths; all allocated sections and raw flat bin match exactly. Candidate ELF hash is not treated as a reproducible build hash.",
+    "All DUT-visible evidence comes from verifier TB sampling uart_txd_o and public trace_o/exc_trace_o/halted_o/sleeping_o/wakeable_hlt_o. TB has no hierarchical references, force, deposit or internal counters.",
+    "Coverage is retired-instruction/byte coverage on baseline_run1 only, not RTL line/toggle coverage. Unexecuted static instructions include compiler alignment padding and untaken paths; see stats.",
+    "Mutant is a valid changed-input program, not malformed hardware traffic: its own independent golden matches; feeding its output to baseline golden fails. Protocol negative expects 412 but observes 413, complete=0.",
+    "Pin observation at final HLT: halted_o=1, sleeping_o=0, wakeable_hlt_o=1. This is raw pin state for this image (IF=0), not a claim about wakeable-HLT sleep behavior.",
+    "UART bytes are decoded from only top-level uart_txd_o by the independent 8N1 receiver (192 cycles/bit, start/bit midpoints, stop must be 1). Baseline RX timestamps have all 412 consecutive gaps=1920 cycles. Mutant has 411 gaps=1920 and its first gap (F to I) is observed at 1912 cycles, deterministic on an independent second run of the same executable/image. RX cyc is receiver stop-sample timestamp, not a claimed TX-edge timestamp. Checker's lower-bound sanity threshold is 1904 cycles for well-formed back-to-back receiver frames, NOT a claim that every TX bit/start gap is exactly 192/1920 cycles. This timing detail is reported for design review, not silently rounded to nominal.",
+    "Trace CS observation on the two realmode->protected jumps: far jmp at 0xfffa is reported cs=0 while EIP=0xfffa(len5); far jmp at low 0x1b is reported cs=8 while EIP=0x1b(len8). Checker validates their raw bytes against reset low image and counts them separately. TB kernel count includes the latter, resetmode count includes the former.",
+    "REP STOSB trace semantics observed: 100 iterations, each produces a RET record with rep=1/len2/instr bytes f3aa. Continuing iterations report eip=0x4c, last=0; final iteration reports eip=0x4e (already advanced), last=1. Checker maps the final record back to static instruction 0x4c for byte/mnemonic/coverage accounting. This is retirement-event counting, not 100 architecturally distinct instructions; the next RET at 0x4e is CALL c_main.",
+    "Direct calls statically target nine defined guest functions; fifth operation reaches op_add/op_xor/op_sub/op_mul/op_rot via one indirect g_ops call site 0x947. Execution of all five entries is checked dynamically."
+  ],
+  "runs": {
+    "baseline_run1": {
+      "variant": "baseline",
+      "bytes": 413,
+      "uart_text_sha256": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178",
+      "checksum": "0x095C788E",
+      "rx_count": 413,
+      "rx_first_cycle": 750374,
+      "rx_last_cycle": 1541414,
+      "uart_delta_histogram": {
+        "1920": 412
+      },
+      "uart_delta_min": 1920,
+      "uart_delta_max": 1920,
+      "commits_total": 87710,
+      "commits_cs8_reported": 87694,
+      "commits_kernel_genuine": 87693,
+      "reset_stub_commits_cs_reported_f000_or_0": 16,
+      "transition_rm_to_pm_reported_cs8": 1,
+      "first_commit_cycle": 15,
+      "last_commit_cycle": 1541708,
+      "final_hlt_cycle": 1541708,
+      "final_hlt_eip": "0x53",
+      "halted": 1,
+      "sleeping": 0,
+      "wakeable": 1,
+      "exceptions": 0,
+      "special_iret": 0,
+      "elapsed_sim_cycles": 1541708,
+      "unique_kernel_static_eips_executed": 954,
+      "static_instructions": 965,
+      "instruction_count_coverage": 98.86,
+      "static_bytes": 2481,
+      "executed_static_bytes": 2461,
+      "byte_coverage": 99.194,
+      "static_unexecuted_eips": [
+        84,
+        86,
+        87,
+        1799,
+        2251,
+        2252,
+        2253,
+        2254,
+        2255,
+        2531,
+        2536
+      ],
+      "function_entries_hit": {
+        "workload": true,
+        "uart_hex": true,
+        "fib": true,
+        "sieve": true,
+        "fill_and_sort": true,
+        "switch_mix": true,
+        "fp_dispatch": true,
+        "struct_score": true,
+        "op_add": true,
+        "op_xor": true,
+        "op_sub": true,
+        "op_mul": true,
+        "op_rot": true,
+        "c_main": true
+      },
+      "uint8_io_instruction_commits": 12308,
+      "unique_io_eips": [
+        "0x00c4",
+        "0x00cf",
+        "0x00e4",
+        "0x00ef",
+        "0x0104",
+        "0x010f",
+        "0x0120",
+        "0x012b",
+        "0x0130",
+        "0x013b",
+        "0x0140",
+        "0x014b",
+        "0x0150",
+        "0x015b",
+        "0x0160",
+        "0x016b",
+        "0x0170",
+        "0x017b",
+        "0x0180",
+        "0x018b",
+        "0x0190",
+        "0x019b",
+        "0x01a0",
+        "0x01ab",
+        "0x01c0",
+        "0x01cb",
+        "0x01d4",
+        "0x01df",
+        "0x0200",
+        "0x04d0",
+        "0x04ec",
+        "0x0500",
+        "0x051c",
+        "0x0530",
+        "0x054c",
+        "0x0560",
+        "0x057c",
+        "0x0590",
+        "0x05ac",
+        "0x05c0",
+        "0x05dc",
+        "0x05f0",
+        "0x060c",
+        "0x0620",
+        "0x063b"
+      ],
+      "dynamic_top_mnemonics": [
+        [
+          "mov",
+          13009
+        ],
+        [
+          "je",
+          12132
+        ],
+        [
+          "test",
+          12084
+        ],
+        [
+          "in",
+          11895
+        ],
+        [
+          "add",
+          6158
+        ],
+        [
+          "push",
+          5163
+        ],
+        [
+          "pop",
+          5132
+        ],
+        [
+          "cmp",
+          4466
+        ],
+        [
+          "nop",
+          3032
+        ],
+        [
+          "xor",
+          2837
+        ],
+        [
+          "jb",
+          1876
+        ],
+        [
+          "call",
+          1746
+        ],
+        [
+          "ret",
+          1746
+        ],
+        [
+          "lea",
+          1740
+        ],
+        [
+          "ja",
+          1730
+        ],
+        [
+          "jne",
+          551
+        ]
+      ],
+      "static_conditional_branches": 59,
+      "conditional_branches_observed": 59,
+      "conditional_branch_both_directions": 50,
+      "jcc_details": {
+        "0x00b3": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x00c7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x00d7": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x00e7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0107": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0114": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0123": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0133": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0143": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0153": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0163": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0173": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0183": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0193": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01a3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01c3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01d7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01eb": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0203": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0427": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x0446": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x049a": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x04d3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x04e0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0503": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0510": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0533": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0540": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0563": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0570": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0593": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05a0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05c3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05d0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05f3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0600": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0623": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x062b": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x064c": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0660": [
+          "ja",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0696": [
+          "jb",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06bb": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x06bf": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06d5": [
+          "jne",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06e6": [
+          "jae",
+          [
+            "taken"
+          ]
+        ],
+        "0x0705": [
+          "jae",
+          [
+            "taken"
+          ]
+        ],
+        "0x0738": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0742": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0753": [
+          "ja",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0769": [
+          "jbe",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08e6": [
+          "jle",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08ec": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08f9": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0906": [
+          "jle",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x090c": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0926": [
+          "jae",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0962": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x09dc": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0a40": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ]
+      },
+      "direct_call_edges_static": 12,
+      "indirect_call_site": [
+        "0x947"
+      ],
+      "log_sha256": "d29aadaacb77307f60c1e256f9c5e4d68dfc0cbce3929c34bcc5fd22299d4802",
+      "canonical_sha256": "ffb6213240cd44d3932ceb41a7aa7b5d6bb903dbdc8b3fb3698f6c9c86eb5367"
+    },
+    "baseline_run2": {
+      "variant": "baseline",
+      "bytes": 413,
+      "uart_text_sha256": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178",
+      "checksum": "0x095C788E",
+      "rx_count": 413,
+      "rx_first_cycle": 750374,
+      "rx_last_cycle": 1541414,
+      "uart_delta_histogram": {
+        "1920": 412
+      },
+      "uart_delta_min": 1920,
+      "uart_delta_max": 1920,
+      "commits_total": 87710,
+      "commits_cs8_reported": 87694,
+      "commits_kernel_genuine": 87693,
+      "reset_stub_commits_cs_reported_f000_or_0": 16,
+      "transition_rm_to_pm_reported_cs8": 1,
+      "first_commit_cycle": 15,
+      "last_commit_cycle": 1541708,
+      "final_hlt_cycle": 1541708,
+      "final_hlt_eip": "0x53",
+      "halted": 1,
+      "sleeping": 0,
+      "wakeable": 1,
+      "exceptions": 0,
+      "special_iret": 0,
+      "elapsed_sim_cycles": 1541708,
+      "unique_kernel_static_eips_executed": 954,
+      "static_instructions": 965,
+      "instruction_count_coverage": 98.86,
+      "static_bytes": 2481,
+      "executed_static_bytes": 2461,
+      "byte_coverage": 99.194,
+      "static_unexecuted_eips": [
+        84,
+        86,
+        87,
+        1799,
+        2251,
+        2252,
+        2253,
+        2254,
+        2255,
+        2531,
+        2536
+      ],
+      "function_entries_hit": {
+        "workload": true,
+        "uart_hex": true,
+        "fib": true,
+        "sieve": true,
+        "fill_and_sort": true,
+        "switch_mix": true,
+        "fp_dispatch": true,
+        "struct_score": true,
+        "op_add": true,
+        "op_xor": true,
+        "op_sub": true,
+        "op_mul": true,
+        "op_rot": true,
+        "c_main": true
+      },
+      "uint8_io_instruction_commits": 12308,
+      "unique_io_eips": [
+        "0x00c4",
+        "0x00cf",
+        "0x00e4",
+        "0x00ef",
+        "0x0104",
+        "0x010f",
+        "0x0120",
+        "0x012b",
+        "0x0130",
+        "0x013b",
+        "0x0140",
+        "0x014b",
+        "0x0150",
+        "0x015b",
+        "0x0160",
+        "0x016b",
+        "0x0170",
+        "0x017b",
+        "0x0180",
+        "0x018b",
+        "0x0190",
+        "0x019b",
+        "0x01a0",
+        "0x01ab",
+        "0x01c0",
+        "0x01cb",
+        "0x01d4",
+        "0x01df",
+        "0x0200",
+        "0x04d0",
+        "0x04ec",
+        "0x0500",
+        "0x051c",
+        "0x0530",
+        "0x054c",
+        "0x0560",
+        "0x057c",
+        "0x0590",
+        "0x05ac",
+        "0x05c0",
+        "0x05dc",
+        "0x05f0",
+        "0x060c",
+        "0x0620",
+        "0x063b"
+      ],
+      "dynamic_top_mnemonics": [
+        [
+          "mov",
+          13009
+        ],
+        [
+          "je",
+          12132
+        ],
+        [
+          "test",
+          12084
+        ],
+        [
+          "in",
+          11895
+        ],
+        [
+          "add",
+          6158
+        ],
+        [
+          "push",
+          5163
+        ],
+        [
+          "pop",
+          5132
+        ],
+        [
+          "cmp",
+          4466
+        ],
+        [
+          "nop",
+          3032
+        ],
+        [
+          "xor",
+          2837
+        ],
+        [
+          "jb",
+          1876
+        ],
+        [
+          "call",
+          1746
+        ],
+        [
+          "ret",
+          1746
+        ],
+        [
+          "lea",
+          1740
+        ],
+        [
+          "ja",
+          1730
+        ],
+        [
+          "jne",
+          551
+        ]
+      ],
+      "static_conditional_branches": 59,
+      "conditional_branches_observed": 59,
+      "conditional_branch_both_directions": 50,
+      "jcc_details": {
+        "0x00b3": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x00c7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x00d7": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x00e7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0107": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0114": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0123": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0133": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0143": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0153": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0163": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0173": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0183": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0193": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01a3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01c3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01d7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01eb": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0203": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0427": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x0446": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x049a": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x04d3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x04e0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0503": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0510": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0533": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0540": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0563": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0570": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0593": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05a0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05c3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05d0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05f3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0600": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0623": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x062b": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x064c": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0660": [
+          "ja",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0696": [
+          "jb",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06bb": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x06bf": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06d5": [
+          "jne",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06e6": [
+          "jae",
+          [
+            "taken"
+          ]
+        ],
+        "0x0705": [
+          "jae",
+          [
+            "taken"
+          ]
+        ],
+        "0x0738": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0742": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0753": [
+          "ja",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0769": [
+          "jbe",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08e6": [
+          "jle",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08ec": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08f9": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0906": [
+          "jle",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x090c": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0926": [
+          "jae",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0962": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x09dc": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0a40": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ]
+      },
+      "direct_call_edges_static": 12,
+      "indirect_call_site": [
+        "0x947"
+      ],
+      "log_sha256": "531e61cd0087ff77186dde64c9bffd9b3d6d50a994f7640d75130a2f15e0d016",
+      "canonical_sha256": "ffb6213240cd44d3932ceb41a7aa7b5d6bb903dbdc8b3fb3698f6c9c86eb5367"
+    },
+    "mutant_run1": {
+      "variant": "mutant",
+      "bytes": 413,
+      "uart_text_sha256": "5e453f829a3d110153dbe5184bd275aaea2ef6ce5bba08029c000dd6b1cecbf9",
+      "checksum": "0xFF364494",
+      "rx_count": 413,
+      "rx_first_cycle": 754174,
+      "rx_last_cycle": 1545206,
+      "uart_delta_histogram": {
+        "1912": 1,
+        "1920": 411
+      },
+      "uart_delta_min": 1912,
+      "uart_delta_max": 1920,
+      "commits_total": 87910,
+      "commits_cs8_reported": 87894,
+      "commits_kernel_genuine": 87893,
+      "reset_stub_commits_cs_reported_f000_or_0": 16,
+      "transition_rm_to_pm_reported_cs8": 1,
+      "first_commit_cycle": 15,
+      "last_commit_cycle": 1545478,
+      "final_hlt_cycle": 1545478,
+      "final_hlt_eip": "0x53",
+      "halted": 1,
+      "sleeping": 0,
+      "wakeable": 1,
+      "exceptions": 0,
+      "special_iret": 0,
+      "elapsed_sim_cycles": 1545478,
+      "unique_kernel_static_eips_executed": 954,
+      "static_instructions": 965,
+      "instruction_count_coverage": 98.86,
+      "static_bytes": 2481,
+      "executed_static_bytes": 2461,
+      "byte_coverage": 99.194,
+      "static_unexecuted_eips": [
+        84,
+        86,
+        87,
+        1799,
+        2251,
+        2252,
+        2253,
+        2254,
+        2255,
+        2531,
+        2536
+      ],
+      "function_entries_hit": {
+        "workload": true,
+        "uart_hex": true,
+        "fib": true,
+        "sieve": true,
+        "fill_and_sort": true,
+        "switch_mix": true,
+        "fp_dispatch": true,
+        "struct_score": true,
+        "op_add": true,
+        "op_xor": true,
+        "op_sub": true,
+        "op_mul": true,
+        "op_rot": true,
+        "c_main": true
+      },
+      "uint8_io_instruction_commits": 12308,
+      "unique_io_eips": [
+        "0x00c4",
+        "0x00cf",
+        "0x00e4",
+        "0x00ef",
+        "0x0104",
+        "0x010f",
+        "0x0120",
+        "0x012b",
+        "0x0130",
+        "0x013b",
+        "0x0140",
+        "0x014b",
+        "0x0150",
+        "0x015b",
+        "0x0160",
+        "0x016b",
+        "0x0170",
+        "0x017b",
+        "0x0180",
+        "0x018b",
+        "0x0190",
+        "0x019b",
+        "0x01a0",
+        "0x01ab",
+        "0x01c0",
+        "0x01cb",
+        "0x01d4",
+        "0x01df",
+        "0x0200",
+        "0x04d0",
+        "0x04ec",
+        "0x0500",
+        "0x051c",
+        "0x0530",
+        "0x054c",
+        "0x0560",
+        "0x057c",
+        "0x0590",
+        "0x05ac",
+        "0x05c0",
+        "0x05dc",
+        "0x05f0",
+        "0x060c",
+        "0x0620",
+        "0x063b"
+      ],
+      "dynamic_top_mnemonics": [
+        [
+          "mov",
+          13077
+        ],
+        [
+          "je",
+          12132
+        ],
+        [
+          "test",
+          12084
+        ],
+        [
+          "in",
+          11895
+        ],
+        [
+          "add",
+          6155
+        ],
+        [
+          "push",
+          5163
+        ],
+        [
+          "pop",
+          5132
+        ],
+        [
+          "cmp",
+          4499
+        ],
+        [
+          "nop",
+          3032
+        ],
+        [
+          "xor",
+          2838
+        ],
+        [
+          "jb",
+          1876
+        ],
+        [
+          "call",
+          1746
+        ],
+        [
+          "ret",
+          1746
+        ],
+        [
+          "lea",
+          1740
+        ],
+        [
+          "ja",
+          1730
+        ],
+        [
+          "jne",
+          585
+        ]
+      ],
+      "static_conditional_branches": 59,
+      "conditional_branches_observed": 59,
+      "conditional_branch_both_directions": 50,
+      "jcc_details": {
+        "0x00b3": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x00c7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x00d7": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x00e7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0107": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0114": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0123": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0133": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0143": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0153": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0163": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0173": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0183": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0193": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01a3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01c3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01d7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01eb": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0203": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0427": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x0446": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x049a": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x04d3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x04e0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0503": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0510": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0533": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0540": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0563": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0570": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0593": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05a0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05c3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05d0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05f3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0600": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0623": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x062b": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x064c": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0660": [
+          "ja",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0696": [
+          "jb",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06bb": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x06bf": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06d5": [
+          "jne",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06e6": [
+          "jae",
+          [
+            "taken"
+          ]
+        ],
+        "0x0705": [
+          "jae",
+          [
+            "taken"
+          ]
+        ],
+        "0x0738": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0742": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0753": [
+          "ja",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0769": [
+          "jbe",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08e6": [
+          "jle",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08ec": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08f9": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0906": [
+          "jle",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x090c": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0926": [
+          "jae",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0962": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x09dc": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0a40": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ]
+      },
+      "direct_call_edges_static": 12,
+      "indirect_call_site": [
+        "0x947"
+      ],
+      "log_sha256": "11e52579b77249be96934374cf849faf59efd9c430dbb8c5aa5c699e2c9e3cf8",
+      "canonical_sha256": "f998e9cf4bbea0ab1fb78e0c1640a4ace3102c07edd101e5fed299ec8789ddf1"
+    },
+    "mutant_run2": {
+      "variant": "mutant",
+      "bytes": 413,
+      "uart_text_sha256": "5e453f829a3d110153dbe5184bd275aaea2ef6ce5bba08029c000dd6b1cecbf9",
+      "checksum": "0xFF364494",
+      "rx_count": 413,
+      "rx_first_cycle": 754174,
+      "rx_last_cycle": 1545206,
+      "uart_delta_histogram": {
+        "1912": 1,
+        "1920": 411
+      },
+      "uart_delta_min": 1912,
+      "uart_delta_max": 1920,
+      "commits_total": 87910,
+      "commits_cs8_reported": 87894,
+      "commits_kernel_genuine": 87893,
+      "reset_stub_commits_cs_reported_f000_or_0": 16,
+      "transition_rm_to_pm_reported_cs8": 1,
+      "first_commit_cycle": 15,
+      "last_commit_cycle": 1545478,
+      "final_hlt_cycle": 1545478,
+      "final_hlt_eip": "0x53",
+      "halted": 1,
+      "sleeping": 0,
+      "wakeable": 1,
+      "exceptions": 0,
+      "special_iret": 0,
+      "elapsed_sim_cycles": 1545478,
+      "unique_kernel_static_eips_executed": 954,
+      "static_instructions": 965,
+      "instruction_count_coverage": 98.86,
+      "static_bytes": 2481,
+      "executed_static_bytes": 2461,
+      "byte_coverage": 99.194,
+      "static_unexecuted_eips": [
+        84,
+        86,
+        87,
+        1799,
+        2251,
+        2252,
+        2253,
+        2254,
+        2255,
+        2531,
+        2536
+      ],
+      "function_entries_hit": {
+        "workload": true,
+        "uart_hex": true,
+        "fib": true,
+        "sieve": true,
+        "fill_and_sort": true,
+        "switch_mix": true,
+        "fp_dispatch": true,
+        "struct_score": true,
+        "op_add": true,
+        "op_xor": true,
+        "op_sub": true,
+        "op_mul": true,
+        "op_rot": true,
+        "c_main": true
+      },
+      "uint8_io_instruction_commits": 12308,
+      "unique_io_eips": [
+        "0x00c4",
+        "0x00cf",
+        "0x00e4",
+        "0x00ef",
+        "0x0104",
+        "0x010f",
+        "0x0120",
+        "0x012b",
+        "0x0130",
+        "0x013b",
+        "0x0140",
+        "0x014b",
+        "0x0150",
+        "0x015b",
+        "0x0160",
+        "0x016b",
+        "0x0170",
+        "0x017b",
+        "0x0180",
+        "0x018b",
+        "0x0190",
+        "0x019b",
+        "0x01a0",
+        "0x01ab",
+        "0x01c0",
+        "0x01cb",
+        "0x01d4",
+        "0x01df",
+        "0x0200",
+        "0x04d0",
+        "0x04ec",
+        "0x0500",
+        "0x051c",
+        "0x0530",
+        "0x054c",
+        "0x0560",
+        "0x057c",
+        "0x0590",
+        "0x05ac",
+        "0x05c0",
+        "0x05dc",
+        "0x05f0",
+        "0x060c",
+        "0x0620",
+        "0x063b"
+      ],
+      "dynamic_top_mnemonics": [
+        [
+          "mov",
+          13077
+        ],
+        [
+          "je",
+          12132
+        ],
+        [
+          "test",
+          12084
+        ],
+        [
+          "in",
+          11895
+        ],
+        [
+          "add",
+          6155
+        ],
+        [
+          "push",
+          5163
+        ],
+        [
+          "pop",
+          5132
+        ],
+        [
+          "cmp",
+          4499
+        ],
+        [
+          "nop",
+          3032
+        ],
+        [
+          "xor",
+          2838
+        ],
+        [
+          "jb",
+          1876
+        ],
+        [
+          "call",
+          1746
+        ],
+        [
+          "ret",
+          1746
+        ],
+        [
+          "lea",
+          1740
+        ],
+        [
+          "ja",
+          1730
+        ],
+        [
+          "jne",
+          585
+        ]
+      ],
+      "static_conditional_branches": 59,
+      "conditional_branches_observed": 59,
+      "conditional_branch_both_directions": 50,
+      "jcc_details": {
+        "0x00b3": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x00c7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x00d7": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x00e7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0107": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0114": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0123": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0133": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0143": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0153": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0163": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0173": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0183": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0193": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01a3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01c3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01d7": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x01eb": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0203": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0427": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x0446": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x049a": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x04d3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x04e0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0503": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0510": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0533": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0540": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0563": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0570": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0593": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05a0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05c3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05d0": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x05f3": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0600": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0623": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x062b": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x064c": [
+          "jb",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0660": [
+          "ja",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0696": [
+          "jb",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06bb": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x06bf": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06d5": [
+          "jne",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x06e6": [
+          "jae",
+          [
+            "taken"
+          ]
+        ],
+        "0x0705": [
+          "jae",
+          [
+            "taken"
+          ]
+        ],
+        "0x0738": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0742": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0753": [
+          "ja",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0769": [
+          "jbe",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08e6": [
+          "jle",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08ec": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x08f9": [
+          "je",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0906": [
+          "jle",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x090c": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0926": [
+          "jae",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0962": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ],
+        "0x09dc": [
+          "jne",
+          [
+            "not_taken",
+            "taken"
+          ]
+        ],
+        "0x0a40": [
+          "je",
+          [
+            "not_taken"
+          ]
+        ]
+      },
+      "direct_call_edges_static": 12,
+      "indirect_call_site": [
+        "0x947"
+      ],
+      "log_sha256": "c219da546640f65b90494f8471c587ff5556a4add0082e8c0ea2d46ccf5faecb",
+      "canonical_sha256": "f998e9cf4bbea0ab1fb78e0c1640a4ace3102c07edd101e5fed299ec8789ddf1"
+    }
+  },
+  "negative_protocol": {
+    "expected": 412,
+    "rx_count": 413,
+    "complete": 0,
+    "hlt": 1,
+    "canonical_sha256": "2e407ede2d4198b6f89d0bcef315c6ded72de62b57d137e2562ee3b25b4be5a3"
+  },
+  "checks": [
+    {
+      "name": "artifact_present:original_inventory.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "artifact_present:initial_audit.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "artifact_present:independent_guest_build.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "artifact_present:independent_model_golden.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "artifact_present:static_audit.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "artifact_present:independent_sim_build.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "original_inventory_rtl16_equal_accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "isolated_rtl_exactly16_sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "verilator_build_used_only_16_isolated_jobs2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_pkg.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_dec_pkg.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_alu.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_decoder.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_regfile.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_mem.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_muldiv.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_mmu.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_tlb.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_core.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_bringup_ram.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_uart16550.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_boot_rom.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_pic8259.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_pit8254.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_rtl_hash:xianli32_soc.sv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "simulated_tb_hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "independent_rebuild_baseline_sha_and_len",
+      "pass": true,
+      "detail": "{'elf': 'C:\\\\Tools\\\\x86_cpu_from_scratch\\\\verification\\\\prep\\\\d1_c_smoke\\\\official_candidate\\\\independent_probe\\\\build\\\\guest_rebuild\\\\demo\\\\demo.elf', 'bin': 'C:\\\\Tools\\\\x86_cpu_from_scratch\\\\verification\\\\prep\\\\d1_c_smoke\\\\official_candidate\\\\independent_probe\\\\build\\\\guest_rebuild\\\\demo\\\\demo.bin', 'elf_bytes': 21228, 'elf_sha256': 'd6d83583300258c6a901c3142b9002bb90dcd1fc6ff216d74f1c331cd2e66323', 'bin_bytes': 3140, 'bin_sha256': 'ac405a9cb1ed907600441d82ef83da1ce38849bde0735850e99185ff5f9439c5'}"
+    },
+    {
+      "name": "rebuilt_bin_bytes_equal_candidate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rebuild_mutant_exactly_one_data_byte",
+      "pass": true,
+      "detail": "[{'offset': 3016, 'baseline': 120, 'mutant': 121}]"
+    },
+    {
+      "name": "rebuilt_vs_candidate_allocated_identical_debug_metadata_only",
+      "pass": true,
+      "detail": "['.debug_info', '.debug_line', '.debug_str']"
+    },
+    {
+      "name": "rebuilt_elf_byte_identity_not_claimed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flat_allocated_image_equals_bin_and_candidate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no_undefined_symbols_no_relocations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no_int_iret_sysenter_ud2_in_static_kernel_code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "direct_calls_only_to_defined_freestanding_functions",
+      "pass": true,
+      "detail": "['c_main', 'fib', 'fill_and_sort', 'fp_dispatch', 'sieve', 'struct_score', 'switch_mix', 'uart_hex', 'workload']"
+    },
+    {
+      "name": "indirect_call_only_g_ops_dispatch",
+      "pass": true,
+      "detail": "['0x947']"
+    },
+    {
+      "name": "seed_data_offset_is_0xbc8_not_executable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "independent_model_baseline_golden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "independent_model_mutant_golden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_host_counterexample_distinguished",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run1:tb_final_protocol",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1541708, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87710, 'kernel': 87694, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "baseline_run1:final_halted_one_committed_hlt_no_exception",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1541708, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87710, 'kernel': 87694, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "baseline_run1:observed_sleeping0_wakeable1_only",
+      "pass": true,
+      "detail": "(0, 1)"
+    },
+    {
+      "name": "baseline_run1:16_resetmode_and_all_remaining_cs8_no_user",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1541708, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87710, 'kernel': 87694, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "baseline_run1:retire_sequence_contiguous_all_traces",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run1:retire_cycles_strictly_increasing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run1:no_exception_or_framing_or_unexpected_cs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run1:rx_413_archived_indices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run1:top_txd_decoded_bytes_equal_independent_model_baseline",
+      "pass": true,
+      "detail": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178"
+    },
+    {
+      "name": "baseline_run1:uart_receiver_reports_wellformed_back_to_back_frames",
+      "pass": true,
+      "detail": "(1920, 1920)"
+    },
+    {
+      "name": "baseline_run1:all_uart_received_before_final_hlt",
+      "pass": true,
+      "detail": "(1541414, 1541708)"
+    },
+    {
+      "name": "baseline_run1:baseline_accepts_only_baseline_golden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run1:every_retire_bytes_match_rebuilt_map_and_valid_static_instruction_boundary",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "baseline_run1:trace_classification_includes_one_cs8_reported_rm_to_pm_jump",
+      "pass": true,
+      "detail": "(87694, 16, 87693, 1)"
+    },
+    {
+      "name": "baseline_run1:only_and_final_committed_hlt_at_hang_0x53",
+      "pass": true,
+      "detail": "[1541708]"
+    },
+    {
+      "name": "baseline_run1:all_14_kernel_function_entries_executed_including_5_ops",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "baseline_run1:reset_real16_to_protected_entry_cmain_hang_landmarks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run1:rep_stos_bss_clear_and_call_cmain_present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run1:real_in_out_commits_observed_at_uart_poll_sites",
+      "pass": true,
+      "detail": "{'io_unique_sites': 45}"
+    },
+    {
+      "name": "baseline_run2:tb_final_protocol",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1541708, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87710, 'kernel': 87694, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "baseline_run2:final_halted_one_committed_hlt_no_exception",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1541708, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87710, 'kernel': 87694, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "baseline_run2:observed_sleeping0_wakeable1_only",
+      "pass": true,
+      "detail": "(0, 1)"
+    },
+    {
+      "name": "baseline_run2:16_resetmode_and_all_remaining_cs8_no_user",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1541708, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87710, 'kernel': 87694, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "baseline_run2:retire_sequence_contiguous_all_traces",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run2:retire_cycles_strictly_increasing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run2:no_exception_or_framing_or_unexpected_cs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run2:rx_413_archived_indices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run2:top_txd_decoded_bytes_equal_independent_model_baseline",
+      "pass": true,
+      "detail": "80e2afbca7a028c63171541aa33e01af1290545683bc7a723791e544aeb4d178"
+    },
+    {
+      "name": "baseline_run2:uart_receiver_reports_wellformed_back_to_back_frames",
+      "pass": true,
+      "detail": "(1920, 1920)"
+    },
+    {
+      "name": "baseline_run2:all_uart_received_before_final_hlt",
+      "pass": true,
+      "detail": "(1541414, 1541708)"
+    },
+    {
+      "name": "baseline_run2:baseline_accepts_only_baseline_golden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run2:every_retire_bytes_match_rebuilt_map_and_valid_static_instruction_boundary",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "baseline_run2:trace_classification_includes_one_cs8_reported_rm_to_pm_jump",
+      "pass": true,
+      "detail": "(87694, 16, 87693, 1)"
+    },
+    {
+      "name": "baseline_run2:only_and_final_committed_hlt_at_hang_0x53",
+      "pass": true,
+      "detail": "[1541708]"
+    },
+    {
+      "name": "baseline_run2:all_14_kernel_function_entries_executed_including_5_ops",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "baseline_run2:reset_real16_to_protected_entry_cmain_hang_landmarks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run2:rep_stos_bss_clear_and_call_cmain_present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline_run2:real_in_out_commits_observed_at_uart_poll_sites",
+      "pass": true,
+      "detail": "{'io_unique_sites': 45}"
+    },
+    {
+      "name": "mutant_run1:tb_final_protocol",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1545478, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87910, 'kernel': 87894, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "mutant_run1:final_halted_one_committed_hlt_no_exception",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1545478, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87910, 'kernel': 87894, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "mutant_run1:observed_sleeping0_wakeable1_only",
+      "pass": true,
+      "detail": "(0, 1)"
+    },
+    {
+      "name": "mutant_run1:16_resetmode_and_all_remaining_cs8_no_user",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1545478, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87910, 'kernel': 87894, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "mutant_run1:retire_sequence_contiguous_all_traces",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run1:retire_cycles_strictly_increasing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run1:no_exception_or_framing_or_unexpected_cs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run1:rx_413_archived_indices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run1:top_txd_decoded_bytes_equal_independent_model_mutant",
+      "pass": true,
+      "detail": "5e453f829a3d110153dbe5184bd275aaea2ef6ce5bba08029c000dd6b1cecbf9"
+    },
+    {
+      "name": "mutant_run1:uart_receiver_reports_wellformed_back_to_back_frames",
+      "pass": true,
+      "detail": "(1912, 1920)"
+    },
+    {
+      "name": "mutant_run1:all_uart_received_before_final_hlt",
+      "pass": true,
+      "detail": "(1545206, 1545478)"
+    },
+    {
+      "name": "mutant_run1:baseline_accepts_only_baseline_golden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run1:baseline_golden_rejects_mutant_output",
+      "pass": true,
+      "detail": "{'first_mismatch_offset': 76, 'mismatch_count': 30}"
+    },
+    {
+      "name": "mutant_run1:every_retire_bytes_match_rebuilt_map_and_valid_static_instruction_boundary",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "mutant_run1:trace_classification_includes_one_cs8_reported_rm_to_pm_jump",
+      "pass": true,
+      "detail": "(87894, 16, 87893, 1)"
+    },
+    {
+      "name": "mutant_run1:only_and_final_committed_hlt_at_hang_0x53",
+      "pass": true,
+      "detail": "[1545478]"
+    },
+    {
+      "name": "mutant_run1:all_14_kernel_function_entries_executed_including_5_ops",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "mutant_run1:reset_real16_to_protected_entry_cmain_hang_landmarks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run1:rep_stos_bss_clear_and_call_cmain_present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run1:real_in_out_commits_observed_at_uart_poll_sites",
+      "pass": true,
+      "detail": "{'io_unique_sites': 45}"
+    },
+    {
+      "name": "mutant_run2:tb_final_protocol",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1545478, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87910, 'kernel': 87894, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "mutant_run2:final_halted_one_committed_hlt_no_exception",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1545478, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87910, 'kernel': 87894, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "mutant_run2:observed_sleeping0_wakeable1_only",
+      "pass": true,
+      "detail": "(0, 1)"
+    },
+    {
+      "name": "mutant_run2:16_resetmode_and_all_remaining_cs8_no_user",
+      "pass": true,
+      "detail": "{'complete': 1, 'cyc': 1545478, 'rx_count': 413, 'expected': 413, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87910, 'kernel': 87894, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "mutant_run2:retire_sequence_contiguous_all_traces",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run2:retire_cycles_strictly_increasing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run2:no_exception_or_framing_or_unexpected_cs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run2:rx_413_archived_indices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run2:top_txd_decoded_bytes_equal_independent_model_mutant",
+      "pass": true,
+      "detail": "5e453f829a3d110153dbe5184bd275aaea2ef6ce5bba08029c000dd6b1cecbf9"
+    },
+    {
+      "name": "mutant_run2:uart_receiver_reports_wellformed_back_to_back_frames",
+      "pass": true,
+      "detail": "(1912, 1920)"
+    },
+    {
+      "name": "mutant_run2:all_uart_received_before_final_hlt",
+      "pass": true,
+      "detail": "(1545206, 1545478)"
+    },
+    {
+      "name": "mutant_run2:baseline_accepts_only_baseline_golden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run2:baseline_golden_rejects_mutant_output",
+      "pass": true,
+      "detail": "{'first_mismatch_offset': 76, 'mismatch_count': 30}"
+    },
+    {
+      "name": "mutant_run2:every_retire_bytes_match_rebuilt_map_and_valid_static_instruction_boundary",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "mutant_run2:trace_classification_includes_one_cs8_reported_rm_to_pm_jump",
+      "pass": true,
+      "detail": "(87894, 16, 87893, 1)"
+    },
+    {
+      "name": "mutant_run2:only_and_final_committed_hlt_at_hang_0x53",
+      "pass": true,
+      "detail": "[1545478]"
+    },
+    {
+      "name": "mutant_run2:all_14_kernel_function_entries_executed_including_5_ops",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "mutant_run2:reset_real16_to_protected_entry_cmain_hang_landmarks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run2:rep_stos_bss_clear_and_call_cmain_present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run2:real_in_out_commits_observed_at_uart_poll_sites",
+      "pass": true,
+      "detail": "{'io_unique_sites': 45}"
+    },
+    {
+      "name": "repeat_baseline_two_runs_identical_rx_trace_final",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "repeat_mutant_two_runs_identical_rx_trace_final_canonical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant_run_differs_from_baseline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "protocol_negative_expect_mismatch_is_not_complete",
+      "pass": true,
+      "detail": "{'complete': 0, 'cyc': 1541708, 'rx_count': 413, 'expected': 412, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 87710, 'kernel': 87694, 'resetmode': 16, 'other': 0, 'exc': 0, 'hlt': 1, 'iret': 0}"
+    },
+    {
+      "name": "protocol_negative_actual_observations_unchanged",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
