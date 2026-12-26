@@ -99,7 +99,11 @@ module xilian32_tn20_system #(
 `else
   assign io_in = uart_sel ? uart_data : (sd_sel ? sd_data : 8'hFF);
 `endif
+`ifdef XILIAN32_SD_WRITE
+  xilian32_sd_spi #(.ALLOW_WRITE(1'b1)) u_sd (
+`else
   xilian32_sd_spi u_sd (
+`endif
     .clk_i(clk_i), .rst_ni(sys_rst_ni), .wr_i(io_cs && io_we && sd_sel),
     .addr_i(io_port[2:0]), .data_i(io_out), .data_o(sd_data),
     .sd_miso_i(sd_miso_i), .sd_cs_no(sd_cs_no), .sd_mosi_o(sd_mosi_o), .sd_clk_o(sd_clk_o)

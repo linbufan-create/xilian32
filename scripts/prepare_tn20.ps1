@@ -1,8 +1,8 @@
 # Shared source list and ROM generator. Dot-source from build or simulation.
 function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
-        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage)
-  if ($BootImage) { $SdCard = $true }
+        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite)
+  if ($BootImage -or $SdWrite) { $SdCard = $true }
   if ($SdCard) { $Loader = $true }
   if ($Loader) {
     if ($ShortTest) { throw 'Incompatible ROM selections' }
@@ -95,7 +95,9 @@ function New-Tn20Project {
       $body = Get-Content -LiteralPath $copy -Raw
       Set-Content -LiteralPath $copy -Encoding ascii -Value @(
         if ($BootImage) { '`define XILIAN32_BOOT_IMAGE' }
+        if ($SdWrite) { '`define XILIAN32_SD_WRITE' }
         '`define XILIAN32_SD', $body, '`undef XILIAN32_SD'
+        if ($SdWrite) { '`undef XILIAN32_SD_WRITE' }
         if ($BootImage) { '`undef XILIAN32_BOOT_IMAGE' }
       )
     }

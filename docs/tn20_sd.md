@@ -1,6 +1,8 @@
-# Tang Nano 20K 板载 microSD 只读驱动
+# Tang Nano 20K 板载 microSD 驱动
 
-使用带 SD 控制器的[串口加载器](tn20_loader.md) 时，星璃核可从 SDHC/SDXC 卡读取 512 字节逻辑扇区。仅支持 SPI 模式、块寻址和单块读取。没有 SDSC 字节寻址、文件系统、写入、擦除或从卡启动功能。
+默认配置只读。可选的 `-SdWrite` 构建与单块写入接口见文末。
+
+使用默认只读 SD 控制器的[串口加载器](tn20_loader.md) 时，星璃核可从 SDHC/SDXC 卡读取 512 字节逻辑扇区。仅支持 SPI 模式、块寻址和单块读取。没有 SDSC 字节寻址、文件系统、写入、擦除或从卡启动功能。
 
 ## 复现
 
@@ -30,7 +32,7 @@ pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/sd_re
 | 0x91 | 写任意值只发送 0xFF，空闲后读出接收字节 |
 | 0x92–0x95 | 从低到高写入 CMD17 的 32 位 LBA |
 
-忙时忽略写操作。两条命令之间需释放 CS。硬件仅允许命令号 0、8、9、17、41、55、58，没有任意字节发送端口。常规构建不启用这些引脚。
+忙时忽略写操作。两条命令之间需释放 CS。默认配置仅允许命令号 0、8、9、17、41、55、58，没有任意字节发送端口。常规构建不启用这些引脚。
 
 ## 仿真
 
@@ -49,4 +51,41 @@ SDRAM and reuses the serial loader's readback CRC16 and XL33 entry code.
 CRC mismatch, guest halt or guest fault returns to the serial monitor. Reset
 starts the embedded image again. Without -BootImage the port is absent and
 the serial monitor starts as before. Test via SRAM Program before programming
-the board's external configuration flash. The SD card is never the boot medium.
+the board's external configuration flash. The ROM itself reads pROM. A small guest such as the
+[XilianOS stage 1](https://github.com/linbufan-create/xilianOS/tree/feat/sd-boot-fat32/boot)
+can then load a larger kernel from FAT32.
+
+## Opt-in single-sector writes
+
+```powershell
+pwsh -NoProfile -File scripts/build_tn20.ps1 -SdWrite -BootImage C:/Tools/XilianOS/build/stage1.bin
+```
+
+This builds a write-capable bitstream. Omitting -SdWrite keeps the original
+read-only command whitelist, even with -BootImage. Use SRAM Program for a
+temporary test. Never remove a card or reset during an active write.
+
+- The clock, reset, LBA registers and SPI mode are unchanged. The write variant
+  adds CMD13 (status) and CMD24 (one 512-byte block). Port 97h reads C7h in
+  this variant. The old variant returns the last RX byte, so the value alone
+  is not proof that a write succeeded.
+- With CS high and the engine idle, set LBA, write A5h to 97h, then issue CMD24
+  at 90h. The next accepted port write consumes the arm. LBA zero is forbidden.
+  Poll the response with 91h. Only after a successful R1, send FEh, 512 data
+  bytes and two CRC bytes via 96h. Wait for idle between writes. Release CS to
+  cancel the remaining byte count. Busy writes are ignored.
+- [sd_write.h](../fpga/tn20_c/sd_write.h) checks acceptance, bounded busy
+  polling and CMD13. Callers own partition bounds, data readback and filesystem
+  consistency. The arm prevents accidental commands, and trusted code can
+  intentionally write arbitrary nonzero sectors. No isolation is provided.
+
+Run `scripts/run_tn20_sd_write.ps1` for command framing, read-only defaults,
+one-shot arming, LBA zero, token and byte limits. Run `scripts/run_tn20_sd.ps1`
+for the existing read and damaged CRC cases. If the MSYS2 assembler or DLL
+search fails on Windows, the following session-local settings select the
+UCRT64 tools and statically link the test executable.
+
+```powershell
+$env:COMPILER_PATH = 'C:/msys64/ucrt64/bin/'
+$env:LDFLAGS = '-static'
+```
