@@ -25,6 +25,14 @@ The board restarts and loses RAM contents. Flash is unchanged. Use the
 [loader](tn20_loader.md) for XL33 guests or a compatible XilianOS kernel.
 A bare video build has no embedded SD boot stage.
 
+To include the [XilianOS Flash bootstrap](https://github.com/linbufan-create/xilianOS/tree/feat/console-fb0#embedded-flash-boot),
+add `-BootImage path/to/embedded.bin`. Add `-SdWrite` only for guests that
+need card writes. The scripts generate a 16-bit pROM stream counter, with
+one 2 KiB bank per block. C2 video leaves 25 banks for the XL33 payload
+(50 KiB). Without video the counter addresses up to 64 KiB. Always check
+the final resource and timing reports. A guest HLT or fault still returns
+to the serial loader. Power cycling reloads the programmed configuration.
+
 At reset the console mirrors writes to COM1's transmit register, excluding divisor
 writes. It accepts printable ASCII, CR, LF, backspace and form feed. The
 [5x7 glyphs](../fpga/common/xilian32_font.sv) use 8x16 cells. Rows scroll,

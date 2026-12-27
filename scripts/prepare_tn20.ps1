@@ -15,7 +15,11 @@ function New-Tn20Project {
   $defines = @()
   if ($BootImage) {
     $payload = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $BootImage).Path)
-    if (!$payload.Length -or $payload.Length -gt 32768) { throw 'Expected a 1..32768 byte XL33 image' }
+    # C2 uses 21 of 46 BSRAMs. Each remaining byte-wide pROM holds 2 KiB.
+    $limit = if ($Video) { 25 * 2048 } else { 65536 }
+    if (!$payload.Length -or $payload.Length -gt $limit) {
+      throw "Expected a 1..$limit byte XL33 image for this configuration"
+    }
     $crc = 65535
     foreach ($byte in $payload) {
       $crc = $crc -bxor $byte

@@ -10,10 +10,10 @@ $sv = @(
   '  input logic clk_i, rst_ni, read_i,'
   '  output logic [7:0] data_o'
   ');'
-  '  logic [14:0] addr_q;'
+  '  logic [15:0] addr_q;'
   '  always_ff @(posedge clk_i or negedge rst_ni) begin'
-  "    if (!rst_ni) addr_q <= 15'd0;"
-  "    else if (read_i) addr_q <= addr_q + 15'd1;"
+  "    if (!rst_ni) addr_q <= 16'd0;"
+  "    else if (read_i) addr_q <= addr_q + 16'd1;"
   '  end'
   for ($b = 0; $b -lt $banks; $b++) {
     "  logic [31:0] bank_$b;"
@@ -31,9 +31,9 @@ $sv = @(
     '  );'
   }
   '  always_comb begin'
-  '    case (addr_q[14:11])'
+  '    case (addr_q[15:11])'
   for ($b = 0; $b -lt $banks; $b++) {
-    "      4'd$b`: data_o = bank_${b}[7:0];"
+    "      5'd$b`: data_o = bank_${b}[7:0];"
   }
   "      default: data_o = 8'hFF;"
   '    endcase'
