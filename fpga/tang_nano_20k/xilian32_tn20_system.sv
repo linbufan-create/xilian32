@@ -1,4 +1,4 @@
-// Tang Nano 20K. One 27 MHz clock. Active-high KEY1 resets the whole system.
+// Tang Nano 20K. 27 MHz SoC, optional separate HD pixel clock. KEY1 resets both.
 // BASE_ROM selects the unchanged repository boot ROM for compatibility tests.
 // COM1 uses the released UART. Port 80h drives a single active-low status LED.
 `ifndef XILIAN32_TN20_SYSTEM_SV
@@ -13,6 +13,9 @@ module xilian32_tn20_system #(
   output logic flash_cs_no, flash_mosi_o, flash_clk_o,
 `endif
 `ifdef XILIAN32_VIDEO
+`ifdef XILIAN32_HD
+  input  logic pixel_clk_i,
+`endif
   output logic [23:0] rgb_o,
   output logic de_o, hs_o, vs_o,
 `endif
@@ -70,9 +73,31 @@ module xilian32_tn20_system #(
 
 `ifdef XILIAN32_VIDEO
   logic [7:0] video_status;
+  logic [7:0] c2_status;
+`ifdef XILIAN32_HD
+  localparam logic [1:0] HD_MODE = `XILIAN32_HD;
+  logic underflow;
+  (* ASYNC_REG = "TRUE" *) logic [1:0] underflow_sync_q;
+  always_ff @(posedge clk_i or negedge sys_rst_ni) begin
+    if (!sys_rst_ni) underflow_sync_q <= 2'b00;
+    else underflow_sync_q <= {underflow_sync_q[0],underflow};
+  end
+  assign video_status = (io_port == 16'h03DC) ?
+                        {5'b11010,underflow_sync_q[1],HD_MODE} : c2_status;
+`ifdef XILIAN32_WIDE
+  localparam bit WIDE_DESKTOP = 1'b1;
+`else
+  localparam bit WIDE_DESKTOP = 1'b0;
+`endif
+  xilian32_video_hd #(.HD_MODE(`XILIAN32_HD), .WIDE_DESKTOP(WIDE_DESKTOP)) u_video (
+    .pixel_clk_i(pixel_clk_i), .underflow_o(underflow), .rst_ni(!rst_i),
+`else
+  assign video_status = c2_status;
   xilian32_video u_video (
-    .clk_i(clk_i), .rst_ni(sys_rst_ni), .wr_i(io_cs && io_we),
-    .port_i(io_port), .data_i(io_out), .status_o(video_status),
+    .line_start_i(1'b0), .line_i(8'd0), .rst_ni(sys_rst_ni),
+`endif
+    .clk_i(clk_i), .wr_i(io_cs && io_we),
+    .port_i(io_port), .data_i(io_out), .status_o(c2_status),
     .rgb_o(rgb_o), .de_o(de_o), .hs_o(hs_o), .vs_o(vs_o)
   );
 `endif
@@ -80,10 +105,17 @@ module xilian32_tn20_system #(
   logic [7:0] flash_data;
   logic flash_sel;
   assign flash_sel = io_port[15:1] == 15'h004E;
-`ifdef XILIAN32_SLOT_INSTALLER
-  xilian32_slot_installer #(.UPPER_ONLY(`XILIAN32_SLOT_INSTALLER)) u_flash (
+`ifdef XILIAN32_DESKTOP_SLOT
+  localparam bit DESKTOP_SLOT = 1'b1;
 `else
-  xilian32_flash_reader u_flash (
+  localparam bit DESKTOP_SLOT = 1'b0;
+`endif
+`ifdef XILIAN32_SLOT_INSTALLER
+  xilian32_slot_installer #(
+    .UPPER_ONLY(`XILIAN32_SLOT_INSTALLER), .DESKTOP_SLOT(DESKTOP_SLOT)
+  ) u_flash (
+`else
+  xilian32_flash_reader #(.DESKTOP_SLOT(DESKTOP_SLOT)) u_flash (
 `endif
     .clk_i(clk_i), .rst_ni(sys_rst_ni), .cs_i(io_cs && flash_sel), .we_i(io_we),
     .data_port_i(io_port[0]), .wdata_i(io_out), .rdata_o(flash_data),

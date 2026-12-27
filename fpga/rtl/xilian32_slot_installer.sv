@@ -1,8 +1,10 @@
 // Temporary SRAM installer. No erase opcode or host-supplied address.
 // Only complete pages advance the saturating cursor. Reset requires a blank check.
 // The upper-only build hardwires address bit 17 high to protect recovery.
+// Desktop-only builds force bits 23:17 to 0x22, covering 0x440000..0x45FFFF.
 module xilian32_slot_installer #(
-  parameter bit UPPER_ONLY = 1'b0
+  parameter bit UPPER_ONLY = 1'b0,
+  parameter bit DESKTOP_SLOT = 1'b0
 ) (
   input  logic       clk_i, rst_ni,
   input  logic       cs_i, we_i, data_port_i,
@@ -19,8 +21,15 @@ module xilian32_slot_installer #(
   logic [5:0] bits_q;
   logic [1:0] phase_q;
   logic rd_ss_n, rd_clk, rd_mosi;
+  logic page_allowed;
+  logic [23:0] program_addr;
 
-  xilian32_flash_reader reader (
+  // Conflicting build options disable both WREN and Page Program.
+  assign page_allowed = !(UPPER_ONLY && DESKTOP_SLOT) &&
+                        (DESKTOP_SLOT ? page_q < 11'd512 : !page_q[10]);
+  assign program_addr = DESKTOP_SLOT ? {7'h22,page_q[8:0],8'd0} :
+                        {6'b010000,(UPPER_ONLY | page_q[9]),page_q[8:0],8'd0};
+  xilian32_flash_reader #(.DESKTOP_SLOT(DESKTOP_SLOT)) reader (
     .clk_i(clk_i), .rst_ni(rst_ni), .cs_i(cs_i && state_q == IDLE), .we_i(we_i),
     .data_port_i(data_port_i), .wdata_i(wdata_i), .rdata_o(rd_data),
     .flash_miso_i(flash_miso_i), .flash_cs_no(rd_ss_n),
@@ -32,7 +41,11 @@ module xilian32_slot_installer #(
   always_comb begin
     case (state_q)
       // Capability signature only when the shared NOR reader is also idle.
-      IDLE: rdata_o = (UPPER_ONLY && rd_ss_n && data_port_i) ? 8'hB1 : rd_data;
+      IDLE: begin
+        rdata_o = rd_data;
+        if (rd_ss_n && data_port_i && (UPPER_ONLY ^ DESKTOP_SLOT))
+          rdata_o = DESKTOP_SLOT ? 8'hB4 : 8'hB1;
+      end
       RESULT: rdata_o = data_port_i ? rx_q : 8'hA3;
       WAIT_DATA: rdata_o = 8'hB3;
       default: rdata_o = 8'hB2;
@@ -52,7 +65,7 @@ module xilian32_slot_installer #(
       case (state_q)
         IDLE: if (rd_ss_n && cs_i && we_i && !data_port_i) begin
           case (wdata_i)
-            8'h10: if (!page_q[10]) begin
+            8'h10: if (page_allowed) begin
               state_q <= ENABLE;
               tx_q <= 32'h0600_0000;
               bits_q <= 6'd8;
@@ -62,9 +75,9 @@ module xilian32_slot_installer #(
               tx_q <= 32'h0500_0000;
               bits_q <= 6'd16;
             end
-            8'h12: if (!page_q[10]) begin
+            8'h12: if (page_allowed) begin
               state_q <= ADDRESS;
-              tx_q <= {8'h02,6'b010000,(UPPER_ONLY | page_q[9]),page_q[8:0],8'd0};
+              tx_q <= {8'h02,program_addr};
               bits_q <= 6'd32;
               count_q <= 8'd0;
             end

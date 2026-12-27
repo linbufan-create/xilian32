@@ -11,6 +11,7 @@ module tb_xilian32_video;
   logic active;
   int h, v, frames;
   xilian32_video dut (
+    .line_start_i(1'b0), .line_i(8'd0),
     .clk_i(clk), .rst_ni(rst_n), .wr_i(wr), .port_i(port_addr), .data_i(data),
     .rgb_o(rgb), .de_o(de), .hs_o(hs), .vs_o(vs), .status_o(status)
   );

@@ -117,6 +117,20 @@ try {
   Pop-Location
 }
 
+Write-Output '== lint HD scaler and pipelined TMDS =='
+$common = Join-Path $root 'fpga/common'
+foreach ($mode in 1,2) {
+  & $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xilian32_video_hd "-GHD_MODE=$mode" `
+    "$common/xilian32_font.sv" "$common/xilian32_video.sv" "$common/xilian32_video_hd.sv"
+  if ($LASTEXITCODE -ne 0) { $fail = 1 }
+}
+& $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xilian32_video_hd -GHD_MODE=2 "-GWIDE_DESKTOP=1'b1" `
+  "$common/xilian32_font.sv" "$common/xilian32_video.sv" "$common/xilian32_video_wide.sv" `
+  "$common/xilian32_video_hd.sv"
+if ($LASTEXITCODE -ne 0) { $fail = 1 }
+& $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xilian32_tmds_hd "$common/xilian32_tmds_hd.sv"
+if ($LASTEXITCODE -ne 0) { $fail = 1 }
+
 if ($fail -ne 0) { Write-Output 'LINT FAIL'; exit 1 }
 Write-Output 'LINT PASS'
 exit 0

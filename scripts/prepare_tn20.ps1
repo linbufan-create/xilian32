@@ -1,8 +1,18 @@
 # Shared source list and ROM generator. Dot-source from build or simulation.
 function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
-        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot)
+        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot,
+        [ValidateSet('480p','720p60','1080p30')][string]$VideoMode = '480p', [switch]$WideDesktop,
+        [switch]$DesktopSlot)
+  if ($PSBoundParameters.ContainsKey('VideoMode') -and !$Video) {
+    throw 'Use -VideoMode with -Video only'
+  }
+  if ($WideDesktop -and $VideoMode -ne '1080p30') { throw 'Use -WideDesktop with -Video -VideoMode 1080p30' }
   if ($UpperSlot -and !$SlotInstaller) { throw 'Use -UpperSlot with -SlotInstaller only' }
+  if ($DesktopSlot -and $UpperSlot) { throw 'Choose either -DesktopSlot or -UpperSlot' }
+  if ($DesktopSlot -and !$FlashReader -and !$SlotInstaller) {
+    throw 'Use -DesktopSlot with -FlashReader or -SlotInstaller'
+  }
   if ($SlotInstaller) {
     if ($BootImage -or $Video -or $SdWrite) { throw 'Installer requires a standalone UART build' }
     $FlashReader = $true
@@ -20,8 +30,8 @@ function New-Tn20Project {
   $defines = @()
   if ($BootImage) {
     $payload = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $BootImage).Path)
-    # C2 uses 21 of 46 BSRAMs. Each remaining byte-wide pROM holds 2 KiB.
-    $limit = if ($Video) { 25 * 2048 } else { 65536 }
+    # C2 uses 21 of 46 BSRAMs. HD adds 3, wide adds 16. Each pROM holds 2 KiB.
+    $limit = if ($WideDesktop) { 6 * 2048 } elseif ($VideoMode -ne '480p') { 22 * 2048 } elseif ($Video) { 25 * 2048 } else { 65536 }
     if (!$payload.Length -or $payload.Length -gt $limit) {
       throw "Expected a 1..$limit byte XL33 image for this configuration"
     }
@@ -97,8 +107,14 @@ function New-Tn20Project {
   if ($SlotInstaller) { $files += 'fpga/rtl/xilian32_slot_installer.sv' }
   if ($FlashReader) { $files += 'fpga/rtl/xilian32_flash_reader.sv' }
   if ($Video) {
-    $files += @('fpga/common/xilian32_font.sv','fpga/common/xilian32_video.sv',
-                'fpga/common/xilian32_tmds.sv','fpga/tang_nano_20k/xilian32_tn20_video.sv')
+    $files += @('fpga/common/xilian32_font.sv','fpga/common/xilian32_video.sv')
+    if ($VideoMode -eq '480p') {
+      $files += 'fpga/common/xilian32_tmds.sv'
+    } else {
+      if ($WideDesktop) { $files += 'fpga/common/xilian32_video_wide.sv' }
+      $files += @('fpga/common/xilian32_video_hd.sv','fpga/common/xilian32_tmds_hd.sv')
+    }
+    $files += 'fpga/tang_nano_20k/xilian32_tn20_video.sv'
   }
   $sources = @("src/xilian32_tn20_rom.sv")
   if ($BootImage) { $sources += 'src/xilian32_tn20_image.sv' }
@@ -110,7 +126,11 @@ function New-Tn20Project {
       $body = Get-Content -LiteralPath $copy -Raw
       Set-Content -LiteralPath $copy -Encoding ascii -Value @(
         if ($Video) { '`define XILIAN32_VIDEO' }
+        if ($VideoMode -eq '720p60') { '`define XILIAN32_HD 1' }
+        if ($WideDesktop) { '`define XILIAN32_WIDE' }
+        if ($VideoMode -eq '1080p30') { '`define XILIAN32_HD 2' }
         if ($FlashReader) { '`define XILIAN32_FLASH_READER' }
+        if ($DesktopSlot) { '`define XILIAN32_DESKTOP_SLOT' }
         if ($SlotInstaller) {
           if ($UpperSlot) { '`define XILIAN32_SLOT_INSTALLER 1''b1' }
           else { '`define XILIAN32_SLOT_INSTALLER 1''b0' }
@@ -118,8 +138,11 @@ function New-Tn20Project {
         if ($BootImage) { '`define XILIAN32_BOOT_IMAGE' }
         if ($SdWrite) { '`define XILIAN32_SD_WRITE' }
         '`define XILIAN32_SD', $body, '`undef XILIAN32_SD'
+        if ($WideDesktop) { '`undef XILIAN32_WIDE' }
+        if ($VideoMode -ne '480p') { '`undef XILIAN32_HD' }
         if ($Video) { '`undef XILIAN32_VIDEO' }
         if ($FlashReader) { '`undef XILIAN32_FLASH_READER' }
+        if ($DesktopSlot) { '`undef XILIAN32_DESKTOP_SLOT' }
         if ($SlotInstaller) { '`undef XILIAN32_SLOT_INSTALLER' }
         if ($SdWrite) { '`undef XILIAN32_SD_WRITE' }
         if ($BootImage) { '`undef XILIAN32_BOOT_IMAGE' }
@@ -135,6 +158,12 @@ function New-Tn20Project {
   }
   if ($Video) {
     Get-Content "$Root/fpga/tang_nano_20k/video.cst" | Add-Content "$src/tn20.cst" -Encoding ascii
+    if ($VideoMode -ne '480p') {
+      Get-Content "$Root/fpga/tang_nano_20k/video_hd.sdc" | Add-Content "$src/tn20.sdc" -Encoding ascii
+    }
+  }
+  if ($WideDesktop) {
+    Get-Content "$Root/fpga/tang_nano_20k/video_wide.sdc" | Add-Content "$src/tn20.sdc" -Encoding ascii
   }
   if ($FlashReader) {
     Get-Content "$Root/fpga/tang_nano_20k/flash.cst" | Add-Content "$src/tn20.cst" -Encoding ascii

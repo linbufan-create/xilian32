@@ -7,6 +7,9 @@ module xilian32_tn20_loader (
   output logic flash_cs_no, flash_mosi_o, flash_clk_o,
 `endif
 `ifdef XILIAN32_VIDEO
+`ifdef XILIAN32_HD
+  input  logic pixel_clk_i,
+`endif
   output logic [23:0] rgb_o,
   output logic de_o, hs_o, vs_o,
 `endif

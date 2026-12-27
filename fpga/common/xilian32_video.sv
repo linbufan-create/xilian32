@@ -1,7 +1,11 @@
-// Single 27 MHz pixel/system clock. 480p, centered 640x480 canvas.
+// 27 MHz C2 renderer. Either 480p scanout or 640-clock row bursts for the HD scaler.
 // Legacy COM1 mirror or software-owned 80x30 color text. Port map: docs/video.md.
 // Blanking slots provide CPU readback without adding a RAM port.
-module xilian32_video (
+module xilian32_video #(
+  parameter bit LINE_MODE = 1'b0
+) (
+  input  logic line_start_i,
+  input  logic [7:0] line_i,
   input  logic clk_i, rst_ni, wr_i,
   input  logic [15:0] port_i,
   input  logic [7:0] data_i,
@@ -34,11 +38,35 @@ module xilian32_video (
   logic [4:0] scan_row, physical_row;
   logic [14:0] addr;
   logic canvas, put, newline, clear_text, tx;
-  assign canvas = x_q >= 10'd40 && x_q < 10'd680 && y_q < 10'd480;
-  assign u = canvas ? x_q - 10'd40 : 10'd0;
-  assign scan_row = first_q + y_q[8:4];
+  logic [8:1] v;
+  // Each pair of original scanlines has identical glyph and pixel addresses.
+  // In burst mode latch the requested row, leaving both read ports available
+  // to the CPU between bursts. Keep the original free-running blink timebase.
+  if (LINE_MODE) begin : g_burst
+    logic [9:0] col;
+    logic [7:0] line;
+    always_ff @(posedge clk_i or negedge rst_ni) begin
+      if (!rst_ni) begin
+        col <= 10'd640;
+        line <= 8'd0;
+      end else if (line_start_i) begin
+        col <= 10'd0;
+        line <= line_i;
+      end else if (col < 10'd640) col <= col + 10'd1;
+    end
+    assign canvas = col < 10'd640;
+    assign u = col;
+    assign v = line;
+  end else begin : g_480
+    logic unused_c;
+    assign unused_c = &{1'b0,line_i,line_start_i};
+    assign canvas = x_q >= 10'd40 && x_q < 10'd680 && y_q < 10'd480;
+    assign u = canvas ? x_q - 10'd40 : 10'd0;
+    assign v = y_q[8:1];
+  end
+  assign scan_row = first_q + v[8:4];
   assign physical_row = first_q + row_q;
-  assign addr = canvas ? ({8'd0,y_q[8:2]} * 15'd160 + {7'd0,u[9:2]}) : 15'd0;
+  assign addr = canvas ? ({8'd0,v[8:2]} * 15'd160 + {7'd0,u[9:2]}) : 15'd0;
   assign video_write = wr_i && port_i[15:4] == 12'h03D;
   assign command = wr_i && port_i == 16'h03D0;
   assign restore = command && data_i == 8'd5;
@@ -217,14 +245,14 @@ module xilian32_video (
           blink_q <= blink_q + 6'd1;
         end else y_q <= y_q + 10'd1;
       end else x_q <= x_q + 10'd1;
-      de_o <= x_q < 10'd720 && y_q < 10'd480;
+      de_o <= LINE_MODE ? canvas : (x_q < 10'd720 && y_q < 10'd480);
       hs_o <= !(x_q >= 10'd736 && x_q < 10'd798);
       vs_o <= !(y_q >= 10'd489 && y_q < 10'd495);
       inside_q <= canvas;
       used_q <= direct_q ? !fill_q : u[9:3] < length_q[scan_row];
-      cursor_q <= show_q && !fill_q && !blink_q[5] && y_q[8:4] == row_q && u[9:3] == col_q;
+      cursor_q <= show_q && !fill_q && !blink_q[5] && v[8:4] == row_q && u[9:3] == col_q;
       gx_q <= u[2:0];
-      gy_q <= y_q[3:1];
+      gy_q <= v[3:1];
     end
   end
   // ANSI color order, bright variants in entries 8..15.

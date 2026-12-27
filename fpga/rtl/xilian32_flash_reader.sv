@@ -1,7 +1,9 @@
 // Read-only SPI NOR boot port. Mode 0, MSB first, SCK = clk_i/4.
-// Commands select JEDEC ID or a sequential 256 KiB slot. No raw SPI writes.
+// Commands select JEDEC ID, the 256 KiB window or optional 128 KiB C slot.
+// No raw SPI writes. The desktop address is fixed independently of BASE.
 module xilian32_flash_reader #(
-  parameter logic [23:0] BASE = 24'h40_0000
+  parameter logic [23:0] BASE = 24'h40_0000,
+  parameter bit DESKTOP_SLOT = 1'b0
 ) (
   input  logic       clk_i, rst_ni,
   input  logic       cs_i, we_i, data_port_i,
@@ -18,7 +20,9 @@ module xilian32_flash_reader #(
   logic [1:0] phase_q;
   logic [17:0] index_q;
   logic id_q;
+  logic desktop_read;
 
+  assign desktop_read = DESKTOP_SLOT && wdata_i == 8'd3;
   assign flash_cs_no = state_q == IDLE;
   assign flash_clk_o = phase_q[1];
   assign flash_mosi_o = tx_q[31];
@@ -41,10 +45,12 @@ module xilian32_flash_reader #(
     end else begin
       case (state_q)
         IDLE: if (cs_i && we_i && !data_port_i &&
-                  (wdata_i == 8'd1 || wdata_i == 8'd2)) begin
+                  (wdata_i == 8'd1 || wdata_i == 8'd2 || desktop_read)) begin
           id_q <= wdata_i == 8'd1;
-          index_q <= 18'd0;
-          tx_q <= wdata_i == 8'd1 ? 32'h9F00_0000 : {8'h03,BASE};
+          // Seed the upper bit for half as many bytes before saturation.
+          index_q <= {desktop_read,17'd0};
+          tx_q <= wdata_i == 8'd1 ? 32'h9F00_0000 :
+                  desktop_read ? 32'h0344_0000 : {8'h03,BASE};
           remaining_q <= wdata_i == 8'd1 ? 6'd16 : 6'd40;
           state_q <= SHIFT;
         end

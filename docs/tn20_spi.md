@@ -86,6 +86,27 @@ erase command. Keep the previous verified boot FS and both XOS1 files.
 The [installer testbench](../sim/tb_xilian32_slot_installer.sv) checks every
 address in each variant and verifies write lockout at the end.
 
+## Optional HD desktop slot
+
+The [wide desktop](video.md) can boot its kernel independently of the
+existing A and B images. Reserve 0x440000 through 0x45FFFF for C and
+follow the [OS build and provisioning guide](https://github.com/linbufan-create/xilianOS/blob/feat/hd-desktop/docs/hd_boot.md).
+With `-DesktopSlot` and `-FlashReader`, command 3 at 0x9C reads
+exactly this 128 KiB window and then stops. An early stop works as for
+command 2. Command 2 still starts at A. Without the option command 3
+is ignored. All runtime profiles are read-only on NOR.
+
+The temporary `-SlotInstaller -DesktopSlot` profile has an idle 0x9D
+signature of 0xB4. It hardwires address bits 23 through 17 to 0x22
+and stops accepting write enables and page programs after 512 pages.
+The serial guest checks the entire blank window and verifies all bytes
+including unused space after programming. No erase opcode, address input
+or mid-image restart is available. Keep this build in SRAM only.
+
+The reader and installer simulations cover complete windows, invalid
+commands, abort, page addresses, the mutually exclusive B/C selectors
+and write lockout. The build script rejects combining these selectors.
+
 ## Tang Nano 20K bring-up
 
 All three C2 configurations enable SD writes. The first two used the same

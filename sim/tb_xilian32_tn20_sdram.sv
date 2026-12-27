@@ -2,7 +2,21 @@
 // Check BL1/CL2 commands, refresh spacing, byte lanes and actual write addresses.
 // scripts/run_tn20_sdram.ps1 expects TN20 SDRAM SIM PASS.
 module tb_xilian32_tn20_sdram;
-`ifndef XILIAN32_SD_TEST
+`ifdef XILIAN32_HD_TEST
+  logic pixel_clk, de, unused_hs, unused_vs, sd_cs_n, unused_sd_clk, unused_sd_mosi;
+  logic [23:0] rgb;
+  logic saw_canvas;
+  initial begin
+    pixel_clk = 1'b0;
+    forever #4 pixel_clk = !pixel_clk;
+  end
+  always @(posedge pixel_clk) begin
+    if (reset) saw_canvas <= 1'b0;
+    else if (de && rgb != 24'd0) saw_canvas <= 1'b1;
+  end
+`elsif XILIAN32_SD_TEST
+  // The SD fixture uses only the guest loaded by check_c.
+`else
   logic [7:0] patch_image [0:51];
   logic [7:0] flat_image [0:145];
 `endif
@@ -43,6 +57,9 @@ module tb_xilian32_tn20_sdram;
   xilian32_tn20_sdram #(.UNIFIED(LOADER)) dut (
 `ifdef XILIAN32_SD_TEST
     .sd_clk_o(sd_clock), .sd_cs_no(sd_cs_n), .sd_mosi_o(sd_mosi), .sd_miso_i(sd_miso),
+`elsif XILIAN32_HD_TEST
+    .pixel_clk_i(pixel_clk), .rgb_o(rgb), .de_o(de), .hs_o(unused_hs), .vs_o(unused_vs),
+    .sd_clk_o(unused_sd_clk), .sd_cs_no(sd_cs_n), .sd_mosi_o(unused_sd_mosi), .sd_miso_i(1'b1),
 `endif
     .clk_i(clk), .rst_i(reset), .uart_rxd_i(rx), .uart_txd_o(tx), .led_no(led_n),
     .O_sdram_clk(sclk), .O_sdram_cke(cke), .O_sdram_cs_n(cs_n),
@@ -51,7 +68,11 @@ module tb_xilian32_tn20_sdram;
   );
   initial begin
     clk = 1'b0;
+`ifdef XILIAN32_HD_TEST
+    forever #11 clk = ~clk;
+`else
     forever #5 clk = ~clk;
+`endif
   end
 
   always @(posedge sclk) begin
@@ -245,6 +266,11 @@ module tb_xilian32_tn20_sdram;
       check_c("sd.bin", "SD PROBE\r\nSDHC/XC MiB=0x008000\r\nSD FAIL A", "FAULT");
       if (errors != 0 || sd_complete != 2 || !sd_cs_n) $fatal(1, "FAIL SD CRC rejection");
       $display("TN20 SD READ SIM PASS including CRC fault detection");
+`elsif XILIAN32_HD_TEST
+      check_c("video_hd.bin", (`XILIAN32_HD_TEST == 1) ? "1" : "2");
+      if (errors != 0 || !sd_cs_n || !saw_canvas || dut.u_system.underflow)
+        $fatal(1, "FAIL HD guest or scanout");
+      $display("TN20 HD SIM PASS mode %0d", `XILIAN32_HD_TEST);
 `else
       header(1, 0);
       send_byte(8'hF4);

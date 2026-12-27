@@ -1,12 +1,22 @@
 # Generate a self-contained Gowin project under build. No USB programming.
 param([string]$GowinShell = 'C:\Tools\Gowin_Education\Gowin_V1.9.11.03_Education_x64\IDE\bin\gw_sh.exe',
-      [switch]$Sdram, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot)
+      [switch]$Sdram, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot,
+      [ValidateSet('480p','720p60','1080p30')][string]$VideoMode = '480p', [switch]$WideDesktop,
+      [switch]$DesktopSlot)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\prepare_tn20.ps1"
 $variant = if ($Sdram) { 'sdram' } else { 'board' }
 $top = if ($Sdram) { 'xilian32_tn20_sdram' } else { 'xilian32_tn20' }
+if ($PSBoundParameters.ContainsKey('VideoMode') -and !$Video) {
+  throw 'Use -VideoMode with -Video only'
+}
+if ($WideDesktop -and $VideoMode -ne '1080p30') { throw 'Use -WideDesktop with -Video -VideoMode 1080p30' }
 if ($UpperSlot -and !$SlotInstaller) { throw 'Use -UpperSlot with -SlotInstaller only' }
+if ($DesktopSlot -and $UpperSlot) { throw 'Choose either -DesktopSlot or -UpperSlot' }
+if ($DesktopSlot -and !$FlashReader -and !$SlotInstaller) {
+  throw 'Use -DesktopSlot with -FlashReader or -SlotInstaller'
+}
 if ($SlotInstaller) {
   if ($BootImage -or $Video -or $SdWrite) { throw 'Installer requires a standalone UART build' }
   $FlashReader = $true
@@ -18,13 +28,17 @@ if ($Loader) {
   $top = 'xilian32_tn20_loader'
 }
 if ($Video) {
-  $variant = 'video'
+  $variant = if ($VideoMode -eq '480p') { 'video' } else { "video_$VideoMode" }
+  if ($WideDesktop) { $variant += '_wide' }
   $top = 'xilian32_tn20_video'
 }
 if ($SlotInstaller) { $variant = if ($UpperSlot) { 'upper' } else { 'installer' } }
+if ($DesktopSlot) { $variant += '_slot_c' }
 $out = Join-Path $root ("build\obj_tn20_${variant}_" + (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
 Write-Output "Project directory $out"
-$rtl = New-Tn20Project -Root $root -OutputDir $out -Sdram:$Sdram -Loader:$Loader -SdCard:$SdCard -BootImage $BootImage -SdWrite:$SdWrite -Video:$Video -FlashReader:$FlashReader -SlotInstaller:$SlotInstaller -UpperSlot:$UpperSlot
+$timing = @{}
+if ($Video) { $timing.VideoMode = $VideoMode }
+$rtl = New-Tn20Project @timing -DesktopSlot:$DesktopSlot -WideDesktop:$WideDesktop -Root $root -OutputDir $out -Sdram:$Sdram -Loader:$Loader -SdCard:$SdCard -BootImage $BootImage -SdWrite:$SdWrite -Video:$Video -FlashReader:$FlashReader -SlotInstaller:$SlotInstaller -UpperSlot:$UpperSlot
 $project = @(
   '<?xml version="1.0" encoding="UTF-8"?>'
   '<!DOCTYPE gowin-fpga-project>'
@@ -56,6 +70,9 @@ try {
   & $GowinShell "$out\build.tcl" 2>&1 | Tee-Object -FilePath "$out\build.log"
   $file = "$out\impl\pnr\xilian32_tn20.fs"
   if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $file)) { throw 'No bitstream' }
+  if ($VideoMode -ne '480p') {
+    & "$PSScriptRoot/check_tn20_hd_timing.ps1" -Report "$out/impl/pnr/xilian32_tn20_tr_content.html" -WideDesktop:$WideDesktop
+  }
   Get-FileHash -LiteralPath $file | Format-List
 } finally {
   Pop-Location

@@ -66,6 +66,7 @@ module xilian32_platform (
 `ifdef XILIAN32_VIDEO
   logic [7:0] video_status;
   xilian32_video u_video (
+    .line_start_i(1'b0), .line_i(8'd0),
     .clk_i(clk_i), .rst_ni(platform_rst_no), .wr_i(io_cs && io_we),
     .port_i(io_port), .data_i(io_wdata), .status_o(video_status),
     .rgb_o(rgb_o), .de_o(de_o), .hs_o(hs_o), .vs_o(vs_o)
