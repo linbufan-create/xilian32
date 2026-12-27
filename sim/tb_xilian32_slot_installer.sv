@@ -1,9 +1,20 @@
 // scripts/run_slot_installer.ps1. Check mode-0 pin traffic, not internal counters.
 // Expect only WREN, RDSR and aligned PP within [0x400000,0x440000).
 module tb_xilian32_slot_installer;
+  logic lower_done, upper_done;
+  installer_case #(.UPPER_ONLY(1'b0)) full (.done_o(lower_done));
+  installer_case #(.UPPER_ONLY(1'b1)) upper (.done_o(upper_done));
+  initial begin
+    wait (lower_done && upper_done);
+    $display("SLOT INSTALLER PASS");
+    $finish;
+  end
+endmodule : tb_xilian32_slot_installer
+
+module installer_case #(parameter bit UPPER_ONLY = 1'b0) (output logic done_o);
   logic clk, rst_n, cs, we, sel, miso, sck, mosi, ss_n;
   logic [7:0] din, dout;
-  xilian32_slot_installer dut (
+  xilian32_slot_installer #(.UPPER_ONLY(UPPER_ONLY)) dut (
     .clk_i(clk), .rst_ni(rst_n), .cs_i(cs), .we_i(we), .data_port_i(sel),
     .wdata_i(din), .rdata_o(dout), .flash_miso_i(miso), .flash_clk_o(sck),
     .flash_mosi_o(mosi), .flash_cs_no(ss_n)
@@ -38,6 +49,7 @@ module tb_xilian32_slot_installer;
   endtask
 
   initial begin
+    done_o = 0;
     clk = 0;
     cs = 0;
     sel = 0;
@@ -54,7 +66,10 @@ module tb_xilian32_slot_installer;
         if (!ss_n) $fatal(1,"Unexpected command");
       end
     end
-    for (int p = 0; p < 1024; p++) begin
+    sel = 1;
+    #1;
+    if (dout !== (UPPER_ONLY ? 8'hB1 : 8'hFF)) $fatal(1,"Installer ID");
+    for (int p = UPPER_ONLY ? 512 : 0; p < 1024; p++) begin
       send(0,16);
       expect_byte(6,0);
       if (!ss_n || dout !== 8'hA0) $fatal(1,"WREN");
@@ -83,7 +98,6 @@ module tb_xilian32_slot_installer;
     if (!ss_n) $fatal(1,"WREN beyond limit");
     send(0,18);
     if (!ss_n) $fatal(1,"Page wrap");
-    $display("SLOT INSTALLER PASS");
-    $finish;
+    done_o = 1;
   end
-endmodule : tb_xilian32_slot_installer
+endmodule : installer_case

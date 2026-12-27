@@ -50,7 +50,7 @@ reader. Its build excludes video, a boot image and SD writes.
 Commands 0x10, 0x11 and 0x12 at 0x9C issue WREN, read status register 1
 and begin Page Program. Read status via 0x9D at 0xA3. Status 0xB2 means
 busy. At 0xB3 send one payload byte to 0x9D. Each page consumes exactly
-256 bytes. A hardware page counter starts at zero on reset and locks out
+256 bytes. In the full-window build the counter resets to zero and locks out
 further WREN and program commands after 1,024 pages. No erase or address
 input is implemented. The guest checks the ID, blank space, WEL, WIP
 and full readback. Interruption can leave a partial image.
@@ -60,17 +60,46 @@ The [reader bench](../sim/tb_xilian32_flash_reader.sv) and
 traffic and the last address. Use the independent readback guest after
 programming to check the actual board contents.
 
+## Upper-only installer for the Cyrene desktop
+
+The optional [paired XilianOS boot](https://github.com/linbufan-create/xilianOS/blob/feat/cyrene-desktop/docs/spi_boot.md)
+uses the two halves of the same 256 KiB window. Retain a known working
+XOS1 image in A at 0x400000. B starts at 0x420000 and ends at 0x43FFFF.
+Both images include the header within the 128 KiB limit per half.
+
+```powershell
+pwsh -NoProfile -File scripts/build_tn20.ps1 -SlotInstaller -UpperSlot
+pwsh -NoProfile -File scripts/build_tn20.ps1 -Video -SdWrite -FlashReader -BootImage ../XilianOS/build/spi_pair.bin
+```
+
+The first command produces an **SRAM-only** installer. It starts at page
+512, forces address bit 17 high in every program command, and stops at
+page 1024. While idle, reading 0x9D returns the signature 0xB1. The matching
+guest requires that signature and checks the entire lower half before
+writing to blank B. The original installer and all normal boot builds
+return 0xFF there while idle. Do not substitute the full-window installer.
+Both variants use the same read pointer starting at 0x400000.
+
+The second command uses the existing read-only peripheral. The sequence
+for normal startup is B, A, SD, UART. With either installer the CPU has no
+erase command. Keep the previous verified boot FS and both XOS1 files.
+The [installer testbench](../sim/tb_xilian32_slot_installer.sv) checks every
+address in each variant and verifies write lockout at the end.
+
 ## Tang Nano 20K bring-up
 
-The C2 video configurations below used the same kernel and SD write option.
+All three C2 configurations enable SD writes. The first two used the same
+kernel. The paired build adds the desktop kernel and retains the earlier
+SPI kernel for recovery.
 The Gowin P&R reports for GW2AR-18C gave the following results.
 
 | Configuration | Boot payload in pROM | BSRAM used | BSRAM free |
 | --- | ---: | ---: | ---: |
 | Embedded compressed kernel | 47,989 bytes | 45 / 46 | 1 |
-| SPI first stage | 8,978 bytes | 26 / 46 | 20 |
+| Single-image SPI first stage | 8,978 bytes | 26 / 46 | 20 |
+| Paired SPI first stage | 9,278 bytes | 26 / 46 | 20 |
 
-The installed SPI configuration used 9,380 of 20,736 logic units. The timing
+The single-image SPI configuration used 9,380 of 20,736 logic units. The timing
 report showed zero setup and hold violations for the analyzed paths. The
 installed FS SHA-256 was
 `968c68c83f7ceab95e0f6d794e3a8aa66d7bd96867f85916eebbbeab44a0e0e3`.
@@ -82,3 +111,15 @@ cycles from persistent Flash reached the 73,888-byte SPI kernel and shell.
 The board also ran the manual SD boot and serial upload paths. The display
 checks used the serial test harness. Physical power removal and visual
 monitor inspection were outside this run.
+
+The paired configuration used 9,494 of 20,736 logic units. Its timing report
+showed zero setup and hold violations on the analyzed paths. The boot FS
+reported user code 0x8594 and SHA-256
+`c93625eee9f6613647a580ec6c6c695ebc7607d00a7a6c9768752c7f2fcdf885`.
+The previous FS still verified after programming B. The installed paired FS
+passed the programmer's write verification and a separate verify operation.
+A UART guest running on the read-only configuration compared all 262,144
+bytes against both XOS1 files and erased padding. With B blank the paired
+stage started A in SRAM testing. After provisioning, reloading from NOR
+started B by default and the three UART overrides started A, SD and the
+serial ROM respectively. See the [OS verification notes](https://github.com/linbufan-create/xilianOS/blob/feat/cyrene-desktop/docs/spi_boot.md#tang-nano-20k-checks).

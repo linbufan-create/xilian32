@@ -1,7 +1,8 @@
 # Shared source list and ROM generator. Dot-source from build or simulation.
 function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
-        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller)
+        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot)
+  if ($UpperSlot -and !$SlotInstaller) { throw 'Use -UpperSlot with -SlotInstaller only' }
   if ($SlotInstaller) {
     if ($BootImage -or $Video -or $SdWrite) { throw 'Installer requires a standalone UART build' }
     $FlashReader = $true
@@ -110,7 +111,10 @@ function New-Tn20Project {
       Set-Content -LiteralPath $copy -Encoding ascii -Value @(
         if ($Video) { '`define XILIAN32_VIDEO' }
         if ($FlashReader) { '`define XILIAN32_FLASH_READER' }
-        if ($SlotInstaller) { '`define XILIAN32_SLOT_INSTALLER' }
+        if ($SlotInstaller) {
+          if ($UpperSlot) { '`define XILIAN32_SLOT_INSTALLER 1''b1' }
+          else { '`define XILIAN32_SLOT_INSTALLER 1''b0' }
+        }
         if ($BootImage) { '`define XILIAN32_BOOT_IMAGE' }
         if ($SdWrite) { '`define XILIAN32_SD_WRITE' }
         '`define XILIAN32_SD', $body, '`undef XILIAN32_SD'

@@ -1,6 +1,9 @@
 // Temporary SRAM installer. No erase opcode or host-supplied address.
 // Only complete pages advance the saturating cursor. Reset requires a blank check.
-module xilian32_slot_installer (
+// The upper-only build hardwires address bit 17 high to protect recovery.
+module xilian32_slot_installer #(
+  parameter bit UPPER_ONLY = 1'b0
+) (
   input  logic       clk_i, rst_ni,
   input  logic       cs_i, we_i, data_port_i,
   input  logic [7:0] wdata_i,
@@ -28,7 +31,8 @@ module xilian32_slot_installer (
   assign flash_mosi_o = state_q == IDLE ? rd_mosi : tx_q[31];
   always_comb begin
     case (state_q)
-      IDLE: rdata_o = rd_data;
+      // Capability signature only when the shared NOR reader is also idle.
+      IDLE: rdata_o = (UPPER_ONLY && rd_ss_n && data_port_i) ? 8'hB1 : rd_data;
       RESULT: rdata_o = data_port_i ? rx_q : 8'hA3;
       WAIT_DATA: rdata_o = 8'hB3;
       default: rdata_o = 8'hB2;
@@ -38,7 +42,7 @@ module xilian32_slot_installer (
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       state_q <= IDLE;
-      page_q <= 11'd0;
+      page_q <= UPPER_ONLY ? 11'd512 : 11'd0;
       count_q <= 8'd0;
       rx_q <= 8'd0;
       tx_q <= 32'd0;
@@ -60,7 +64,7 @@ module xilian32_slot_installer (
             end
             8'h12: if (!page_q[10]) begin
               state_q <= ADDRESS;
-              tx_q <= {8'h02,6'b010000,page_q[9:0],8'd0};
+              tx_q <= {8'h02,6'b010000,(UPPER_ONLY | page_q[9]),page_q[8:0],8'd0};
               bits_q <= 6'd32;
               count_q <= 8'd0;
             end

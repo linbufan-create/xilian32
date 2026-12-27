@@ -81,7 +81,7 @@ module xilian32_tn20_system #(
   logic flash_sel;
   assign flash_sel = io_port[15:1] == 15'h004E;
 `ifdef XILIAN32_SLOT_INSTALLER
-  xilian32_slot_installer u_flash (
+  xilian32_slot_installer #(.UPPER_ONLY(`XILIAN32_SLOT_INSTALLER)) u_flash (
 `else
   xilian32_flash_reader u_flash (
 `endif
