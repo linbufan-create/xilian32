@@ -25,7 +25,7 @@ The board restarts and loses RAM contents. Flash is unchanged. Use the
 [loader](tn20_loader.md) for XL33 guests or a compatible XilianOS kernel.
 A bare video build has no embedded SD boot stage.
 
-The console mirrors writes to COM1's transmit register, excluding divisor
+At reset the console mirrors writes to COM1's transmit register, excluding divisor
 writes. It accepts printable ASCII, CR, LF, backspace and form feed. The
 [5x7 glyphs](../fpga/common/xilian32_font.sv) use 8x16 cells. Rows scroll,
 column 80 wraps, and a blinking underline marks the cursor. A received
@@ -71,6 +71,39 @@ updates can tear. Fill it in text mode to hide intermediate pixels.
 Writing 0 restores the accumulated terminal. The ports are specific to
 Xilian-32 and do not emulate a PC VGA adapter.
 
+### Direct console and random pixel access (revision C2)
+
+Check the 0x3D0 device signature **before** reading 0x3D2. Only use the
+following extensions if 0x3D2 reads 0xC2. Older video images support the
+stream and COM1 mirror above. All coordinates are zero based.
+
+| Port | Direction | Meaning |
+| --- | --- | --- |
+| 0x3D0 | OUT | 4 selects direct text, resets attribute to 0x07 and clears. 5 resets to the COM1 mirror and clears. |
+| 0x3D0 | OUT | In direct mode, 3 clears and homes, 6 hides the cursor, 7 shows it, 8 scrolls up and moves to (0,29). |
+| 0x3D2 | IN / OUT | Read 0xC2. Write ASCII 32..126 to the cursor in direct mode. X increments up to 79. Software handles control characters and wrap. |
+| 0x3D3, 0x3D4 | IN / OUT | Column 0..79, row 0..29. Invalid writes are ignored. |
+| 0x3D5 | IN / OUT | Background in bits 7:4, foreground in bits 3:0. Each cell stores its own attribute. |
+| 0x3D6, 0x3D7 | IN / OUT | Pixel offset. Write low byte then high to commit. Reads return the current pointer. Seeks before full or beyond 19199 are ignored. |
+| 0x3D8 | IN | Bit 0 direct, bit 1 cursor enabled, bit 2 text fill busy, bit 3 readback valid. |
+| 0x3D9, 0x3DA | IN | Sampled character and attribute at the current cursor in direct mode. |
+| 0x3DB | IN | Sampled RGB332 byte at the current pixel pointer after a full frame. |
+
+In direct mode COM1 writes never change text memory. Modes 0 and 1 switch
+the visible plane without clearing the other. Command 3 uses the current
+attribute for spaces (2400 clocks). Command 8 rotates a 32-row ring and
+clears only the new bottom row (80 clocks). Poll busy until clear before
+other text operations. The palette follows ANSI order: black, red, green,
+yellow, blue, magenta, cyan, white, then their bright variants. Color 0
+is the original dark navy and 7 the original pale white.
+
+Any video OUT invalidates readback. Set coordinates or seek, wait for bit
+3, then read the samples without auto-increment. The hardware reuses both
+synchronous RAM read ports outside the 640x480 canvas. A valid sample
+requires a fresh read after the last write or fill. It verifies RAM contents
+independently of the software shadow. It cannot verify the HDMI cable or sink.
+Return to mode 5 before handing control back to a serial-only program.
+
 ## Porting
 
 Define `XILIAN32_VIDEO` when compiling [platform.f](../fpga/common/platform.f).
@@ -101,7 +134,7 @@ pwsh -NoProfile -File scripts/synth_platform.ps1 -Video
 ```
 
 Verilator checks timing, borders, scrolling, pixel expansion, TMDS decoding
-and running disparity. The platform test checks the XL glyphs from a real ROM
+and running disparity, direct text, attributes, scroll wrap, readback and seek bounds. The platform test checks the XL glyphs from a real ROM
 boot with both memory latency models. The last command maps the generic
 platform including video to Gowin GW2A, AMD/Xilinx 7 series and Intel Cyclone V.
 These are logic mappings, not implementations of three physical connectors.

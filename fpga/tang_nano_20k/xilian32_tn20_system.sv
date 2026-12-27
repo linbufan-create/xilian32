@@ -82,7 +82,7 @@ module xilian32_tn20_system #(
     // Capability byte for software that also runs on legacy bitstreams.
     .io_data_i(
 `ifdef XILIAN32_VIDEO
-               (io_port == 16'h03D0) ? video_status :
+               (io_port[15:4] == 12'h03D) ? video_status :
 `endif
                (UNIFIED && EXTERNAL_RAM && (io_port == 16'h0099)) ? 8'h80 :
                (UNIFIED && EXTERNAL_RAM && (io_port == 16'h009A)) ? 8'h01 : io_in),

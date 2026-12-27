@@ -73,7 +73,7 @@ module xilian32_platform (
 `endif
   assign io_rdata =
 `ifdef XILIAN32_VIDEO
-                    (io_port == 16'h03D0) ? video_status :
+                    (io_port[15:4] == 12'h03D) ? video_status :
 `endif
                     uart_sel ? uart_data : 8'hFF;
   assign unused_c = &{1'b0, uart_irq, eax, ip, rom_addr[31:16], rom_addr[3:0]};
