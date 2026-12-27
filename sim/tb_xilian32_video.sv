@@ -75,6 +75,50 @@ module tb_xilian32_video;
     step();
     if (rgb !== 24'hDAF6FF) $fatal(1, "A top row");
   endtask
+  // Optional offline replay of C2 RAM readback. Use only CPU-facing I/O.
+  // Capture the visible 720x480 area after a frame boundary, cursor hidden.
+  task automatic replay;
+    int src, dst, size;
+    logic [7:0] ch, attr;
+    src = $fopen("snapshot.hex", "r");
+    if (src != 0) begin
+      if ($fscanf(src,"%d",size) != 1) $fatal(1, "Missing snapshot size");
+      if (size == 4800) begin
+        write_port(16'h3d0,4);
+        repeat (2400) step();
+        write_port(16'h3d0,6);
+        for (int row = 0; row < 30; row++) begin
+          write_port(16'h3d3,0);
+          write_port(16'h3d4,row[7:0]);
+          for (int col = 0; col < 80; col++) begin
+            if ($fscanf(src,"%h %h",ch,attr) != 2 || ch < 32 || ch > 126)
+              $fatal(1, "Invalid cell at %0d,%0d",col,row);
+            write_port(16'h3d5,attr);
+            write_port(16'h3d2,ch);
+          end
+        end
+      end else if (size == 19200) begin
+        write_port(16'h3d0,2);
+        for (int i = 0; i < size; i++) begin
+          if ($fscanf(src,"%h",ch) != 1) $fatal(1, "Missing pixel %0d",i);
+          write_port(16'h3d1,ch);
+        end
+        write_port(16'h3d0,1);
+      end else $fatal(1, "Unexpected size %0d",size);
+      $fclose(src);
+      dst = $fopen("scanout.ppm","wb");
+      if (dst == 0) $fatal(1, "Cannot open scanout");
+      $fwrite(dst,"P6\n720 480\n255\n");
+      origin();
+      repeat (858*480) begin
+        step();
+        if (de) $fwrite(dst,"%c%c%c",rgb[23:16],rgb[15:8],rgb[7:0]);
+      end
+      $fclose(dst);
+      $display("Rendered %0d VRAM bytes",size);
+    end
+  endtask
+
   initial begin
     int rd;
     logic [7:0] word8, decoded;
@@ -217,6 +261,7 @@ module tb_xilian32_video;
     write_port(16'h3d0,5);
     write_port(16'h3f8,"A");
     check_a();
+    replay();
     $display("VIDEO PASS: %0d frames, 4096 TMDS samples",frames);
     $finish;
   end

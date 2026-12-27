@@ -140,3 +140,21 @@ platform including video to Gowin GW2A, AMD/Xilinx 7 series and Intel Cyclone V.
 These are logic mappings, not implementations of three physical connectors.
 For timing, check the board report for both 27 MHz and 135 MHz generated
 clocks and zero setup/hold violations, including reset removal.
+
+## Replay a RAM snapshot
+
+With a [C2-aware XilianOS kernel](https://github.com/linbufan-create/xilianOS/tree/feat/console-fb0)
+running, use its `scripts/capture.ps1` to retrieve either plane over the serial
+port. The raw text file is 4800 bytes (ASCII byte, attribute byte per cell in
+visible row order). The raw pixel file is 19200 consecutive RGB332 bytes.
+From this repository, substitute the path printed by the capture tool:
+
+```powershell
+pwsh -NoProfile -File scripts/run_video.ps1 -Snapshot "path/to/Text.bin"
+```
+
+The regular tests run first. The replay then writes the RAM contents via the
+controller ports, waits for a frame boundary, and writes the active RGB samples
+to `scanout.ppm` in a new build directory. The output includes the two 40-pixel
+borders. It omits the blinking cursor and blanking intervals. This is an RTL
+rendering of stored data. It does not sample the physical TMDS link.
