@@ -4,6 +4,10 @@
 `ifndef XILIAN32_PLATFORM_SV
 `define XILIAN32_PLATFORM_SV
 module xilian32_platform (
+`ifdef XILIAN32_VIDEO
+  output logic [23:0] rgb_o,
+  output logic de_o, hs_o, vs_o,
+`endif
   input  logic         clk_i,
   input  logic         rst_ni,
   output logic         platform_rst_no,
@@ -59,7 +63,19 @@ module xilian32_platform (
   end
   assign rom_line_o = rom_addr[15:4];
   assign uart_sel = (io_port[15:3] == 13'h007F);
-  assign io_rdata = uart_sel ? uart_data : 8'hFF;
+`ifdef XILIAN32_VIDEO
+  logic [7:0] video_status;
+  xilian32_video u_video (
+    .clk_i(clk_i), .rst_ni(platform_rst_no), .wr_i(io_cs && io_we),
+    .port_i(io_port), .data_i(io_wdata), .status_o(video_status),
+    .rgb_o(rgb_o), .de_o(de_o), .hs_o(hs_o), .vs_o(vs_o)
+  );
+`endif
+  assign io_rdata =
+`ifdef XILIAN32_VIDEO
+                    (io_port == 16'h03D0) ? video_status :
+`endif
+                    uart_sel ? uart_data : 8'hFF;
   assign unused_c = &{1'b0, uart_irq, eax, ip, rom_addr[31:16], rom_addr[3:0]};
 
   always_ff @(posedge clk_i or negedge platform_rst_no) begin

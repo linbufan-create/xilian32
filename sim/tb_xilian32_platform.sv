@@ -42,8 +42,15 @@ module tb_xilian32_platform;
   int stalls;
   int image_writes;
   int errors;
+`ifdef XILIAN32_VIDEO
+  logic [23:0] rgb;
+  logic de, hs, vs;
+`endif
 
   xilian32_platform dut (
+`ifdef XILIAN32_VIDEO
+    .rgb_o(rgb), .de_o(de), .hs_o(hs), .vs_o(vs),
+`endif
     // input
     .clk_i           (clk),
     .rst_ni          (reset_n),
@@ -191,6 +198,20 @@ module tb_xilian32_platform;
     restart(delayed, 0);
     check_line("XL32 READY\r\n");
     if (!status) $fatal(1, "FAIL ready status");
+`ifdef XILIAN32_VIDEO
+    // Check actual scanout of the first two ROM characters after retrace.
+    while (vs) @(negedge clk);
+    while (!vs) @(negedge clk);
+    while (!de) @(negedge clk);
+    repeat (40) @(negedge clk);
+    for (int x = 0; x < 16; x++) begin
+      if (!de || !hs || !vs ||
+          rgb !== ((x == 1 || x == 5 || x == 9) ? 24'hDAF6FF : 24'h081425))
+        $fatal(1, "FAIL XL32 console pixel %0d = %h", x, rgb);
+      @(negedge clk);
+    end
+    $display("ok ROM text scanout delayed=%b", delayed);
+`endif
     send_byte("X");
     send_byte("L");
     send_byte("3");

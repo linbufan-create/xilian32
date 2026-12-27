@@ -8,3 +8,5 @@ fpga/rtl/xilian32_muldiv_iter.sv
 fpga/rtl/xilian32_compact.sv
 fpga/common/xilian32_word_bridge.sv
 fpga/common/xilian32_platform.sv
+fpga/common/xilian32_font.sv
+fpga/common/xilian32_video.sv

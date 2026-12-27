@@ -5,6 +5,10 @@
 module xilian32_tn20_sdram #(
   parameter bit UNIFIED = 1'b0
 ) (
+`ifdef XILIAN32_VIDEO
+  output logic [23:0] rgb_o,
+  output logic de_o, hs_o, vs_o,
+`endif
 `ifdef XILIAN32_SD
   input  logic sd_miso_i,
   output logic sd_cs_no,
@@ -37,6 +41,9 @@ module xilian32_tn20_sdram #(
     .clk_i(clk_i), .rst_i(rst_i), .uart_rxd_i(uart_rxd_i), .uart_txd_o(uart_txd_o),
 `ifdef XILIAN32_SD
     .sd_miso_i(sd_miso_i), .sd_cs_no(sd_cs_no), .sd_mosi_o(sd_mosi_o), .sd_clk_o(sd_clk_o),
+`endif
+`ifdef XILIAN32_VIDEO
+    .rgb_o(rgb_o), .de_o(de_o), .hs_o(hs_o), .vs_o(vs_o),
 `endif
     .led_no(cpu_led_n), .mem_rst_no(rst_n), .mem_req_o(req), .mem_we_o(we),
     .mem_addr_o(addr), .mem_wdata_o(wdata), .mem_done_i(done), .mem_rdata_i(rdata)

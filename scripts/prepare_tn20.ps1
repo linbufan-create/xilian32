@@ -1,8 +1,8 @@
 # Shared source list and ROM generator. Dot-source from build or simulation.
 function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
-        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite)
-  if ($BootImage -or $SdWrite) { $SdCard = $true }
+        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video)
+  if ($BootImage -or $SdWrite -or $Video) { $SdCard = $true }
   if ($SdCard) { $Loader = $true }
   if ($Loader) {
     if ($ShortTest) { throw 'Incompatible ROM selections' }
@@ -85,6 +85,10 @@ function New-Tn20Project {
     $files += 'fpga/rtl/xilian32_sd_spi.sv'
     $files = $files | Where-Object { $_ -ne 'fpga/tang_nano_20k/xilian32_tn20.sv' }
   }
+  if ($Video) {
+    $files += @('fpga/common/xilian32_font.sv','fpga/common/xilian32_video.sv',
+                'fpga/common/xilian32_tmds.sv','fpga/tang_nano_20k/xilian32_tn20_video.sv')
+  }
   $sources = @("src/xilian32_tn20_rom.sv")
   if ($BootImage) { $sources += 'src/xilian32_tn20_image.sv' }
   foreach ($file in $files) {
@@ -94,9 +98,11 @@ function New-Tn20Project {
       $copy = Join-Path $src (Split-Path -Leaf $file)
       $body = Get-Content -LiteralPath $copy -Raw
       Set-Content -LiteralPath $copy -Encoding ascii -Value @(
+        if ($Video) { '`define XILIAN32_VIDEO' }
         if ($BootImage) { '`define XILIAN32_BOOT_IMAGE' }
         if ($SdWrite) { '`define XILIAN32_SD_WRITE' }
         '`define XILIAN32_SD', $body, '`undef XILIAN32_SD'
+        if ($Video) { '`undef XILIAN32_VIDEO' }
         if ($SdWrite) { '`undef XILIAN32_SD_WRITE' }
         if ($BootImage) { '`undef XILIAN32_BOOT_IMAGE' }
       )
@@ -108,6 +114,9 @@ function New-Tn20Project {
   }
   if ($SdCard) {
     Get-Content "$Root/fpga/tang_nano_20k/sd.cst" | Add-Content "$src/tn20.cst" -Encoding ascii
+  }
+  if ($Video) {
+    Get-Content "$Root/fpga/tang_nano_20k/video.cst" | Add-Content "$src/tn20.cst" -Encoding ascii
   }
   return $sources
 }

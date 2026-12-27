@@ -1,5 +1,8 @@
 # The Tang firmware is a compatibility fixture, not a platform RTL dependency.
+param([switch]$Video)
 $ErrorActionPreference = 'Stop'
+if (!$env:COMPILER_PATH) { $env:COMPILER_PATH = 'C:/msys64/ucrt64/bin/' }
+if (!$env:LDFLAGS) { $env:LDFLAGS = '-static' }
 $root = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\prepare_tn20.ps1"
 $out = Join-Path $root ('build/obj_platform_sim_' + [guid]::NewGuid().ToString('N'))
@@ -13,5 +16,6 @@ $rtl = Get-Content "$root/fpga/common/platform.f" | ForEach-Object {
   Copy-Item -LiteralPath (Join-Path $root $_) -Destination $out
   Split-Path -Leaf $_
 }
+if ($Video) { $rtl = @('-DXILIAN32_VIDEO') + $rtl }
 Invoke-Tn20Simulation -Root $root -OutputDir $out -Top 'tb_xilian32_platform' -Sources $rtl
 exit 0
