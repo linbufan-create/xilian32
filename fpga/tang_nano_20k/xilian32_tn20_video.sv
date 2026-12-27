@@ -1,6 +1,10 @@
 // Tang Nano 20K only. Derive the entire system clock from the serializer
 // clock to keep CPU, SDRAM, video and OSER10 parallel inputs synchronous.
 module xilian32_tn20_video (
+`ifdef XILIAN32_FLASH_READER
+  input  logic flash_miso_i,
+  output logic flash_cs_no, flash_mosi_o, flash_clk_o,
+`endif
   input logic clk_i, rst_i, uart_rxd_i, sd_miso_i,
   output logic uart_txd_o, led_no, sd_clk_o, sd_cs_no, sd_mosi_o,
   output logic O_sdram_clk, O_sdram_cke, O_sdram_cs_n, O_sdram_ras_n,

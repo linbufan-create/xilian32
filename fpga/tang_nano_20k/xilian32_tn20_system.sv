@@ -8,6 +8,10 @@ module xilian32_tn20_system #(
   parameter bit EXTERNAL_RAM = 1'b0,
   parameter bit UNIFIED = 1'b0
 ) (
+`ifdef XILIAN32_FLASH_READER
+  input  logic flash_miso_i,
+  output logic flash_cs_no, flash_mosi_o, flash_clk_o,
+`endif
 `ifdef XILIAN32_VIDEO
   output logic [23:0] rgb_o,
   output logic de_o, hs_o, vs_o,
@@ -72,6 +76,21 @@ module xilian32_tn20_system #(
     .rgb_o(rgb_o), .de_o(de_o), .hs_o(hs_o), .vs_o(vs_o)
   );
 `endif
+`ifdef XILIAN32_FLASH_READER
+  logic [7:0] flash_data;
+  logic flash_sel;
+  assign flash_sel = io_port[15:1] == 15'h004E;
+`ifdef XILIAN32_SLOT_INSTALLER
+  xilian32_slot_installer u_flash (
+`else
+  xilian32_flash_reader u_flash (
+`endif
+    .clk_i(clk_i), .rst_ni(sys_rst_ni), .cs_i(io_cs && flash_sel), .we_i(io_we),
+    .data_port_i(io_port[0]), .wdata_i(io_out), .rdata_o(flash_data),
+    .flash_miso_i(flash_miso_i), .flash_cs_no(flash_cs_no),
+    .flash_mosi_o(flash_mosi_o), .flash_clk_o(flash_clk_o)
+  );
+`endif
   assign mem_rst_no = sys_rst_ni;
   xilian32_compact #(.EXTERNAL_RAM(EXTERNAL_RAM), .UNIFIED(UNIFIED)) u_cpu (
     .mem_req_o(mem_req_o), .mem_we_o(mem_we_o), .mem_addr_o(mem_addr_o),
@@ -81,6 +100,9 @@ module xilian32_tn20_system #(
     .io_cs_o(io_cs), .io_we_o(io_we), .io_port_o(io_port), .io_data_o(io_out),
     // Capability byte for software that also runs on legacy bitstreams.
     .io_data_i(
+`ifdef XILIAN32_FLASH_READER
+               flash_sel ? flash_data :
+`endif
 `ifdef XILIAN32_VIDEO
                (io_port[15:4] == 12'h03D) ? video_status :
 `endif

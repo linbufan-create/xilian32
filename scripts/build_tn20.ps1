@@ -1,12 +1,16 @@
 # Generate a self-contained Gowin project under build. No USB programming.
 param([string]$GowinShell = 'C:\Tools\Gowin_Education\Gowin_V1.9.11.03_Education_x64\IDE\bin\gw_sh.exe',
-      [switch]$Sdram, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video)
+      [switch]$Sdram, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\prepare_tn20.ps1"
 $variant = if ($Sdram) { 'sdram' } else { 'board' }
 $top = if ($Sdram) { 'xilian32_tn20_sdram' } else { 'xilian32_tn20' }
-if ($BootImage -or $SdWrite -or $Video) { $SdCard = $true }
+if ($SlotInstaller) {
+  if ($BootImage -or $Video -or $SdWrite) { throw 'Installer requires a standalone UART build' }
+  $FlashReader = $true
+}
+if ($BootImage -or $SdWrite -or $Video -or $FlashReader) { $SdCard = $true }
 if ($SdCard) { $Loader = $true }
 if ($Loader) {
   $variant = if ($SdCard) { 'sdcard' } else { 'loader' }
@@ -18,7 +22,7 @@ if ($Video) {
 }
 $out = Join-Path $root ("build\obj_tn20_${variant}_" + (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
 Write-Output "Project directory $out"
-$rtl = New-Tn20Project -Root $root -OutputDir $out -Sdram:$Sdram -Loader:$Loader -SdCard:$SdCard -BootImage $BootImage -SdWrite:$SdWrite -Video:$Video
+$rtl = New-Tn20Project -Root $root -OutputDir $out -Sdram:$Sdram -Loader:$Loader -SdCard:$SdCard -BootImage $BootImage -SdWrite:$SdWrite -Video:$Video -FlashReader:$FlashReader -SlotInstaller:$SlotInstaller
 $project = @(
   '<?xml version="1.0" encoding="UTF-8"?>'
   '<!DOCTYPE gowin-fpga-project>'
@@ -37,6 +41,7 @@ $commands = @(
   "open_project {$($out.Replace('\','/'))/xilian32_tn20.gprj}"
   'set_option -synthesis_tool gowinsynthesis'
   'set_option -verilog_std sysv2017'
+  if ($FlashReader) { 'set_option -use_mspi_as_gpio 1' }
   "set_option -top_module $top"
   'set rc [catch {run all} msg]'
   'puts "TN20 build rc=$rc msg=$msg"'

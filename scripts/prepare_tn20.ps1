@@ -1,8 +1,12 @@
 # Shared source list and ROM generator. Dot-source from build or simulation.
 function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
-        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video)
-  if ($BootImage -or $SdWrite -or $Video) { $SdCard = $true }
+        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller)
+  if ($SlotInstaller) {
+    if ($BootImage -or $Video -or $SdWrite) { throw 'Installer requires a standalone UART build' }
+    $FlashReader = $true
+  }
+  if ($BootImage -or $SdWrite -or $Video -or $FlashReader) { $SdCard = $true }
   if ($SdCard) { $Loader = $true }
   if ($Loader) {
     if ($ShortTest) { throw 'Incompatible ROM selections' }
@@ -89,6 +93,8 @@ function New-Tn20Project {
     $files += 'fpga/rtl/xilian32_sd_spi.sv'
     $files = $files | Where-Object { $_ -ne 'fpga/tang_nano_20k/xilian32_tn20.sv' }
   }
+  if ($SlotInstaller) { $files += 'fpga/rtl/xilian32_slot_installer.sv' }
+  if ($FlashReader) { $files += 'fpga/rtl/xilian32_flash_reader.sv' }
   if ($Video) {
     $files += @('fpga/common/xilian32_font.sv','fpga/common/xilian32_video.sv',
                 'fpga/common/xilian32_tmds.sv','fpga/tang_nano_20k/xilian32_tn20_video.sv')
@@ -97,16 +103,20 @@ function New-Tn20Project {
   if ($BootImage) { $sources += 'src/xilian32_tn20_image.sv' }
   foreach ($file in $files) {
     Copy-Item -LiteralPath (Join-Path $Root $file) -Destination $src
-    if ($SdCard -and $file -match 'tn20_(system|sdram|loader)\.sv$') {
+    if ($SdCard -and $file -match 'tn20_(system|sdram|loader|video)\.sv$') {
       # Scope the option to each generated compilation unit for Gowin and Verilator.
       $copy = Join-Path $src (Split-Path -Leaf $file)
       $body = Get-Content -LiteralPath $copy -Raw
       Set-Content -LiteralPath $copy -Encoding ascii -Value @(
         if ($Video) { '`define XILIAN32_VIDEO' }
+        if ($FlashReader) { '`define XILIAN32_FLASH_READER' }
+        if ($SlotInstaller) { '`define XILIAN32_SLOT_INSTALLER' }
         if ($BootImage) { '`define XILIAN32_BOOT_IMAGE' }
         if ($SdWrite) { '`define XILIAN32_SD_WRITE' }
         '`define XILIAN32_SD', $body, '`undef XILIAN32_SD'
         if ($Video) { '`undef XILIAN32_VIDEO' }
+        if ($FlashReader) { '`undef XILIAN32_FLASH_READER' }
+        if ($SlotInstaller) { '`undef XILIAN32_SLOT_INSTALLER' }
         if ($SdWrite) { '`undef XILIAN32_SD_WRITE' }
         if ($BootImage) { '`undef XILIAN32_BOOT_IMAGE' }
       )
@@ -121,6 +131,9 @@ function New-Tn20Project {
   }
   if ($Video) {
     Get-Content "$Root/fpga/tang_nano_20k/video.cst" | Add-Content "$src/tn20.cst" -Encoding ascii
+  }
+  if ($FlashReader) {
+    Get-Content "$Root/fpga/tang_nano_20k/flash.cst" | Add-Content "$src/tn20.cst" -Encoding ascii
   }
   return $sources
 }

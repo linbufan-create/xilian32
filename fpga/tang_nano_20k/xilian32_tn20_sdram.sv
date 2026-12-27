@@ -5,6 +5,10 @@
 module xilian32_tn20_sdram #(
   parameter bit UNIFIED = 1'b0
 ) (
+`ifdef XILIAN32_FLASH_READER
+  input  logic flash_miso_i,
+  output logic flash_cs_no, flash_mosi_o, flash_clk_o,
+`endif
 `ifdef XILIAN32_VIDEO
   output logic [23:0] rgb_o,
   output logic de_o, hs_o, vs_o,
@@ -40,6 +44,10 @@ module xilian32_tn20_sdram #(
   xilian32_tn20_system #(.EXTERNAL_RAM(1'b1), .UNIFIED(UNIFIED)) u_system (
     .clk_i(clk_i), .rst_i(rst_i), .uart_rxd_i(uart_rxd_i), .uart_txd_o(uart_txd_o),
 `ifdef XILIAN32_SD
+`ifdef XILIAN32_FLASH_READER
+    .flash_miso_i(flash_miso_i), .flash_cs_no(flash_cs_no),
+    .flash_mosi_o(flash_mosi_o), .flash_clk_o(flash_clk_o),
+`endif
     .sd_miso_i(sd_miso_i), .sd_cs_no(sd_cs_no), .sd_mosi_o(sd_mosi_o), .sd_clk_o(sd_clk_o),
 `endif
 `ifdef XILIAN32_VIDEO

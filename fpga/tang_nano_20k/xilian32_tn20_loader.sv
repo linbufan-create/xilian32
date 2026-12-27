@@ -2,6 +2,10 @@
 `ifndef XILIAN32_TN20_LOADER_SV
 `define XILIAN32_TN20_LOADER_SV
 module xilian32_tn20_loader (
+`ifdef XILIAN32_FLASH_READER
+  input  logic flash_miso_i,
+  output logic flash_cs_no, flash_mosi_o, flash_clk_o,
+`endif
 `ifdef XILIAN32_VIDEO
   output logic [23:0] rgb_o,
   output logic de_o, hs_o, vs_o,

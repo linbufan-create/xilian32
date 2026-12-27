@@ -1,0 +1,8 @@
+IO_LOC "flash_clk_o" 59;
+IO_PORT "flash_clk_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "flash_cs_no" 60;
+IO_PORT "flash_cs_no" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "flash_mosi_o" 61;
+IO_PORT "flash_mosi_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "flash_miso_i" 62;
+IO_PORT "flash_miso_i" IO_TYPE=LVCMOS33 PULL_MODE=UP;

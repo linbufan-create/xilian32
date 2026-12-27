@@ -10,6 +10,7 @@
 
 | Goal | Implementation | Evidence |
 | --- | --- | --- |
+| Boot XilianOS from SPI NOR | A small first stage loads the kernel from a separate slot, with SD and serial recovery | [Boot ports and build options](docs/tn20_spi.md) |
 | Drive a monitor | Optional 80x30 color console with cursor control and a seekable 160x120 RGB332 framebuffer on the compact platform | [Video ports and Tang Nano 20K setup](docs/video.md) |
 | Enter a 32-bit software interrupt | Compact XL33 LIDT, SIDT, INT and IRETD | [Vector and limit checks](examples/tn20/idt.asm) |
 | Run a bare-metal C program | Tang Nano 20K compact core, unified SDRAM and serial loader | [Board tests and setup](docs/tn20_loader.md) |
