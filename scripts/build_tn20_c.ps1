@@ -1,5 +1,5 @@
 # Build a freestanding i386 image. Emit only the binary path on success.
-param([Parameter(Mandatory)][string[]]$Source)
+param([Parameter(Mandatory)][string[]]$Source, [switch]$SplitSections)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $sdk = Join-Path $root 'fpga/tn20_c'
@@ -25,7 +25,9 @@ foreach ($file in ($Source + @("$sdk/memory.c"))) {
              '-msoft-float', '-mno-sse', '-mno-mmx', '-fno-pic', '-fno-pie',
              '-fno-stack-protector', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables',
              '-Wall', '-Wextra')
-  if ($file -eq "$sdk/memory.c") { $flags += '-ffunction-sections' }
+  # Optional section GC for pROM images. Keep normal SDK builds unchanged.
+  if ($SplitSections) { $flags += @('-ffunction-sections','-fdata-sections') }
+  elseif ($file -eq "$sdk/memory.c") { $flags += '-ffunction-sections' }
   & clang @flags -I $sdk -c (Resolve-Path -LiteralPath $file).Path -o $obj
   if ($LASTEXITCODE) { throw "Compilation failed for $file" }
   $objects += $obj

@@ -3,7 +3,7 @@ function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
         [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot,
         [ValidateSet('480p','720p60','1080p30')][string]$VideoMode = '480p', [switch]$WideDesktop,
-        [switch]$DesktopSlot)
+        [switch]$DesktopSlot, [switch]$GsTls)
   if ($PSBoundParameters.ContainsKey('VideoMode') -and !$Video) {
     throw 'Use -VideoMode with -Video only'
   }
@@ -19,6 +19,7 @@ function New-Tn20Project {
   }
   if ($BootImage -or $SdWrite -or $Video -or $FlashReader) { $SdCard = $true }
   if ($SdCard) { $Loader = $true }
+  if ($GsTls -and (!$Loader -or $SlotInstaller)) { throw 'GS TLS requires a non-installer loader' }
   if ($Loader) {
     if ($ShortTest) { throw 'Incompatible ROM selections' }
     $Sdram = $true
@@ -120,6 +121,13 @@ function New-Tn20Project {
   if ($BootImage) { $sources += 'src/xilian32_tn20_image.sv' }
   foreach ($file in $files) {
     Copy-Item -LiteralPath (Join-Path $Root $file) -Destination $src
+    if ($GsTls -and $file -match 'tn20_system\.sv$') {
+      $unit = Join-Path $src (Split-Path -Leaf $file)
+      $rtl = Get-Content -LiteralPath $unit -Raw
+      Set-Content -LiteralPath $unit -Encoding ascii -Value @(
+        '`define XILIAN32_GS_TLS', $rtl, '`undef XILIAN32_GS_TLS'
+      )
+    }
     if ($SdCard -and $file -match 'tn20_(system|sdram|loader|video)\.sv$') {
       # Scope the option to each generated compilation unit for Gowin and Verilator.
       $copy = Join-Path $src (Split-Path -Leaf $file)
@@ -178,8 +186,8 @@ function Invoke-Tn20Simulation {
   $env:PATH = 'C:\msys64\ucrt64\bin;C:\msys64\usr\bin;' + $env:PATH
   $verilator = 'C:\msys64\ucrt64\bin\verilator_bin.exe'
   $flags = @('--binary', '--timing', '-j', '0', '-Wall', '-Wno-DECLFILENAME',
-             '-Wno-UNUSEDPARAM', '-CFLAGS', '-D_GLIBCXX_USE_CXX11_ABI=0',
-             '-LDFLAGS', '-D_GLIBCXX_USE_CXX11_ABI=0')
+             '-Wno-UNUSEDPARAM', '-CFLAGS', '-D_GLIBCXX_USE_CXX11_ABI=0 -BC:/msys64/ucrt64/bin/',
+             '-LDFLAGS', '-D_GLIBCXX_USE_CXX11_ABI=0 -BC:/msys64/ucrt64/bin/ -static')
   Push-Location -LiteralPath $OutputDir
   try {
     Copy-Item -LiteralPath "$Root\sim\$Top.sv" -Destination $OutputDir

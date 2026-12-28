@@ -2,6 +2,7 @@
 // Reset ROM, 16/32-bit defaults, flat data, 8 KiB scratch or 8 MiB SDRAM.
 // The released decoder holds a packet until the next start pulse. One GPR
 // write port serves every instruction. Flat XL33 IDTR, software INT and IRETD.
+// Optional GS_TLS adds one flat TLS base and register XCHG for XL33.
 // No external interrupts, privilege change, paging or rollback.
 // UNIFIED enables a flat RAM program (0=16, 8=32) after a ROM far jump. Application
 // HLT and faults return to the ROM monitor. Other profiles halt permanently.
@@ -12,7 +13,8 @@ module xilian32_compact
   import xilian32_dec_pkg::*;
 #(
   parameter bit EXTERNAL_RAM = 1'b0,
-  parameter bit UNIFIED = 1'b0
+  parameter bit UNIFIED = 1'b0,
+  parameter bit GS_TLS = 1'b0
 )
 (
   input  logic         clk_i,
@@ -42,7 +44,7 @@ module xilian32_compact
   typedef enum logic [4:0] {
     S_CLEAR, S_START, S_FETCH, S_WAIT, S_ADDRESS, S_PREP, S_EXEC,
     S_LOAD, S_CAPTURE, S_STORE, S_STACK, S_ALU, S_SHIFT, S_MULDIV,
-    S_WB, S_HALT, S_FAULT, S_TRAP
+    S_WB, S_HALT, S_FAULT, S_TRAP, S_GS
   } state_e;
   state_e state_q;
   typedef enum logic [3:0] {
@@ -59,6 +61,11 @@ module xilian32_compact
   logic [7:0]  vector_c;
   logic [31:0] gate_addr_c;
   logic        flat32_c;
+  // Trusted XL33 only. The staging register prevents partial base updates.
+  localparam logic [15:0] GS_SELECTOR = 16'h0033;
+  logic [23:0] gs_stage_q;
+  logic [22:0] gs_base_q;
+  logic        gs_valid_q, gs_loaded_q, gs_io_c;
   logic        table_op_c;
   logic [15:0] start_ip_q;
   logic [31:0] target_c, sp_next_q, stack_base_c, stack_after_c;
@@ -214,7 +221,7 @@ module xilian32_compact
   assign stack_addr_c = mode32_q ? (push_c ? stack_after_c : stack_base_c) :
                         {16'd0, push_c ? stack_after_c[15:0] : esp[15:0]};
   assign store_only_c = (d.op == OP_MOV_RM_REG) || (d.op == OP_MOV_RM_IMM) ||
-                        (d.op == OP_SETCC);
+                        (d.op == OP_SETCC) || (GS_TLS && (d.op == OP_MOV_RM_SREG));
   always_comb begin
     ea_c = d.ea_disp;
     if (d.ea_has_base) ea_c = ea_c + raw_a;
@@ -246,7 +253,9 @@ module xilian32_compact
   end
 
   assign io_port_o = d.alu_sel[1] ? edx[15:0] : {8'd0, d.imm[7:0]};
-  assign io_cs_o = (state_q == S_EXEC) && (d.width == WIDTH_8) &&
+  assign gs_io_c = GS_TLS && flat32_c && (io_port_o >= 16'h00B0) &&
+                   (io_port_o <= 16'h00B4);
+  assign io_cs_o = (state_q == S_EXEC) && (d.width == WIDTH_8) && !gs_io_c &&
                    ((d.op == OP_IN) || (d.op == OP_OUT));
   assign io_we_o = (d.op == OP_OUT);
   assign io_data_o = eax[7:0];
@@ -391,6 +400,10 @@ module xilian32_compact
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       state_q <= S_CLEAR;
+      gs_stage_q <= 24'd0;
+      gs_base_q <= 23'd0;
+      gs_valid_q <= 1'b0;
+      gs_loaded_q <= 1'b0;
       trap_step_q <= T_GATE_LO;
       idt_base_q <= 32'd0;
       idt_limit_q <= 16'h0407;
@@ -449,7 +462,15 @@ module xilian32_compact
           address_q <= stack_c ? stack_addr_c : ea_c;
           sp_next_q <= mode32_q ? stack_after_c : {esp[31:16], stack_after_c[15:0]};
           last_q <= last_byte_f(src_width_c);
-          state_q <= S_PREP;
+          if (GS_TLS && flat32_c && d.is_mem && (d.seg == 3'd5) && (d.op != OP_LEA))
+            state_q <= S_GS;
+          else state_q <= S_PREP;
+        end
+        S_GS: begin
+          // TLS displacements may be negative. Wrap at 32 bits before the
+          // normal whole-access range check. Implicit stack accesses stay flat.
+          address_q <= address_q + {9'd0, gs_base_q};
+          state_q <= gs_loaded_q ? S_PREP : S_FAULT;
         end
         S_PREP: begin
           reg_q <= reg_c;
@@ -622,6 +643,27 @@ module xilian32_compact
             OP_MOV_REG_RM: write_reg_f(d.reg_f, rm_q, d.width);
             OP_MOV_RM_IMM: write_rm_f(d.imm);
             OP_MOV_RM_REG: write_rm_f(reg_q);
+            OP_MOV_SREG_RM: begin
+              if (GS_TLS && flat32_c && (d.alu_sel[2:0] == 3'd5) &&
+                  ((rm_q[15:0] == 16'd0) || (gs_valid_q && (rm_q[15:0] == GS_SELECTOR)))) begin
+                gs_loaded_q <= rm_q[15:0] != 16'd0;
+                state_q <= S_START;
+              end else state_q <= S_FAULT;
+            end
+            OP_MOV_RM_SREG: begin
+              if (GS_TLS && flat32_c && (d.alu_sel[2:0] == 3'd5))
+                write_rm_f({16'd0, gs_loaded_q ? GS_SELECTOR : 16'd0});
+              else state_q <= S_FAULT;
+            end
+            OP_XCHG_REG, OP_XCHG_RM_REG: begin
+              if (GS_TLS && flat32_c && !d.is_mem) begin
+                // Both sources were sampled before the first writeback.
+                write_reg_f(d.reg_f, rm_q, d.width);
+                second_q <= 1'b1;
+                second_idx_q <= d.rm_f;
+                second_data_q <= reg_q;
+              end else state_q <= S_FAULT;
+            end
             OP_SETCC: write_rm_f({31'd0, cond_c});
             OP_MOVZX: write_reg_f(d.reg_f, rm_q, d.width);
             OP_MOVSX: begin
@@ -686,7 +728,28 @@ module xilian32_compact
             end
             OP_IN, OP_OUT: begin
               if (d.width != WIDTH_8) state_q <= S_FAULT;
-              else if (UNIFIED && d.op == OP_IN && io_port_o == 16'h0081)
+              else if (gs_io_c && (d.op == OP_IN)) begin
+                write_reg_f(3'd0, (io_port_o == 16'h00B0) ? 32'h0000_0067 : 32'd0, WIDTH_8);
+              end else if (gs_io_c) begin
+                state_q <= S_START;
+                case (io_port_o)
+                  16'h00B1: gs_stage_q[7:0] <= eax[7:0];
+                  16'h00B2: gs_stage_q[15:8] <= eax[7:0];
+                  16'h00B3: gs_stage_q[23:16] <= eax[7:0];
+                  16'h00B4: begin
+                    if (eax[7:0] == 8'd0) begin
+                      gs_stage_q <= 24'd0;
+                      gs_base_q <= 23'd0;
+                      gs_valid_q <= 1'b0;
+                      gs_loaded_q <= 1'b0;
+                    end else if ((eax[7:0] == 8'd1) && !gs_stage_q[23]) begin
+                      gs_base_q <= gs_stage_q[22:0];
+                      gs_valid_q <= 1'b1;
+                    end else state_q <= S_FAULT;
+                  end
+                  default: state_q <= S_FAULT;
+                endcase
+              end else if (UNIFIED && d.op == OP_IN && io_port_o == 16'h0081)
                 write_reg_f(3'd0, {30'd0, exit_status_q}, WIDTH_8);
               else if (d.op == OP_IN) write_reg_f(3'd0, {24'd0, io_data_i}, WIDTH_8);
               else state_q <= S_START;
@@ -758,6 +821,10 @@ module xilian32_compact
         end
         S_HALT, S_FAULT: begin
           if (UNIFIED && ram_code_q) begin
+            gs_stage_q <= 24'd0;
+            gs_base_q <= 23'd0;
+            gs_valid_q <= 1'b0;
+            gs_loaded_q <= 1'b0;
             idt_base_q <= 32'd0;
             idt_limit_q <= 16'h0407;
             idt_loaded_q <= 1'b0;

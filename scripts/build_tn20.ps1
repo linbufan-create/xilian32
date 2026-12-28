@@ -2,7 +2,7 @@
 param([string]$GowinShell = 'C:\Tools\Gowin_Education\Gowin_V1.9.11.03_Education_x64\IDE\bin\gw_sh.exe',
       [switch]$Sdram, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot,
       [ValidateSet('480p','720p60','1080p30')][string]$VideoMode = '480p', [switch]$WideDesktop,
-      [switch]$DesktopSlot)
+      [switch]$DesktopSlot, [switch]$GsTls)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\prepare_tn20.ps1"
@@ -34,11 +34,12 @@ if ($Video) {
 }
 if ($SlotInstaller) { $variant = if ($UpperSlot) { 'upper' } else { 'installer' } }
 if ($DesktopSlot) { $variant += '_slot_c' }
+if ($GsTls) { $variant += '_gs' }
 $out = Join-Path $root ("build\obj_tn20_${variant}_" + (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
 Write-Output "Project directory $out"
 $timing = @{}
 if ($Video) { $timing.VideoMode = $VideoMode }
-$rtl = New-Tn20Project @timing -DesktopSlot:$DesktopSlot -WideDesktop:$WideDesktop -Root $root -OutputDir $out -Sdram:$Sdram -Loader:$Loader -SdCard:$SdCard -BootImage $BootImage -SdWrite:$SdWrite -Video:$Video -FlashReader:$FlashReader -SlotInstaller:$SlotInstaller -UpperSlot:$UpperSlot
+$rtl = New-Tn20Project @timing -GsTls:$GsTls -DesktopSlot:$DesktopSlot -WideDesktop:$WideDesktop -Root $root -OutputDir $out -Sdram:$Sdram -Loader:$Loader -SdCard:$SdCard -BootImage $BootImage -SdWrite:$SdWrite -Video:$Video -FlashReader:$FlashReader -SlotInstaller:$SlotInstaller -UpperSlot:$UpperSlot
 $project = @(
   '<?xml version="1.0" encoding="UTF-8"?>'
   '<!DOCTYPE gowin-fpga-project>'

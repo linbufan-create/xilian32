@@ -1,9 +1,10 @@
 # Exercise the loader over simulated UART pins.
+param([switch]$GsTls)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\prepare_tn20.ps1"
 $out = Join-Path $root ('build\obj_tn20_loader_sim_' + (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
-$rtl = New-Tn20Project -Root $root -OutputDir $out -Loader
+$rtl = New-Tn20Project -Root $root -OutputDir $out -Loader -GsTls:$GsTls
 & nasm -f bin "$root/examples/tn20/patch.asm" -o "$out/patch.bin"
 if ($LASTEXITCODE -ne 0) { throw 'NASM failed' }
 $image = [IO.File]::ReadAllBytes("$out/patch.bin")

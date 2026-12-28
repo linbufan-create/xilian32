@@ -124,7 +124,12 @@ module xilian32_tn20_system #(
   );
 `endif
   assign mem_rst_no = sys_rst_ni;
-  xilian32_compact #(.EXTERNAL_RAM(EXTERNAL_RAM), .UNIFIED(UNIFIED)) u_cpu (
+  xilian32_compact #(
+`ifdef XILIAN32_GS_TLS
+    .GS_TLS(1'b1),
+`endif
+    .EXTERNAL_RAM(EXTERNAL_RAM), .UNIFIED(UNIFIED)
+  ) u_cpu (
     .mem_req_o(mem_req_o), .mem_we_o(mem_we_o), .mem_addr_o(mem_addr_o),
     .mem_wdata_o(mem_wdata_o), .mem_done_i(mem_done_i), .mem_rdata_i(mem_rdata_i),
     .clk_i(clk_i), .rst_ni(sys_rst_ni), .fetch_o(fetch), .addr_o(addr),
