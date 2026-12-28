@@ -3,6 +3,7 @@
 // The released decoder holds a packet until the next start pulse. One GPR
 // write port serves every instruction. Flat XL33 IDTR, software INT and IRETD.
 // Optional GS_TLS adds one flat TLS base and register XCHG for XL33.
+// Optional REG_BITOPS adds register-only BT/BTS/BTR/BTC for flat XL33.
 // No external interrupts, privilege change, paging or rollback.
 // UNIFIED enables a flat RAM program (0=16, 8=32) after a ROM far jump. Application
 // HLT and faults return to the ROM monitor. Other profiles halt permanently.
@@ -14,7 +15,8 @@ module xilian32_compact
 #(
   parameter bit EXTERNAL_RAM = 1'b0,
   parameter bit UNIFIED = 1'b0,
-  parameter bit GS_TLS = 1'b0
+  parameter bit GS_TLS = 1'b0,
+  parameter bit REG_BITOPS = 1'b0
 )
 (
   input  logic         clk_i,
@@ -98,6 +100,8 @@ module xilian32_compact
   logic [31:0] shift_q, shifted_c, mask_c;
   logic [4:0] shift_left_q, shift_count_c;
   logic shift_cf_q, shift_cf_c, msb_c, shift_msb_c;
+  logic bit_op_c, bit_hit_c;
+  logic [4:0] bit_index_c;
   logic [1:0] md_op_c;
   logic md_busy, md_done, md_ovf, md_err, md_start_c, md_multi_c;
   logic [31:0] md_lo, md_hi, md_upper_c, md_a_c, md_b_c;
@@ -305,6 +309,12 @@ module xilian32_compact
 
   // One shift per cycle avoids barrel shifters and variable modulo operators.
   assign shift_count_c = d.alu_sel[3] ? ecx[4:0] : (d.alu_sel[4] ? 5'd1 : d.imm[4:0]);
+  // A full left rotation visits the original bits from width-1 down to 0.
+  // Ignore the upper index bits, including bit 4 for a 16-bit destination.
+  assign bit_op_c = REG_BITOPS && ((d.op == OP_BT_RM_REG) || (d.op == OP_BT_RM_IMM));
+  assign bit_index_c = (d.op == OP_BT_RM_IMM) ? d.imm[4:0] : reg_q[4:0];
+  assign bit_hit_c = (shift_left_q[3:0] == bit_index_c[3:0]) &&
+                     ((d.width == WIDTH_16) || (shift_left_q[4] == bit_index_c[4]));
   always_comb begin
     mask_c = narrow_f(32'hFFFF_FFFF, 1'b0, d.width);
     case (d.width)
@@ -315,7 +325,7 @@ module xilian32_compact
     shifted_c = {shift_q[30:0], 1'b0};
     shift_cf_c = msb_c;
     shift_msb_c = 1'b0;
-    case (d.alu_sel[2:0])
+    case (bit_op_c ? 3'd0 : d.alu_sel[2:0])
       3'd0: shifted_c[0] = msb_c;
       3'd2: shifted_c[0] = shift_cf_q;
       3'd1, 3'd3, 3'd5, 3'd7: begin
@@ -335,6 +345,18 @@ module xilian32_compact
       end
       default: begin end
     endcase
+    if (bit_op_c) begin
+      // Latch the old bit once. Change only the bit re-entering the shifter.
+      if (!bit_hit_c) shift_cf_c = shift_cf_q;
+      else begin
+        case (d.alu_sel[1:0])
+          2'd1: shifted_c[0] = 1'b1;
+          2'd2: shifted_c[0] = 1'b0;
+          2'd3: shifted_c[0] = !msb_c;
+          default: shifted_c[0] = msb_c;
+        endcase
+      end
+    end
     shifted_c = shifted_c & mask_c;
   end
 
@@ -480,6 +502,7 @@ module xilian32_compact
           data_q <= 32'd0;
           // Validate the whole range before modifying flags, SP or RAM.
           if (d.lock || (d.width == WIDTH_64) ||
+              (bit_op_c && (!flat32_c || d.is_mem || (d.width == WIDTH_8))) ||
               (!ram_code_q && (d.width == WIDTH_32) && (stack_c && !((d.op == OP_PUSH_REG) ||
                (d.op == OP_POP_REG) || (d.op == OP_PUSH_IMM)))) ||
               (!ram_code_q && ((d.op == OP_JMP_REL) || (d.op == OP_JCC_REL)) && (d.width == WIDTH_32))) begin
@@ -720,6 +743,13 @@ module xilian32_compact
             OP_TEST_RM_IMM: state_q <= S_ALU;
             OP_MUL_RM, OP_IMUL_RM, OP_DIV_RM, OP_IDIV_RM,
             OP_IMUL_R_RM, OP_IMUL_R_RM_IMM: state_q <= S_MULDIV;
+            OP_BT_RM_REG, OP_BT_RM_IMM: begin
+              if (REG_BITOPS) begin
+                shift_q <= rm_q;
+                shift_left_q <= (d.width == WIDTH_16) ? 5'd15 : 5'd31;
+                state_q <= S_SHIFT;
+              end else state_q <= S_FAULT;
+            end
             OP_SHIFT_RM: begin
               shift_q <= rm_q;
               shift_left_q <= shift_count_c;
@@ -775,7 +805,13 @@ module xilian32_compact
           shift_q <= shifted_c;
           shift_cf_q <= shift_cf_c;
           shift_left_q <= shift_left_q - 5'd1;
-          if (shift_left_q == 5'd1) begin
+          if (bit_op_c) begin
+            if (shift_left_q == 5'd0) begin
+              flags_q.cf <= shift_cf_c;
+              if (d.alu_sel[1:0] == 2'd0) state_q <= S_START;
+              else write_reg_f(d.rm_f, shifted_c, d.width);
+            end
+          end else if (shift_left_q == 5'd1) begin
             flags_q.cf <= shift_cf_c;
             if (d.alu_sel[2]) begin
               flags_q.zf <= (shifted_c == 32'd0);

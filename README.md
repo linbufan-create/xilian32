@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | Boot XilianOS from SPI NOR | A small first stage loads the kernel from a separate slot, with SD and serial recovery | [Boot ports and build options](docs/tn20_spi.md) |
 | Drive a monitor | 80x30 color console and 160x120 RGB332 graphics. Tang Nano 20K builds default to 480p, with 720p60 and 1080p30 options. The 1080p30 build can add a full-screen 320x180 indexed desktop. | [Video ports, build options and HD verification limits](docs/video.md) |
+| Test or modify a register bit | Optional XL33 BT, BTS, BTR and BTC with a register or immediate index | [Register bit operations](docs/register_bitops.md) |
 | Use a thread-local pointer | Optional XL33 GS base, selector 0x33 and register XCHG | [GS contract and RTL tests](docs/gs_tls.md) |
 | Enter a 32-bit software interrupt | Compact XL33 LIDT, SIDT, INT and IRETD | [Vector and limit checks](examples/tn20/idt.asm) |
 | Run a bare-metal C program | Tang Nano 20K compact core, unified SDRAM and serial loader | [Board tests and setup](docs/tn20_loader.md) |

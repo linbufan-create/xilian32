@@ -3,7 +3,7 @@ function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
         [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot,
         [ValidateSet('480p','720p60','1080p30')][string]$VideoMode = '480p', [switch]$WideDesktop,
-        [switch]$DesktopSlot, [switch]$GsTls)
+        [switch]$DesktopSlot, [switch]$GsTls, [switch]$RegBitOps)
   if ($PSBoundParameters.ContainsKey('VideoMode') -and !$Video) {
     throw 'Use -VideoMode with -Video only'
   }
@@ -19,6 +19,7 @@ function New-Tn20Project {
   }
   if ($BootImage -or $SdWrite -or $Video -or $FlashReader) { $SdCard = $true }
   if ($SdCard) { $Loader = $true }
+  if ($RegBitOps -and (!$Loader -or $SlotInstaller)) { throw 'Register bit operations require a non-installer loader' }
   if ($GsTls -and (!$Loader -or $SlotInstaller)) { throw 'GS TLS requires a non-installer loader' }
   if ($Loader) {
     if ($ShortTest) { throw 'Incompatible ROM selections' }
@@ -121,11 +122,15 @@ function New-Tn20Project {
   if ($BootImage) { $sources += 'src/xilian32_tn20_image.sv' }
   foreach ($file in $files) {
     Copy-Item -LiteralPath (Join-Path $Root $file) -Destination $src
-    if ($GsTls -and $file -match 'tn20_system\.sv$') {
+    if (($GsTls -or $RegBitOps) -and $file -match 'tn20_system\.sv$') {
       $unit = Join-Path $src (Split-Path -Leaf $file)
       $rtl = Get-Content -LiteralPath $unit -Raw
       Set-Content -LiteralPath $unit -Encoding ascii -Value @(
-        '`define XILIAN32_GS_TLS', $rtl, '`undef XILIAN32_GS_TLS'
+        if ($GsTls) { '`define XILIAN32_GS_TLS' }
+        if ($RegBitOps) { '`define XILIAN32_REG_BITOPS' }
+        $rtl
+        if ($RegBitOps) { '`undef XILIAN32_REG_BITOPS' }
+        if ($GsTls) { '`undef XILIAN32_GS_TLS' }
       )
     }
     if ($SdCard -and $file -match 'tn20_(system|sdram|loader|video)\.sv$') {

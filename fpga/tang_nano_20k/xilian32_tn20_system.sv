@@ -125,6 +125,9 @@ module xilian32_tn20_system #(
 `endif
   assign mem_rst_no = sys_rst_ni;
   xilian32_compact #(
+`ifdef XILIAN32_REG_BITOPS
+    .REG_BITOPS(1'b1),
+`endif
 `ifdef XILIAN32_GS_TLS
     .GS_TLS(1'b1),
 `endif
