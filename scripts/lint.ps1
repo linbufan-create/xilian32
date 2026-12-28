@@ -108,6 +108,17 @@ try {
   Pop-Location
 }
 
+Write-Output '== lint SD loader with COM2 =='
+$out = Join-Path $root ('build/obj_uart2_lint_' + [guid]::NewGuid().ToString('N'))
+$dual = New-Tn20Project -Root $root -OutputDir $out -SdCard -Uart2
+Push-Location -LiteralPath $out
+try {
+  & $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xilian32_tn20_loader @dual
+  if ($LASTEXITCODE -ne 0) { $fail = 1 }
+} finally {
+  Pop-Location
+}
+
 Write-Output '== lint xilian32_platform =='
 Push-Location -LiteralPath $root
 try {

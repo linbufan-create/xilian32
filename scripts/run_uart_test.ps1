@@ -4,11 +4,11 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $verilator = 'C:\msys64\ucrt64\bin\verilator_bin.exe'
 $env:VERILATOR_ROOT = 'C:\msys64\ucrt64\share\verilator'
-$build = Join-Path $root 'build'
-$obj = Join-Path $build 'uart_test'
-New-Item -ItemType Directory -Force -Path $build | Out-Null
-# Clean build dir every run: avoids stale-object issues on Windows.
-if (Test-Path $obj) { Remove-Item -Recurse -Force $obj }
+$env:PATH = 'C:\msys64\ucrt64\bin;C:\msys64\usr\bin;' + $env:PATH
+$obj = Join-Path $root ('build/obj_uart_test_' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $obj | Out-Null
+$flags = @('-CFLAGS', '-D_GLIBCXX_USE_CXX11_ABI=0 -BC:/msys64/ucrt64/bin/',
+           '-LDFLAGS', '-D_GLIBCXX_USE_CXX11_ABI=0 -BC:/msys64/ucrt64/bin/ -static')
 
 $files = @(
   (Join-Path $root 'rtl\xilian32_uart16550.sv'),
@@ -16,7 +16,7 @@ $files = @(
 )
 
 Write-Output '== building xilian32_uart16550 test =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xilian32_uart16550 --Mdir $obj -o xilian32_uart_smoke.exe --build-jobs 2 @files
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xilian32_uart16550 --Mdir $obj -o xilian32_uart_smoke.exe --build-jobs 2 @flags @files
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 
 Write-Output '== running xilian32_uart16550 test =='

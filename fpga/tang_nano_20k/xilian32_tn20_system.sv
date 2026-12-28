@@ -25,6 +25,10 @@ module xilian32_tn20_system #(
   output logic sd_mosi_o,
   output logic sd_clk_o,
 `endif
+`ifdef XILIAN32_UART2
+  input  logic uart2_rxd_i,
+  output logic uart2_txd_o,
+`endif
   input  logic clk_i,
   input  logic rst_i,
   input  logic uart_rxd_i,
@@ -48,6 +52,12 @@ module xilian32_tn20_system #(
   logic [15:0] io_port, ip;
   logic [7:0] io_out, io_in, uart_data;
   logic success_q, unused_c;
+
+`ifdef XILIAN32_UART2
+  logic uart2_sel;
+  logic [7:0] uart2_data;
+  logic uart2_irq;
+`endif
 
   // The FPGA clears the reset synchronizer at configuration. KEY1 asserts
   // reset asynchronously. Release after eight oscillator edges.
@@ -140,6 +150,9 @@ module xilian32_tn20_system #(
     .io_cs_o(io_cs), .io_we_o(io_we), .io_port_o(io_port), .io_data_o(io_out),
     // Capability byte for software that also runs on legacy bitstreams.
     .io_data_i(
+`ifdef XILIAN32_UART2
+               uart2_sel ? uart2_data :
+`endif
 `ifdef XILIAN32_FLASH_READER
                flash_sel ? flash_data :
 `endif
@@ -199,6 +212,27 @@ module xilian32_tn20_system #(
   );
   assign led_no = fault || !(BASE_ROM ? (halted && (eax == 32'h5541_5254)) :
                                         (success_q && !halted));
-  assign unused_c = &{1'b0, irq, ip, addr, success_q};
+
+`ifdef XILIAN32_UART2
+  // COM2 uses the UART's internal two-stage RX synchronizer. Poll LSR.
+  assign uart2_sel = (io_port[15:3] == 13'h005F);
+  xilian32_uart16550 #(.DEFAULT_DIVISOR(15)) u_uart2 (
+    .clk_i   (clk_i),
+    .rst_ni  (sys_rst_ni),
+    .cs_i    (io_cs && uart2_sel),
+    .we_i    (io_we),
+    .addr_i  (io_port[2:0]),
+    .wdata_i (io_out),
+    .rxd_i   (uart2_rxd_i),
+    .rdata_o (uart2_data),
+    .txd_o   (uart2_txd_o),
+    .irq_o   (uart2_irq)
+  );
+`endif
+  assign unused_c = &{1'b0,
+`ifdef XILIAN32_UART2
+                      uart2_irq,
+`endif
+                      irq, ip, addr, success_q};
 endmodule : xilian32_tn20_system
 `endif

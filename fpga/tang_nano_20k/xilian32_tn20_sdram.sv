@@ -22,6 +22,10 @@ module xilian32_tn20_sdram #(
   output logic sd_mosi_o,
   output logic sd_clk_o,
 `endif
+`ifdef XILIAN32_UART2
+  input  logic uart2_rxd_i,
+  output logic uart2_txd_o,
+`endif
   input  logic clk_i,
   input  logic        rst_i,
   input  logic        uart_rxd_i,
@@ -46,6 +50,9 @@ module xilian32_tn20_sdram #(
 
   xilian32_tn20_system #(.EXTERNAL_RAM(1'b1), .UNIFIED(UNIFIED)) u_system (
     .clk_i(clk_i), .rst_i(rst_i), .uart_rxd_i(uart_rxd_i), .uart_txd_o(uart_txd_o),
+`ifdef XILIAN32_UART2
+    .uart2_rxd_i(uart2_rxd_i), .uart2_txd_o(uart2_txd_o),
+`endif
 `ifdef XILIAN32_SD
 `ifdef XILIAN32_FLASH_READER
     .flash_miso_i(flash_miso_i), .flash_cs_no(flash_cs_no),

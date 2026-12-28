@@ -54,7 +54,49 @@ module tb_xilian32_tn20_sdram;
 `else
   localparam int UART_WAIT = 500000;
 `endif
+`ifdef XILIAN32_UART2_TEST
+  logic uart2_tx;
+  logic uart2_rx = 1'b1;
+  logic probe_active = 1'b0;
+
+  // Model an independent 115200 8N1 peer, including command echo.
+  task automatic at_peer;
+    string command, reply;
+    logic [9:0] frame;
+    int cycles;
+    command = "AT\r\n";
+    reply = "AT\r\n\r\nOK\r\n";
+    for (int i = 0; i < command.len(); i++) begin
+      cycles = 0;
+      while (uart2_tx !== 1'b0 && cycles < UART_WAIT) begin
+        @(negedge clk);
+        cycles++;
+      end
+      if (cycles == UART_WAIT) $fatal(1, "FAIL waiting for COM2 byte %0d", i);
+      repeat (117) @(negedge clk);
+      for (int j = 0; j < 10; j++) begin
+        if (j != 0) repeat (234) @(negedge clk);
+        frame[j] = uart2_tx;
+      end
+      if (frame !== {1'b1,command[i],1'b0}) $fatal(1, "FAIL AT frame %b", frame);
+    end
+    repeat (400) @(negedge clk);
+    for (int i = 0; i < reply.len(); i++) begin
+      frame = {1'b1,reply[i],1'b0};
+      for (int j = 0; j < 10; j++) begin
+        uart2_rx = frame[j];
+        repeat (((j+1)*1875)/8 - (j*1875)/8) @(negedge clk);
+      end
+    end
+  endtask
+  always @(negedge clk) begin
+    if (!reset && !probe_active && uart2_tx !== 1'b1) $fatal(1, "FAIL COM1 loader wrote COM2");
+  end
+`endif
   xilian32_tn20_sdram #(.UNIFIED(LOADER)) dut (
+`ifdef XILIAN32_UART2_TEST
+    .uart2_rxd_i(uart2_rx), .uart2_txd_o(uart2_tx),
+`endif
 `ifdef XILIAN32_SD_TEST
     .sd_clk_o(sd_clock), .sd_cs_no(sd_cs_n), .sd_mosi_o(sd_mosi), .sd_miso_i(sd_miso),
 `elsif XILIAN32_HD_TEST
@@ -327,6 +369,16 @@ module tb_xilian32_tn20_sdram;
           $fatal(1, "FAIL IDT partial write case %0d", i);
       end
       check_c("int80_0.bin", "I");
+`ifdef XILIAN32_UART2_TEST
+      probe_active = 1'b1;
+      fork
+        at_peer();
+        check_c("uart2_at.bin", "COM2 AT OK");
+      join
+      probe_active = 1'b0;
+`else
+      check_c("uart2_at.bin", "COM2 absent", "FAULT");
+`endif
       if (errors != 0) $fatal(1, "FAIL programmable IDT or guest recovery");
       $display("TN20 LOADER SIM PASS");
 `endif

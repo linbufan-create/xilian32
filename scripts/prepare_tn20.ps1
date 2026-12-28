@@ -3,7 +3,7 @@ function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
         [switch]$Sdram, [switch]$ShortTest, [switch]$Loader, [switch]$SdCard, [string]$BootImage, [switch]$SdWrite, [switch]$Video, [switch]$FlashReader, [switch]$SlotInstaller, [switch]$UpperSlot,
         [ValidateSet('480p','720p60','1080p30')][string]$VideoMode = '480p', [switch]$WideDesktop,
-        [switch]$DesktopSlot, [switch]$GsTls, [switch]$RegBitOps)
+        [switch]$DesktopSlot, [switch]$GsTls, [switch]$RegBitOps, [switch]$Uart2)
   if ($PSBoundParameters.ContainsKey('VideoMode') -and !$Video) {
     throw 'Use -VideoMode with -Video only'
   }
@@ -133,6 +133,13 @@ function New-Tn20Project {
         if ($GsTls) { '`undef XILIAN32_GS_TLS' }
       )
     }
+    if ($Uart2 -and $file -match '/xilian32_tn20(_system|_sdram|_loader|_video)?\.sv$') {
+      $unit = Join-Path $src (Split-Path -Leaf $file)
+      $body = Get-Content -LiteralPath $unit -Raw
+      Set-Content -LiteralPath $unit -Encoding ascii -Value @(
+        '`define XILIAN32_UART2', $body, '`undef XILIAN32_UART2'
+      )
+    }
     if ($SdCard -and $file -match 'tn20_(system|sdram|loader|video)\.sv$') {
       # Scope the option to each generated compilation unit for Gowin and Verilator.
       $copy = Join-Path $src (Split-Path -Leaf $file)
@@ -165,6 +172,9 @@ function New-Tn20Project {
   }
   foreach ($constraint in 'tn20.cst', 'tn20.sdc') {
     Copy-Item -LiteralPath "$Root\fpga\tang_nano_20k\$constraint" -Destination $src
+  }
+  if ($Uart2) {
+    Get-Content "$Root/fpga/tang_nano_20k/uart2.cst" | Add-Content "$src/tn20.cst" -Encoding ascii
   }
   if ($SdCard) {
     Get-Content "$Root/fpga/tang_nano_20k/sd.cst" | Add-Content "$src/tn20.cst" -Encoding ascii

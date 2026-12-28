@@ -1,0 +1,4 @@
+IO_LOC "uart2_txd_o" 73;
+IO_PORT "uart2_txd_o" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "uart2_rxd_i" 74;
+IO_PORT "uart2_rxd_i" IO_TYPE=LVCMOS33 PULL_MODE=UP;

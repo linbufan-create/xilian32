@@ -19,6 +19,10 @@ module xilian32_tn20_loader (
   output logic sd_mosi_o,
   output logic sd_clk_o,
 `endif
+`ifdef XILIAN32_UART2
+  input  logic uart2_rxd_i,
+  output logic uart2_txd_o,
+`endif
   input  logic clk_i,
   input  logic        rst_i,
   input  logic        uart_rxd_i,

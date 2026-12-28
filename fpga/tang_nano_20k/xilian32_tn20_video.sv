@@ -5,6 +5,10 @@ module xilian32_tn20_video (
   input  logic flash_miso_i,
   output logic flash_cs_no, flash_mosi_o, flash_clk_o,
 `endif
+`ifdef XILIAN32_UART2
+  input  logic uart2_rxd_i,
+  output logic uart2_txd_o,
+`endif
   input logic clk_i, rst_i, uart_rxd_i, sd_miso_i,
   output logic uart_txd_o, led_no, sd_clk_o, sd_cs_no, sd_mosi_o,
   output logic O_sdram_clk, O_sdram_cke, O_sdram_cs_n, O_sdram_ras_n,
